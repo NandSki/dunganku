@@ -3004,12 +3004,287 @@ body[data-page="home"] .doodle {
   .boot-loading-bar { animation: none; width: 100%; }
 }
 
+/* Form Bantuan / Report: ungu gelap + mint, sama seperti folder modal */
+.bantuan-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  background: var(--scrim-bg);
+  animation: scrim-in 200ms var(--md-sys-easing-emphasized) both;
+}
+
+.bantuan-scrim[hidden],
+.bantuan-modal[hidden] { display: none; }
+
+.bantuan-modal {
+  position: fixed;
+  z-index: 9;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(25.5rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2.5rem);
+  overflow-y: auto;
+  padding: 1.15rem 1.15rem calc(1.15rem + env(safe-area-inset-bottom, 0px));
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  border-radius: 28px;
+  box-shadow: var(--shadow-lg);
+  animation: bantuan-in 300ms var(--md-sys-easing-emphasized) both;
+}
+
+@keyframes bantuan-in {
+  from { opacity: 0; transform: translate(-50%, -46%) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.bantuan-modal:focus { outline: none; }
+
+.bantuan-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 1rem;
+}
+
+.bantuan-title {
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.bantuan-close {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--scrim-btn-bg);
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.bantuan-close:hover {
+  background: var(--scrim-btn-hover);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.bantuan-close:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.bantuan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.bantuan-fieldset {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bantuan-label,
+.bantuan-legend {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+}
+
+.bantuan-jenis-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.bantuan-jenis-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.bantuan-jenis-option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.bantuan-jenis-option span {
+  display: grid;
+  place-items: center;
+  padding: 0.7rem 0.5rem;
+  border-radius: 999px;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.bantuan-jenis-option input:checked + span {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.bantuan-jenis-option input:focus-visible + span {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.bantuan-anonim {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 18px;
+  background: var(--md-sys-color-surface);
+  cursor: pointer;
+  user-select: none;
+}
+
+.bantuan-anonim input[type="checkbox"] {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  accent-color: var(--md-sys-color-primary);
+  cursor: pointer;
+}
+
+.bantuan-anonim-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.bantuan-anonim-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.bantuan-anonim-hint {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.bantuan-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bantuan-field[hidden] { display: none; }
+
+.bantuan-input,
+.bantuan-textarea {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 18px;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.bantuan-textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+.bantuan-input::placeholder,
+.bantuan-textarea::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.75;
+}
+
+.bantuan-input:focus,
+.bantuan-textarea:focus {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.bantuan-status {
+  padding: 0.75rem 0.95rem;
+  border-radius: 18px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.bantuan-status[hidden] { display: none; }
+
+.bantuan-status.is-success {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.bantuan-status.is-error {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.bantuan-submit {
+  padding: 0.9rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.bantuan-submit:hover { transform: translateY(-1px); }
+.bantuan-submit:active { transform: scale(0.98); }
+
+.bantuan-submit:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 3px;
+}
+
+.bantuan-submit:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bantuan-scrim,
+  .bantuan-modal { animation: none; }
+  .bantuan-close,
+  .bantuan-submit { transition: none; }
+}
+
 /* single-file view toggle */
 body:not([data-page="home"]) .doodle,
 body:not([data-page="home"]) #desktop-home,
 body:not([data-page="home"]) #dock,
 body:not([data-page="home"]) #folder-scrim,
 body:not([data-page="home"]) #folder-modal,
+body:not([data-page="home"]) #bantuan-scrim,
+body:not([data-page="home"]) #bantuan-modal,
 body:not([data-page="home"]) #windows-container { display: none !important; }
 body[data-page="home"] .hero,
 body[data-page="home"] .scrim,
@@ -3571,6 +3846,57 @@ body[data-page="home"] .drawer { display: none !important; }
       <div class="folder-modal-bg" id="folder-modal-bg" aria-hidden="true"></div>
       <div class="folder-modal-grid" id="folder-modal-grid"></div>
     </div>
+  </aside>
+
+  <div class="bantuan-scrim" id="bantuan-scrim" hidden></div>
+  <aside class="bantuan-modal" id="bantuan-modal" role="dialog" aria-modal="true"
+    aria-labelledby="bantuan-title" tabindex="-1" hidden>
+    <div class="bantuan-header">
+      <h2 class="bantuan-title" id="bantuan-title">Bantuan / Report</h2>
+      <button type="button" class="bantuan-close" id="bantuan-close-btn" aria-label="Tutup form bantuan">
+        <span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <form class="bantuan-form" id="bantuan-form">
+      <fieldset class="bantuan-fieldset">
+        <legend class="bantuan-legend">Jenis</legend>
+        <div class="bantuan-jenis-row">
+          <label class="bantuan-jenis-option">
+            <input type="radio" name="bantuan-jenis" value="Bantuan" aria-label="Bantuan" checked>
+            <span>Bantuan</span>
+          </label>
+          <label class="bantuan-jenis-option">
+            <input type="radio" name="bantuan-jenis" value="Report Bug" aria-label="Report Bug">
+            <span>Report Bug</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <label class="bantuan-anonim" for="bantuan-anonim">
+        <input type="checkbox" id="bantuan-anonim" name="bantuan-anonim" aria-label="Kirim sebagai anonim">
+        <span class="bantuan-anonim-text">
+          <span class="bantuan-anonim-title">Kirim sebagai anonim</span>
+          <span class="bantuan-anonim-hint">Centang kalau tidak mau pakai nama.</span>
+        </span>
+      </label>
+
+      <div class="bantuan-field" id="bantuan-nama-wrap">
+        <label class="bantuan-label" for="bantuan-nama">Nama *</label>
+        <input class="bantuan-input" type="text" id="bantuan-nama" name="bantuan-nama"
+          placeholder="Nama kamu" autocomplete="name" maxlength="80" required>
+      </div>
+
+      <div class="bantuan-field">
+        <label class="bantuan-label" for="bantuan-pesan">Pesan *</label>
+        <textarea class="bantuan-textarea" id="bantuan-pesan" name="bantuan-pesan"
+          placeholder="Tulis bantuan yang kamu butuhkan atau bug yang kamu temukan…"
+          maxlength="2000" required></textarea>
+      </div>
+
+      <p class="bantuan-status" id="bantuan-status" role="status" aria-live="polite" hidden></p>
+
+      <button type="submit" class="bantuan-submit" id="bantuan-submit-btn">Kirim</button>
+    </form>
   </aside>
 
   <!-- Container for dynamically spawned multi-windows (No background scrim) -->
@@ -7262,6 +7588,11 @@ var APP_SVG_ICONS = {
       folderBtn.appendChild(tip);
 
       folderBtn.addEventListener("click", function () {
+        /* Folder Bantuan / Report membuka form bantuan beneran, bukan daftar ikon */
+        if (title === "Bantuan / Report" && window.BantuanForm && typeof window.BantuanForm.open === "function") {
+          window.BantuanForm.open(folderBtn);
+          return;
+        }
         openFolderModal(title, items, folderBtn);
       });
 
@@ -7271,7 +7602,8 @@ var APP_SVG_ICONS = {
     /* Dock bawah empat folder: Social Media, Minigame, Donation, Bantuan / Report.
        Semua bentuknya folder, diklik membuka pop up isi ikon di dalamnya.
        Isi folder pajangan saja, tanpa route ke mana-mana,
-       kecuali link sosial user dan Saweria yang membuka link asli di tab baru. */
+       kecuali link sosial user dan Saweria yang membuka link asli di tab baru,
+       dan Bantuan / Report yang membuka form bantuan (window.BantuanForm). */
     function dockIconSvg(inner) {
       return '<svg class="app-icon" width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
         '<rect width="128" height="128" class="icon-bg" fill="var(--icon-bg, #241447)"/>' +
@@ -8247,6 +8579,127 @@ var APP_SVG_ICONS = {
   };
 })();
 
+  </script>
+  <script>
+/* Form Bantuan / Report: ceklis nama atau anonim, POST ke /api/bantuan */
+(function () {
+  "use strict";
+
+  var scrim = document.getElementById("bantuan-scrim");
+  var modal = document.getElementById("bantuan-modal");
+  var form = document.getElementById("bantuan-form");
+  var closeBtn = document.getElementById("bantuan-close-btn");
+  var anonimInput = document.getElementById("bantuan-anonim");
+  var namaWrap = document.getElementById("bantuan-nama-wrap");
+  var namaInput = document.getElementById("bantuan-nama");
+  var pesanInput = document.getElementById("bantuan-pesan");
+  var statusEl = document.getElementById("bantuan-status");
+  var submitBtn = document.getElementById("bantuan-submit-btn");
+  if (!scrim || !modal || !form || !anonimInput || !namaWrap || !namaInput || !pesanInput || !statusEl || !submitBtn) return;
+
+  var lastFocused = null;
+  var isSending = false;
+
+  function syncAnonim(focusNama) {
+    var anonim = anonimInput.checked;
+    namaWrap.hidden = anonim;
+    namaInput.required = !anonim;
+    namaInput.disabled = anonim;
+    if (!anonim && focusNama) namaInput.focus();
+  }
+
+  function setStatus(kind, text) {
+    if (!text) {
+      statusEl.hidden = true;
+      statusEl.textContent = "";
+      statusEl.className = "bantuan-status";
+      return;
+    }
+    statusEl.hidden = false;
+    statusEl.textContent = text;
+    statusEl.className = "bantuan-status" + (kind ? " is-" + kind : "");
+  }
+
+  function openBantuan(originEl) {
+    lastFocused = originEl || document.activeElement;
+    setStatus("", "");
+    syncAnonim(false);
+    scrim.hidden = false;
+    modal.hidden = false;
+    modal.scrollTop = 0;
+    modal.focus();
+  }
+
+  function closeBantuan() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    scrim.hidden = true;
+    if (lastFocused && document.body.contains(lastFocused) && typeof lastFocused.focus === "function") {
+      lastFocused.focus();
+    }
+    lastFocused = null;
+  }
+
+  anonimInput.addEventListener("change", function () {
+    syncAnonim(true);
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeBantuan);
+  scrim.addEventListener("click", closeBantuan);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal.hidden) closeBantuan();
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (isSending) return;
+
+    var jenisInput = form.querySelector('input[name="bantuan-jenis"]:checked');
+    var jenis = jenisInput ? jenisInput.value : "Bantuan";
+    var anonim = anonimInput.checked;
+    var nama = anonim ? "Anonim" : namaInput.value.trim();
+    var pesan = pesanInput.value.trim();
+
+    if (!anonim && !nama) {
+      setStatus("error", "Isi nama dulu, atau centang Kirim sebagai anonim.");
+      namaInput.focus();
+      return;
+    }
+    if (!pesan) {
+      setStatus("error", "Pesan belum diisi.");
+      pesanInput.focus();
+      return;
+    }
+
+    isSending = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Mengirim…";
+    setStatus("", "");
+
+    fetch("/api/bantuan", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jenis: jenis, nama: nama, anonim: anonim, pesan: pesan })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json().catch(function () { return null; });
+    }).then(function (data) {
+      if (data && data.ok === false) throw new Error("ditolak server");
+      form.reset();
+      syncAnonim(false);
+      setStatus("success", "Pesan berhasil terkirim. Terima kasih!");
+    }).catch(function () {
+      setStatus("error", "Pesan gagal terkirim. Coba lagi ya.");
+    }).then(function () {
+      isSending = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Kirim";
+    });
+  });
+
+  syncAnonim(false);
+  window.BantuanForm = { open: openBantuan, close: closeBantuan };
+})();
   </script>
   <script>
 
