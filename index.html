@@ -4689,7 +4689,7 @@ body[data-page="home"] .drawer { display: none !important; }
 
 /* Pemutar Musik kaca (glassmorphism): panel frosted glass tembus pandang,
    warna ungu-mint melayang di belakang panel, eq bars hidup, sampul besar
-   berganti tiap lagu. Tetap ikon Musik di home, bukan folder/kategori. */
+   berganti tiap lagu. Nempel di area jam home, bukan ikon/folder/kategori. */
 .musik-body {
   position: relative;
   height: 100%;
@@ -5036,6 +5036,115 @@ body[data-page="home"] .drawer { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .musik-blob, .musik-eq span, .musik-cover.is-swapping { animation: none; }
   .musik-play-all, .musik-ctl, .musik-row { transition: none; }
+}
+
+/* Pemutar Musik nempel di jam: versi kecil ringkas 16:9 panel kaca yang
+   sama, tepat di bawah tanggal jam. Daftar lagu dibuka lewat tombol
+   daftar; pas daftar kebuka tingginya ngikut isi. */
+.clock-musik {
+  width: min(20rem, 82vw);
+  max-width: 100%;
+  margin-top: clamp(0.35rem, 1.2dvh, 0.7rem);
+  text-align: left;
+}
+.musik-clock {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(85, 48, 156, 0.55), rgba(22, 11, 46, 0.78));
+  box-shadow: 0 18px 44px rgba(5, 2, 15, 0.45);
+}
+.musik-clock.is-list-open { aspect-ratio: auto; }
+.musik-clock .musik-blob-1 { width: 11rem; height: 11rem; left: -4rem; top: -5rem; }
+.musik-clock .musik-blob-2 { width: 9rem; height: 9rem; right: -4rem; top: 30%; }
+.musik-clock .musik-blob-3 { width: 8rem; height: 8rem; left: 34%; bottom: -4.5rem; }
+.musik-clock-glass {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: inherit;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 55%, rgba(99, 242, 198, 0.08));
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(230, 221, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+.musik-clock-top { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+.musik-clock-cover { width: 2.9rem; flex: none; border-radius: 13px; }
+.musik-clock-meta { flex: 1; min-width: 0; }
+.musik-clock .musik-now-title {
+  margin-top: 0;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.musik-clock .musik-now-artist {
+  margin-top: 0.1rem;
+  font-size: 0.74rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.musik-clock .musik-eq-live { margin-top: 0.3rem; height: 0.8rem; justify-content: flex-start; }
+.musik-clock .musik-eq-live span { max-width: 5px; }
+.musik-list-toggle {
+  flex: none;
+  width: 2.3rem;
+  height: 2.3rem;
+  overflow: hidden;
+  border: 1px solid rgba(230, 221, 255, 0.22);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f3efff;
+  cursor: pointer;
+  transition: transform 140ms var(--md-sys-easing-emphasized), background 140ms ease, color 140ms ease;
+}
+.musik-list-toggle:hover { background: rgba(255, 255, 255, 0.18); transform: scale(1.07); }
+.musik-list-toggle:active { transform: scale(0.94); }
+.musik-list-toggle[aria-expanded="true"] { background: rgba(99, 242, 198, 0.22); color: var(--brand-mint); }
+.musik-list-toggle .material-symbols-rounded { font-size: 1.3rem; }
+.musik-list-toggle:focus-visible { outline: 3px solid var(--brand-mint); outline-offset: 2px; }
+.musik-clock .musik-progress { margin-top: 0; }
+.musik-clock .musik-controls { margin-top: 0; gap: 0.85rem; }
+.musik-clock .musik-ctl { width: 2.3rem; height: 2.3rem; overflow: hidden; }
+.musik-clock .musik-ctl .material-symbols-rounded { font-size: 1.3rem; }
+.musik-clock .musik-ctl-play { width: 2.7rem; height: 2.7rem; }
+.musik-clock .musik-ctl-play .material-symbols-rounded { font-size: 1.65rem; }
+.musik-clock .musik-status { margin-top: 0; text-align: center; }
+.musik-clock-list {
+  margin-top: 0.15rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(230, 221, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.musik-clock-list[hidden] { display: none; }
+.musik-clock .musik-row {
+  grid-template-columns: 1.5rem 2.4rem minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 14px;
+}
+.musik-clock .musik-thumb { width: 2.4rem; height: 2.4rem; border-radius: 9px; }
+.musik-clock .musik-row-title { font-size: 0.85rem; }
+.musik-clock .musik-row-artist { font-size: 0.72rem; }
+@media (prefers-reduced-motion: reduce) {
+  .musik-list-toggle { transition: none; }
+}
+
+/* Projects kembali satu ikon di tengah, di bawah jam + pemutar musik */
+.desktop-shortcuts {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: min(220px, 64vw);
 }
   </style>
   <script>
@@ -5581,6 +5690,7 @@ body[data-page="home"] .drawer { display: none !important; }
       <div class="clock-eyebrow">Waktu Indonesia sekarang</div>
       <div class="clock-time" id="clock-time">00:00</div>
       <div class="clock-date" id="clock-date" title="Klik untuk ganti WIB / WITA / WIT">-</div>
+      <div class="clock-musik" id="clock-musik"></div>
     </section>
     <div class="desktop-shortcuts" id="desktop-shortcuts" aria-label="Pintasan utama"></div>
   </main>
@@ -8109,11 +8219,11 @@ var APP_SVG_ICONS = {
   }
 
   /* Pemutar Musik kaca: panel frosted glass, warna ungu-mint melayang di
-     belakang, eq bars hidup, sampul besar berganti tiap lagu, progress bisa
-     digeser (scrubbing), prev/play-pause/next + daftar 5 lagu di bawahnya.
-     Bukan folder/kategori: tetap ikon Musik di home.
-     Audio-nya satu untuk seluruh halaman, jadi lagu tetap jalan walau
-     jendela Musik ditutup; buka lagi ikon Musik buat ngontrol. */
+     belakang, eq bars hidup, sampul berganti tiap lagu, progress bisa
+     digeser (scrubbing), prev/play-pause/next + daftar 5 lagu.
+     Nempel ringkas di bawah jam home (bukan ikon/folder/kategori);
+     versi jendela penuhnya tetap ada buat deep link ?app=musik.
+     Audio-nya satu untuk seluruh halaman. */
   var MUSIK_TRACKS = [
     { title: "2:23 AM", artist: "Sharou", src: "/musik/sharou-223am.m4a", duration: 196, cover: "moon" },
     { title: "Tek It", artist: "Cafuné", src: "/musik/tek-it.mp3", duration: 176, cover: "bolt" },
@@ -8302,15 +8412,15 @@ var APP_SVG_ICONS = {
     var playing = Boolean(musikStarted && musikAudio && !musikAudio.paused);
     var icon = playing ? "pause" : "play_arrow";
     musikUi.playIcon.textContent = icon;
-    musikUi.playAllIcon.textContent = icon;
+    if (musikUi.playAllIcon) musikUi.playAllIcon.textContent = icon;
     musikUi.playBtn.setAttribute("aria-label", playing ? "Jeda" : "Putar");
-    musikUi.playAllBtn.setAttribute("aria-label", playing ? "Jeda" : "Putar semua lagu");
+    if (musikUi.playAllBtn) musikUi.playAllBtn.setAttribute("aria-label", playing ? "Jeda" : "Putar semua lagu");
     musikUi.nowTitle.textContent = musikTrack().title;
     musikUi.nowArtist.textContent = musikTrack().artist;
     /* Sampul besar + tint warna belakang ikut berganti tiap lagu */
     if (musikUi.coverIndex !== musikIndex) {
       musikUi.coverIndex = musikIndex;
-      musikUi.cover.innerHTML = musikCoverSvg(musikTrack().cover, "now");
+      musikUi.cover.innerHTML = musikCoverSvg(musikTrack().cover, musikUi.coverUid || "now");
       musikUi.root.setAttribute("data-cover", musikTrack().cover);
       musikUi.cover.classList.remove("is-swapping");
       void musikUi.cover.offsetWidth;
@@ -8375,15 +8485,15 @@ var APP_SVG_ICONS = {
     musikEqLevels = [];
   }
 
-  function buildMusikHtml() {
+  function buildMusikHtml(compact) {
     var totalSec = MUSIK_TRACKS.reduce(function (sum, t) { return sum + t.duration; }, 0);
     var eqBars = "";
-    for (var b = 0; b < 28; b++) eqBars += "<span></span>";
+    for (var b = 0; b < (compact ? 18 : 28); b++) eqBars += "<span></span>";
     var rows = MUSIK_TRACKS.map(function (track, i) {
       return '<button type="button" class="musik-row" data-musik-row="' + i + '">' +
         '<span class="musik-row-num"><span class="musik-row-num-text">' + (i + 1) + '</span>' +
         '<span class="musik-eq" aria-hidden="true"><span></span><span></span><span></span></span></span>' +
-        '<span class="musik-thumb">' + musikCoverSvg(track.cover, "row" + i) + '</span>' +
+        '<span class="musik-thumb">' + musikCoverSvg(track.cover, (compact ? "clock-row" : "row") + i) + '</span>' +
         '<span class="musik-row-meta">' +
           '<span class="musik-row-title">' + track.title + '</span>' +
           '<span class="musik-row-artist">' + track.artist + '</span>' +
@@ -8391,6 +8501,45 @@ var APP_SVG_ICONS = {
         '<span class="musik-row-dur">' + musikFormatTime(track.duration) + '</span>' +
       '</button>';
     }).join("");
+
+    /* Versi ringkas nempel di jam: sampul + judul di atas, progress dan
+       kontrol di bawahnya, daftar 5 lagu dibuka lewat tombol daftar. */
+    if (compact) {
+      return '<div class="musik-body musik-clock" data-musik-root data-cover="' + musikTrack().cover + '">' +
+        '<div class="musik-aurora" aria-hidden="true">' +
+          '<span class="musik-blob musik-blob-1"></span>' +
+          '<span class="musik-blob musik-blob-2"></span>' +
+          '<span class="musik-blob musik-blob-3"></span>' +
+        '</div>' +
+        '<section class="musik-clock-glass" aria-label="Pemutar musik">' +
+          '<div class="musik-clock-top">' +
+            '<div class="musik-cover musik-clock-cover" data-musik-cover></div>' +
+            '<div class="musik-clock-meta">' +
+              '<h2 class="musik-now-title" data-musik-now-title></h2>' +
+              '<p class="musik-now-artist" data-musik-now-artist></p>' +
+              '<div class="musik-eq-live" data-musik-eq aria-hidden="true">' + eqBars + '</div>' +
+            '</div>' +
+            '<button type="button" class="musik-list-toggle" data-musik-list-toggle aria-expanded="false" aria-label="Tampilkan daftar lagu">' +
+              '<span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true">queue_music</span></button>' +
+          '</div>' +
+          '<div class="musik-progress">' +
+            '<span class="musik-time" data-musik-time-current>0:00</span>' +
+            '<input type="range" class="musik-seek" data-musik-seek min="0" max="1000" step="1" value="0" aria-label="Geser posisi lagu">' +
+            '<span class="musik-time musik-time-total" data-musik-time-total>0:00</span>' +
+          '</div>' +
+          '<div class="musik-controls">' +
+            '<button type="button" class="musik-ctl" data-musik-prev aria-label="Lagu sebelumnya">' +
+              '<span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true">skip_previous</span></button>' +
+            '<button type="button" class="musik-ctl musik-ctl-play" data-musik-play aria-label="Putar">' +
+              '<span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true" data-musik-play-icon>play_arrow</span></button>' +
+            '<button type="button" class="musik-ctl" data-musik-next aria-label="Lagu berikutnya">' +
+              '<span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true">skip_next</span></button>' +
+          '</div>' +
+          '<p class="musik-status" data-musik-status role="status" aria-live="polite" hidden></p>' +
+          '<div class="musik-clock-list" data-musik-list aria-label="Daftar lagu" hidden>' + rows + '</div>' +
+        '</section>' +
+      '</div>';
+    }
 
     return '<div class="musik-body" data-musik-root data-cover="' + musikTrack().cover + '">' +
       '<div class="musik-aurora" aria-hidden="true">' +
@@ -8435,9 +8584,11 @@ var APP_SVG_ICONS = {
 
   function mountMusik(rootEl) {
     if (!rootEl) return null;
+    var prevUi = musikUi;
     musikUi = {
       root: rootEl,
       cover: rootEl.querySelector("[data-musik-cover]"),
+      coverUid: rootEl.classList.contains("musik-clock") ? "clock-now" : "now",
       coverIndex: -1,
       nowTitle: rootEl.querySelector("[data-musik-now-title]"),
       nowArtist: rootEl.querySelector("[data-musik-now-artist]"),
@@ -8459,8 +8610,19 @@ var APP_SVG_ICONS = {
         else musikPlayIndex(i);
       });
     });
-    musikUi.playAllBtn.addEventListener("click", musikToggle);
+    if (musikUi.playAllBtn) musikUi.playAllBtn.addEventListener("click", musikToggle);
     musikUi.playBtn.addEventListener("click", musikToggle);
+    var listToggle = rootEl.querySelector("[data-musik-list-toggle]");
+    var listEl = rootEl.querySelector("[data-musik-list]");
+    if (listToggle && listEl) {
+      listToggle.addEventListener("click", function () {
+        var open = listEl.hidden;
+        listEl.hidden = !open;
+        rootEl.classList.toggle("is-list-open", open);
+        listToggle.setAttribute("aria-expanded", String(open));
+        listToggle.setAttribute("aria-label", open ? "Sembunyikan daftar lagu" : "Tampilkan daftar lagu");
+      });
+    }
     rootEl.querySelector("[data-musik-prev]").addEventListener("click", musikPrev);
     rootEl.querySelector("[data-musik-next]").addEventListener("click", musikNext);
 
@@ -8483,11 +8645,19 @@ var APP_SVG_ICONS = {
     musikSync();
     musikEqStart();
 
-    /* Jendela ditutup: UI dilepas, lagu tetap jalan di latar. */
+    /* Jendela ditutup: UI dilepas, lagu tetap jalan di latar. Kalau
+       pemutar di jam masih nempel, kontrol balik ke situ. */
     return function unmountMusik() {
       musikSeeking = false;
-      musikEqStop();
-      musikUi = null;
+      if (musikUi && musikUi.root === rootEl) {
+        musikUi = (prevUi && prevUi.root.isConnected) ? prevUi : null;
+        if (musikUi) {
+          musikSync();
+          musikEqStart();
+        } else {
+          musikEqStop();
+        }
+      }
     };
   }
 
@@ -9048,6 +9218,15 @@ var APP_SVG_ICONS = {
       matchWin.el.classList.toggle("is-player-idle", Boolean(data.idle));
     }
   });
+
+  /* Pemutar ringkas yang nempel di area jam home. */
+  window.ClockMusik = {
+    mount: function (el) {
+      if (!el) return null;
+      el.innerHTML = buildMusikHtml(true);
+      return mountMusik(el.querySelector(".musik-body"));
+    }
+  };
 
   window.AppWindow = {
     open: openApp,
@@ -10316,14 +10495,6 @@ var APP_SVG_ICONS = {
     };
     renderBigAppTile(projectsApp);
 
-    var musikApp = byId["musik"] || {
-      id: "musik",
-      title: "Musik",
-      icon: "musik.svg",
-      entry: null
-    };
-    renderBigAppTile(musikApp);
-
     playDesktopUnlockEntrance();
   }
 
@@ -10530,6 +10701,9 @@ var APP_SVG_ICONS = {
     window.DesktopDock.init();
   }
   renderDesktopShortcuts();
+  if (window.ClockMusik) {
+    window.ClockMusik.mount(document.getElementById("clock-musik"));
+  }
   launchDeepLinkIfNeeded();
 })();
 
