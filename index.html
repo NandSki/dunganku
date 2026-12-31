@@ -5038,29 +5038,69 @@ body[data-page="home"] .drawer { display: none !important; }
   .musik-play-all, .musik-ctl, .musik-row { transition: none; }
 }
 
-/* Pemutar Musik nempel di jam: panel kaca 16:9 tepat di bawah tanggal
-   jam, lebarnya full selebar area home sejajar dock (maks 520px, sama
-   kayak lebar dock di HP). Daftar lagu dibuka lewat tombol daftar;
-   pas daftar kebuka tingginya ngikut isi. */
+/* Jam | Musik berdampingan: satu baris full selebar dock (maks 520px,
+   sama kayak lebar dock di HP), dua kotak 1:1 sama besar — kiri jam +
+   tanggal, kanan pemutar musik kaca. Ukuran isi pakai cqw (relatif
+   lebar baris ini) biar proporsinya tetap pas di semua lebar layar.
+   Daftar lagu dibuka lewat tombol daftar; pas daftar kebuka panel
+   musik memanjang ke bawah, kotak jam tetap 1:1 di atas. */
 .clock-widget {
   width: min(520px, calc(100vw - 1.25rem));
   max-width: calc(100vw - 1.25rem);
   min-width: 0;
-  padding-left: 0;
-  padding-right: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(10px, 2.6vw, 14px);
+  container-type: inline-size;
+}
+/* Kotak jam (kiri), kaca ungu senada panel musik */
+.clock-panel {
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  padding: 1rem 0.8rem;
+  padding: 4cqw 3.4cqw;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(85, 48, 156, 0.55), rgba(22, 11, 46, 0.78));
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(230, 221, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 18px 44px rgba(5, 2, 15, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.55rem;
+  gap: 2.2cqw;
+}
+.clock-panel .clock-eyebrow {
+  align-self: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-size: 3cqw;
+  line-height: 1.3;
+}
+.clock-panel .clock-time {
+  font-size: 2.7rem;
+  font-size: 11.8cqw;
+}
+.clock-panel .clock-date {
+  font-size: 0.76rem;
+  font-size: 3.2cqw;
+  line-height: 1.4;
 }
 .clock-musik {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  align-self: stretch;
-  margin-top: clamp(0.35rem, 1.2dvh, 0.7rem);
   text-align: left;
 }
 .musik-clock {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1 / 1;
   border-radius: 22px;
   background: linear-gradient(160deg, rgba(85, 48, 156, 0.55), rgba(22, 11, 46, 0.78));
   box-shadow: 0 18px 44px rgba(5, 2, 15, 0.45);
@@ -5075,9 +5115,11 @@ body[data-page="home"] .drawer { display: none !important; }
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(0.45rem, 1.6vw, 0.7rem);
-  padding: clamp(0.6rem, 2.4vw, 1rem) clamp(0.8rem, 3vw, 1.15rem);
+  justify-content: space-between;
+  gap: 0.45rem;
+  gap: 1.8cqw;
+  padding: 0.8rem;
+  padding: 3.4cqw;
   border-radius: inherit;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 55%, rgba(99, 242, 198, 0.08));
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
@@ -5085,29 +5127,57 @@ body[data-page="home"] .drawer { display: none !important; }
   border: 1px solid rgba(230, 221, 255, 0.28);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
 }
-.musik-clock-top { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
-.musik-clock-cover { width: clamp(2.9rem, 11vw, 4rem); flex: none; border-radius: 13px; }
-.musik-clock-meta { flex: 1; min-width: 0; }
+/* Sampul + tombol daftar sebaris di atas, judul/artis/eq full di bawahnya */
+.musik-clock-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  gap: 1.5cqw 2cqw;
+  min-width: 0;
+}
+.musik-clock-cover {
+  order: 1;
+  width: 2.6rem;
+  width: 10.5cqw;
+  flex: none;
+  border-radius: 12px;
+}
+.musik-clock-meta { order: 3; flex: 1 1 100%; min-width: 0; }
 .musik-clock .musik-now-title {
   margin-top: 0;
-  font-size: clamp(0.92rem, 3.4vw, 1.12rem);
+  font-size: 0.92rem;
+  font-size: 3.9cqw;
+  line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .musik-clock .musik-now-artist {
   margin-top: 0.1rem;
-  font-size: 0.74rem;
+  margin-top: 0.5cqw;
+  font-size: 0.72rem;
+  font-size: 3cqw;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.musik-clock .musik-eq-live { margin-top: 0.3rem; height: 0.8rem; justify-content: flex-start; }
+.musik-clock .musik-eq-live {
+  margin-top: 0.3rem;
+  margin-top: 1.2cqw;
+  height: 0.7rem;
+  height: 2.8cqw;
+  justify-content: flex-start;
+}
 .musik-clock .musik-eq-live span { max-width: 5px; }
 .musik-list-toggle {
+  order: 2;
+  margin-left: auto;
   flex: none;
-  width: 2.3rem;
-  height: 2.3rem;
+  width: 2.1rem;
+  width: 8.6cqw;
+  height: 2.1rem;
+  height: 8.6cqw;
   overflow: hidden;
   border: 1px solid rgba(230, 221, 255, 0.22);
   border-radius: 50%;
@@ -5121,15 +5191,52 @@ body[data-page="home"] .drawer { display: none !important; }
 .musik-list-toggle:hover { background: rgba(255, 255, 255, 0.18); transform: scale(1.07); }
 .musik-list-toggle:active { transform: scale(0.94); }
 .musik-list-toggle[aria-expanded="true"] { background: rgba(99, 242, 198, 0.22); color: var(--brand-mint); }
-.musik-list-toggle .material-symbols-rounded { font-size: 1.3rem; }
+.musik-list-toggle .material-symbols-rounded { font-size: 1.25rem; font-size: 5.2cqw; }
 .musik-list-toggle:focus-visible { outline: 3px solid var(--brand-mint); outline-offset: 2px; }
-.musik-clock .musik-progress { margin-top: 0; }
-.musik-clock .musik-controls { margin-top: 0; gap: 0.85rem; }
-.musik-clock .musik-ctl { width: 2.3rem; height: 2.3rem; overflow: hidden; }
-.musik-clock .musik-ctl .material-symbols-rounded { font-size: 1.3rem; }
-.musik-clock .musik-ctl-play { width: 2.7rem; height: 2.7rem; }
-.musik-clock .musik-ctl-play .material-symbols-rounded { font-size: 1.65rem; }
-.musik-clock .musik-status { margin-top: 0; text-align: center; }
+.musik-clock .musik-progress { margin-top: 0; gap: 0.45rem; gap: 1.8cqw; }
+.musik-clock .musik-time {
+  min-width: 1.9rem;
+  min-width: 7.6cqw;
+  font-size: 0.66rem;
+  font-size: 2.7cqw;
+}
+.musik-clock .musik-controls { margin-top: 0; gap: 0.7rem; gap: 2.8cqw; }
+.musik-clock .musik-ctl {
+  width: 2.2rem;
+  width: 9cqw;
+  height: 2.2rem;
+  height: 9cqw;
+  overflow: hidden;
+}
+.musik-clock .musik-ctl .material-symbols-rounded { font-size: 1.25rem; font-size: 5.2cqw; }
+.musik-clock .musik-ctl-play {
+  width: 2.6rem;
+  width: 10.8cqw;
+  height: 2.6rem;
+  height: 10.8cqw;
+}
+.musik-clock .musik-ctl-play .material-symbols-rounded { font-size: 1.6rem; font-size: 6.6cqw; }
+/* Pesan gagal muat melayang di bawah panel, tidak menggeser isi kotak */
+.musik-clock .musik-status {
+  position: absolute;
+  left: 0.8rem;
+  left: 3.4cqw;
+  right: 0.8rem;
+  right: 3.4cqw;
+  bottom: 0.8rem;
+  bottom: 3.4cqw;
+  z-index: 2;
+  margin-top: 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 14px;
+  background: rgba(22, 11, 46, 0.92);
+  border: 1px solid rgba(255, 179, 194, 0.4);
+  text-align: center;
+  font-size: 0.72rem;
+  font-size: 3cqw;
+}
+/* Daftar kebuka: pesan gagal muat ikut aliran, tidak menutupi baris lagu */
+.musik-clock.is-list-open .musik-status { position: static; }
 .musik-clock-list {
   margin-top: 0.15rem;
   padding-top: 0.55rem;
@@ -5140,14 +5247,25 @@ body[data-page="home"] .drawer { display: none !important; }
 }
 .musik-clock-list[hidden] { display: none; }
 .musik-clock .musik-row {
-  grid-template-columns: 1.5rem 2.4rem minmax(0, 1fr) auto;
-  gap: 0.6rem;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  grid-template-columns: 9cqw minmax(0, 1fr);
+  gap: 0.55rem;
+  gap: 2.2cqw;
   padding: 0.35rem 0.45rem;
   border-radius: 14px;
 }
-.musik-clock .musik-thumb { width: 2.4rem; height: 2.4rem; border-radius: 9px; }
-.musik-clock .musik-row-title { font-size: 0.85rem; }
-.musik-clock .musik-row-artist { font-size: 0.72rem; }
+/* Kotak sempit: nomor + durasi disembunyikan, judul dapat ruang penuh */
+.musik-clock .musik-row-num,
+.musik-clock .musik-row-dur { display: none; }
+.musik-clock .musik-thumb {
+  width: 2.2rem;
+  width: 9cqw;
+  height: 2.2rem;
+  height: 9cqw;
+  border-radius: 9px;
+}
+.musik-clock .musik-row-title { font-size: 0.85rem; font-size: 3.5cqw; }
+.musik-clock .musik-row-artist { font-size: 0.72rem; font-size: 3cqw; }
 @media (prefers-reduced-motion: reduce) {
   .musik-list-toggle { transition: none; }
 }
@@ -5697,10 +5815,12 @@ body[data-page="home"] .drawer { display: none !important; }
         <p class="brand-tagline">Sarang karya NandSkie</p>
       </div>
     </header>
-    <section class="clock-widget" id="clock-widget" aria-label="Jam Indonesia">
-      <div class="clock-eyebrow">Waktu Indonesia sekarang</div>
-      <div class="clock-time" id="clock-time">00:00</div>
-      <div class="clock-date" id="clock-date" title="Klik untuk ganti WIB / WITA / WIT">-</div>
+    <section class="clock-widget" id="clock-widget" aria-label="Jam Indonesia dan pemutar musik">
+      <div class="clock-panel">
+        <div class="clock-eyebrow">Waktu Indonesia sekarang</div>
+        <div class="clock-time" id="clock-time">00:00</div>
+        <div class="clock-date" id="clock-date" title="Klik untuk ganti WIB / WITA / WIT">-</div>
+      </div>
       <div class="clock-musik" id="clock-musik"></div>
     </section>
     <div class="desktop-shortcuts" id="desktop-shortcuts" aria-label="Pintasan utama"></div>
@@ -8232,7 +8352,7 @@ var APP_SVG_ICONS = {
   /* Pemutar Musik kaca: panel frosted glass, warna ungu-mint melayang di
      belakang, eq bars hidup, sampul berganti tiap lagu, progress bisa
      digeser (scrubbing), prev/play-pause/next + daftar 5 lagu.
-     Nempel ringkas di bawah jam home (bukan ikon/folder/kategori);
+     Kotak 1:1 di kanan jam home (bukan ikon/folder/kategori);
      versi jendela penuhnya tetap ada buat deep link ?app=musik.
      Audio-nya satu untuk seluruh halaman. */
   var MUSIK_TRACKS = [
@@ -8513,8 +8633,9 @@ var APP_SVG_ICONS = {
       '</button>';
     }).join("");
 
-    /* Versi ringkas nempel di jam: sampul + judul di atas, progress dan
-       kontrol di bawahnya, daftar 5 lagu dibuka lewat tombol daftar. */
+    /* Versi kotak 1:1 di kanan jam: sampul + tombol daftar di atas,
+       judul/artis/eq, progress, lalu kontrol; daftar 5 lagu dibuka
+       lewat tombol daftar. */
     if (compact) {
       return '<div class="musik-body musik-clock" data-musik-root data-cover="' + musikTrack().cover + '">' +
         '<div class="musik-aurora" aria-hidden="true">' +
