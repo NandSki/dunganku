@@ -3233,6 +3233,11 @@ body[data-page="home"] .doodle {
 
 .bantuan-status[hidden] { display: none; }
 
+.bantuan-status.is-sending {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-primary);
+}
+
 .bantuan-status.is-success {
   background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
@@ -3445,7 +3450,7 @@ body[data-page="home"] .doodle {
 }
 
 .game-head {
-  width: min(100%, 24rem);
+  width: min(100%, 26rem);
   display: flex;
   align-items: center;
   gap: 0.7rem;
@@ -3504,7 +3509,7 @@ body[data-page="home"] .doodle {
   align-items: flex-start;
   justify-content: center;
   gap: 0.7rem;
-  width: 100%;
+  width: min(100%, 26rem);
 }
 
 .game-canvas {
@@ -3559,7 +3564,7 @@ body[data-page="home"] .doodle {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  width: 100%;
+  width: min(100%, 26rem);
 }
 
 .game-dpad {
@@ -3626,7 +3631,7 @@ body[data-page="home"] .doodle {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.55rem;
-  width: min(100%, 24rem);
+  width: min(100%, 26rem);
 }
 
 .game-action {
@@ -3648,7 +3653,7 @@ body[data-page="home"] .doodle {
 }
 
 .game-hint {
-  max-width: 23rem;
+  width: min(100%, 26rem);
   font-size: 0.76rem;
   font-weight: 600;
   line-height: 1.45;
@@ -3764,23 +3769,126 @@ body[data-page="home"] .doodle {
   cursor: default;
 }
 
+.game-actions-3 {
+  flex-wrap: nowrap;
+}
+
 .game-actions-3 .game-action {
-  flex-basis: 5.6rem;
-  padding-inline: 0.5rem;
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 0.35rem;
+  white-space: nowrap;
 }
 
 .game-table {
-  width: min(100%, 26rem);
+  position: relative;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  padding: 0.7rem 0.6rem 0.85rem;
+  gap: 0.6rem;
+  padding: 0.85rem;
   border: 2px solid rgba(99, 242, 198, 0.3);
   border-radius: 24px;
   background:
     radial-gradient(ellipse at 50% 40%, rgba(99, 242, 198, 0.15), transparent 58%),
     linear-gradient(180deg, #2a1656, #160b2e);
   box-shadow: var(--shadow-md);
+}
+
+/* Pop up hasil ronde: besar di tengah meja */
+.game-result {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border-radius: inherit;
+  background: rgba(16, 7, 34, 0.74);
+}
+
+.game-result[hidden] {
+  display: none;
+}
+
+.game-result-card {
+  width: min(19rem, 100%);
+  padding: 1.15rem 1.1rem 1.05rem;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #422a7d, #2a1656);
+  box-shadow: inset 0 0 0 2px rgba(99, 242, 198, 0.45), var(--shadow-lg);
+  text-align: center;
+  animation: game-result-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes game-result-pop {
+  from { opacity: 0; transform: scale(0.86) translateY(14px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.game-result-owl {
+  width: 3.4rem;
+  height: 3.4rem;
+  margin: 0 auto 0.35rem;
+  display: block;
+}
+
+.game-result-title {
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-size: clamp(1.9rem, 9vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: var(--md-sys-color-primary);
+}
+
+.game-result.is-lose .game-result-title {
+  color: #ff8fab;
+}
+
+.game-result.is-push .game-result-title {
+  color: var(--pastel-200);
+}
+
+.game-result-reason {
+  margin-top: 0.5rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--md-sys-color-on-surface);
+}
+
+.game-result-points {
+  display: inline-block;
+  margin-top: 0.65rem;
+  padding: 0.34rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(22, 11, 46, 0.85);
+  color: var(--butter-200);
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-result.is-lose .game-result-points {
+  color: #ffdada;
+}
+
+.game-result-actions {
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 0.95rem;
+}
+
+.game-result-actions .game-action {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-result-card { animation: none; }
 }
 
 .game-bot-row {
@@ -3873,7 +3981,8 @@ body[data-page="home"] .doodle {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding-inline: 0.2rem;
+  min-height: 1.65rem;
+  padding-inline: 0.15rem;
 }
 
 .game-seat-name {
@@ -3885,6 +3994,7 @@ body[data-page="home"] .doodle {
 }
 
 .game-seat-info {
+  min-width: 0;
   padding: 0.22rem 0.65rem;
   border-radius: 999px;
   background: rgba(22, 11, 46, 0.78);
@@ -3897,14 +4007,17 @@ body[data-page="home"] .doodle {
 
 .game-card-row {
   display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
   justify-content: center;
-  gap: 0.42rem;
+  gap: 0.45rem;
   width: 100%;
 }
 
 .game-card-slot {
-  flex: none;
-  width: clamp(3.45rem, 16.5vw, 4.4rem);
+  flex: 0 1 4.4rem;
+  min-width: 0;
+  container-type: inline-size;
   aspect-ratio: 5 / 7;
   border: 2px dashed rgba(205, 188, 247, 0.28);
   border-radius: 11px;
@@ -3914,15 +4027,74 @@ body[data-page="home"] .doodle {
   border-color: transparent;
 }
 
-.game-table.is-poker .game-card-row.is-bot .game-card-slot {
-  width: clamp(2.85rem, 13.2vw, 3.65rem);
+/* Area tangan Blackjack: satu tangan di tengah, hasil Split dua kolom sama lebar */
+.bj-player-area {
+  display: block;
+  width: 100%;
 }
 
-.game-table.is-poker .game-card-row.is-player .game-card-slot {
-  flex: 1 1 0;
+.bj-player-area.is-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  align-items: start;
+}
+
+.bj-hand {
   min-width: 0;
-  max-width: 4.4rem;
-  width: auto;
+  padding: 0.55rem;
+  border-radius: 16px;
+  background: rgba(22, 11, 46, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(205, 188, 247, 0.22);
+}
+
+.bj-hand.is-single {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.bj-hand.is-active {
+  background: rgba(29, 77, 67, 0.5);
+  box-shadow: inset 0 0 0 2px var(--md-sys-color-primary);
+}
+
+.bj-hand.is-waiting {
+  opacity: 0.72;
+}
+
+.bj-hand-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+}
+
+.bj-hand.is-active .bj-hand-head {
+  color: var(--md-sys-color-primary);
+}
+
+.bj-hand-total {
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(22, 11, 46, 0.85);
+  color: var(--md-sys-color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.bj-hand .game-card-slot {
+  flex-basis: 3.7rem;
+}
+
+.bj-hand.is-single .game-card-slot {
+  flex-basis: 4.4rem;
 }
 
 .game-deck-row {
@@ -3948,7 +4120,6 @@ body[data-page="home"] .doodle {
     3px 3px 0 #3f2278,
     6px 6px 0 rgba(22, 11, 46, 0.85),
     var(--shadow-sm);
-  transform: rotate(-7deg);
 }
 
 .game-deck svg {
@@ -3979,7 +4150,6 @@ body[data-page="home"] .doodle {
   background: transparent;
   font: inherit;
   perspective: 650px;
-  transform: rotate(var(--tilt, 0deg));
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -3995,7 +4165,7 @@ button.game-card:focus-visible {
 }
 
 .game-card.is-selected {
-  transform: rotate(var(--tilt, 0deg)) translateY(-0.5rem);
+  transform: none;
 }
 
 .game-card-inner {
@@ -4091,12 +4261,14 @@ button.game-card:focus-visible {
 
 .game-card-corner b {
   font-family: "Unbounded", system-ui, sans-serif;
-  font-size: clamp(0.74rem, 3.4vw, 0.98rem);
+  font-size: clamp(0.68rem, 3vw, 0.9rem);
+  font-size: clamp(0.62rem, 20cqw, 0.95rem);
   font-weight: 700;
 }
 
 .game-card-corner i {
-  font-size: clamp(0.62rem, 3vw, 0.82rem);
+  font-size: clamp(0.56rem, 2.6vw, 0.76rem);
+  font-size: clamp(0.52rem, 16cqw, 0.8rem);
   font-style: normal;
 }
 
@@ -4137,7 +4309,8 @@ button.game-card:focus-visible {
 .game-card-pip {
   position: absolute;
   transform: translate(-50%, -50%);
-  font-size: clamp(0.95rem, 4.8vw, 1.4rem);
+  font-size: clamp(0.8rem, 4vw, 1.12rem);
+  font-size: clamp(0.68rem, 24cqw, 1.18rem);
   line-height: 1;
 }
 
@@ -4162,7 +4335,8 @@ button.game-card:focus-visible {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -52%);
-  font-size: clamp(2.2rem, 11vw, 3.3rem);
+  font-size: clamp(1.9rem, 9vw, 2.7rem);
+  font-size: clamp(1.5rem, 54cqw, 2.9rem);
   line-height: 1;
 }
 
@@ -4184,7 +4358,7 @@ button.game-card:focus-visible {
   position: absolute;
   z-index: 3;
   left: 50%;
-  bottom: -0.62rem;
+  bottom: 0.4rem;
   padding: 0.14rem 0.55rem;
   border-radius: 999px;
   background: var(--md-sys-color-primary);
@@ -4229,7 +4403,6 @@ button.game-card:focus-visible {
 .game-chip[data-bet="50"] { background: #c81e42; }
 
 .game-chip.is-selected {
-  transform: scale(1.14);
   box-shadow: 0 0 0 3px var(--md-sys-color-primary), var(--shadow-md);
 }
 
@@ -9716,6 +9889,35 @@ var APP_SVG_ICONS = {
 
   var lastFocused = null;
   var isSending = false;
+  /* Jeda pengiriman: status mengirim tampil minimal selama ini sebelum
+     hasil berhasil/gagal muncul, dan sesudah berhasil tombol jeda dulu
+     supaya pesan tidak terkirim beruntun. */
+  var SEND_MIN_MS = 1200;
+  var COOLDOWN_MS = 5000;
+  var cooldownUntil = 0;
+  var cooldownTimer = null;
+
+  function waitMs(ms) {
+    return new Promise(function (resolve) { window.setTimeout(resolve, ms); });
+  }
+
+  function startCooldown() {
+    cooldownUntil = Date.now() + COOLDOWN_MS;
+    if (cooldownTimer) window.clearTimeout(cooldownTimer);
+    (function tick() {
+      var remaining = Math.ceil((cooldownUntil - Date.now()) / 1000);
+      if (remaining <= 0) {
+        cooldownTimer = null;
+        cooldownUntil = 0;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim";
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Terkirim, tunggu " + remaining + " detik";
+      cooldownTimer = window.setTimeout(tick, 250);
+    })();
+  }
 
   function syncAnonim(focusNama) {
     var anonim = anonimInput.checked;
@@ -9769,7 +9971,7 @@ var APP_SVG_ICONS = {
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (isSending) return;
+    if (isSending || Date.now() < cooldownUntil) return;
 
     var jenisInput = form.querySelector('input[name="bantuan-jenis"]:checked');
     var jenis = jenisInput ? jenisInput.value : "Bantuan";
@@ -9791,7 +9993,8 @@ var APP_SVG_ICONS = {
     isSending = true;
     submitBtn.disabled = true;
     submitBtn.textContent = "Mengirim…";
-    setStatus("", "");
+    setStatus("sending", "Mengirim pesan…");
+    var startedAt = Date.now();
 
     fetch("/api/bantuan", {
       method: "POST",
@@ -9802,15 +10005,25 @@ var APP_SVG_ICONS = {
       return res.json().catch(function () { return null; });
     }).then(function (data) {
       if (data && data.ok === false) throw new Error("ditolak server");
-      form.reset();
-      syncAnonim(false);
-      setStatus("success", "Pesan berhasil terkirim. Terima kasih!");
+      return true;
     }).catch(function () {
-      setStatus("error", "Pesan gagal terkirim. Coba lagi ya.");
-    }).then(function () {
+      return false;
+    }).then(function (ok) {
+      /* Hasil ditahan sampai jeda minimal lewat, biar terasa terkirim beneran. */
+      var elapsed = Date.now() - startedAt;
+      return waitMs(Math.max(0, SEND_MIN_MS - elapsed)).then(function () { return ok; });
+    }).then(function (ok) {
       isSending = false;
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Kirim";
+      if (ok) {
+        form.reset();
+        syncAnonim(false);
+        setStatus("success", "Pesan berhasil terkirim. Terima kasih!");
+        startCooldown();
+      } else {
+        setStatus("error", "Pesan gagal terkirim. Coba lagi ya.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim";
+      }
     });
   });
 
@@ -11257,8 +11470,7 @@ var APP_SVG_ICONS = {
   async function dealCardInto(slot, card, faceUp, table, delay, opts) {
     opts = opts || {};
     var el = makePlayingCard(card, { button: opts.button, tag: opts.tag, faceUp: false });
-    var tilt = opts.tilt || 0;
-    el.style.setProperty("--tilt", tilt + "deg");
+    var tilt = 0;
     slot.innerHTML = "";
     slot.appendChild(el);
     if (opts.onClick) el.addEventListener("click", opts.onClick);
@@ -11310,6 +11522,68 @@ var APP_SVG_ICONS = {
       } catch (err) {}
     }
     if (el.parentNode) el.parentNode.removeChild(el);
+  }
+
+  /* Pop up MENANG/KALAH/SERI di tengah meja, lengkap dengan alasan dan poin.
+     Tombol Main lagi memulai ronde berikutnya, Tutup buat melihat kartu. */
+  function makeResultPopup(table, onPlayAgain) {
+    var overlay = makeEl("div", "game-result");
+    overlay.hidden = true;
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-label", "Hasil ronde");
+    var card = makeEl("div", "game-result-card");
+    card.appendChild(owlSvg("game-result-owl"));
+    var title = makeEl("p", "game-result-title", "");
+    var reason = makeEl("p", "game-result-reason", "");
+    var pointsEl = makeEl("p", "game-result-points", "");
+    var actions = makeEl("div", "game-result-actions");
+    var againBtn = makeButton("game-action game-action-primary", "Main lagi");
+    var closeBtn = makeButton("game-action game-action-secondary", "Tutup");
+    actions.appendChild(againBtn);
+    actions.appendChild(closeBtn);
+    card.appendChild(title);
+    card.appendChild(reason);
+    card.appendChild(pointsEl);
+    card.appendChild(actions);
+    overlay.appendChild(card);
+    table.table.appendChild(overlay);
+
+    var timer = null;
+    function hide() {
+      if (timer) window.clearTimeout(timer);
+      timer = null;
+      overlay.hidden = true;
+    }
+    againBtn.addEventListener("click", function () {
+      hide();
+      onPlayAgain();
+    });
+    closeBtn.addEventListener("click", hide);
+    overlay.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") hide();
+    });
+
+    return {
+      hide: hide,
+      show: function (kind, reasonText, net) {
+        hide();
+        timer = window.setTimeout(function () {
+          timer = null;
+          if (!document.body.contains(table.table)) return;
+          overlay.className = "game-result" +
+            (kind === "lose" ? " is-lose" : kind === "push" ? " is-push" : "");
+          title.textContent = kind === "win" ? "MENANG" : kind === "lose" ? "KALAH" : "SERI";
+          reason.textContent = reasonText;
+          pointsEl.textContent = net > 0
+            ? "+" + net + " poin"
+            : net < 0
+              ? "-" + Math.abs(net) + " poin"
+              : "Taruhan balik";
+          overlay.hidden = false;
+          againBtn.focus();
+        }, 700);
+      }
+    };
   }
 
   function highlightCardRows(table, winner) {
@@ -11370,6 +11644,8 @@ var APP_SVG_ICONS = {
       ["wins", "Menang", 0]
     ]);
     var table = makeCardTable(ui, {});
+    table.table.classList.add("is-blackjack");
+    table.playerCards.classList.add("bj-player-area");
     var delay = makeDelay(cleanup);
 
     var points = 100;
@@ -11377,13 +11653,13 @@ var APP_SVG_ICONS = {
     var wins = 0;
     var phase = "bet"; /* bet | dealing | player | bot | done */
     var deck = [];
-    var player = [];
     var bot = [];
+    var hands = [];
+    var activeHand = 0;
+    var splitDone = false;
     var holeRevealed = false;
     var gen = 0;
-    var playerSlots = [];
     var botSlots = [];
-    var playerEls = [];
     var botEls = [];
 
     var syncChips = makeBetChips(ui, function () { return bet; }, function (amount) {
@@ -11397,17 +11673,111 @@ var APP_SVG_ICONS = {
     var hitBtn = makeButton("game-action game-action-primary", "Hit");
     var standBtn = makeButton("game-action game-action-secondary", "Stand");
     var doubleBtn = makeButton("game-action game-action-secondary", "Double");
+    var splitBtn = makeButton("game-action game-action-secondary", "Split");
     var restartBtn = makeButton("game-action game-action-secondary", "Main lagi");
     ui.actions.appendChild(dealBtn);
     ui.actions.appendChild(hitBtn);
     ui.actions.appendChild(standBtn);
     ui.actions.appendChild(doubleBtn);
+    ui.actions.appendChild(splitBtn);
     ui.actions.appendChild(restartBtn);
-    ui.hint.textContent = "Poin mainan, bukan uang asli. Hit ambil kartu, Stand berhenti, Double taruhan dua kali lipat lalu ambil satu kartu. Dekati 21 tanpa lewat, bot berhenti di 17, Blackjack dibayar 3 banding 2.";
+    ui.hint.textContent = "Poin mainan, bukan uang asli. Hit ambil kartu, Stand berhenti, Double taruhan dua kali lipat lalu ambil satu kartu. Dua kartu pertama yang kembar nilainya bisa Split jadi dua tangan dengan taruhan dobel, tiap tangan dimainkan bergantian; Split As cuma dapat satu kartu tiap tangan. Dekati 21 tanpa lewat, bot berhenti di 17, Blackjack dibayar 3 banding 2.";
+    var resultPopup = makeResultPopup(table, function () { deal(); });
+
+    function newHand(cards, handBet, fromSplit) {
+      return {
+        cards: cards || [],
+        bet: handBet,
+        els: [],
+        slots: [],
+        row: null,
+        wrap: null,
+        headName: null,
+        headTotal: null,
+        done: false,
+        result: null,
+        fromSplit: !!fromSplit
+      };
+    }
+
+    function totalBet() {
+      return hands.reduce(function (sum, hand) { return sum + hand.bet; }, 0);
+    }
+
+    function handTotal(hand) {
+      return blackjackValue(hand.cards).total;
+    }
+
+    function cardValue(card) {
+      return card.rank === 1 ? 1 : Math.min(card.rank, 10);
+    }
+
+    /* Aturan asli: Split hanya untuk dua kartu pertama yang kembar nilainya
+       (10/J/Q/K sama-sama bernilai 10, As dengan As), sekali per ronde. */
+    function pairToSplit() {
+      var hand = hands[activeHand];
+      return phase === "player" && !splitDone && hands.length === 1 && hand &&
+        hand.cards.length === 2 &&
+        cardValue(hand.cards[0]) === cardValue(hand.cards[1]);
+    }
+
+    function renderHands(emptySlots) {
+      table.playerCards.innerHTML = "";
+      table.playerCards.classList.toggle("is-split", hands.length > 1);
+      hands.forEach(function (hand, index) {
+        var wrap = makeEl("div", "bj-hand" + (hands.length === 1 ? " is-single" : ""));
+        if (hands.length > 1) {
+          var head = makeEl("div", "bj-hand-head");
+          hand.headName = makeEl("span", "", "TANGAN " + (index + 1));
+          hand.headTotal = makeEl("span", "bj-hand-total", "-");
+          head.appendChild(hand.headName);
+          head.appendChild(hand.headTotal);
+          wrap.appendChild(head);
+        } else {
+          hand.headName = null;
+          hand.headTotal = null;
+        }
+        var row = makeEl("div", "game-card-row");
+        hand.slots = [];
+        var count = Math.max(hand.cards.length, emptySlots || 0);
+        for (var i = 0; i < count; i++) {
+          var slot = makeEl("div", "game-card-slot");
+          if (hand.els[i]) slot.appendChild(hand.els[i]);
+          row.appendChild(slot);
+          hand.slots.push(slot);
+        }
+        wrap.appendChild(row);
+        hand.wrap = wrap;
+        hand.row = row;
+        table.playerCards.appendChild(wrap);
+      });
+    }
+
+    function updateHandChrome() {
+      hands.forEach(function (hand, index) {
+        if (!hand.wrap) return;
+        hand.wrap.className = "bj-hand" +
+          (hands.length === 1 ? " is-single" : "") +
+          (hands.length > 1 && phase === "player" && index === activeHand ? " is-active" : "") +
+          (hands.length > 1 && phase === "player" && index > activeHand ? " is-waiting" : "");
+        if (hand.headName) {
+          hand.headName.textContent = "TANGAN " + (index + 1);
+        }
+        if (hand.headTotal) {
+          hand.headTotal.textContent = hand.cards.length
+            ? (hand.result
+              ? handTotal(hand) + " • " + hand.result
+              : blackjackTotalText(hand.cards) + " • " + hand.bet + " poin")
+            : "-";
+        }
+      });
+    }
 
     function sync() {
+      var hand = hands[activeHand];
       ui.statEls.points.textContent = String(points);
-      ui.statEls.bet.textContent = String(bet);
+      ui.statEls.bet.textContent = String(
+        phase === "bet" || phase === "done" ? bet : (totalBet() || bet));
       ui.statEls.wins.textContent = String(wins);
       syncChips(phase === "bet" || phase === "done");
       dealBtn.hidden = !(phase === "bet" || phase === "done");
@@ -11415,32 +11785,44 @@ var APP_SVG_ICONS = {
       hitBtn.hidden = phase !== "player";
       standBtn.hidden = phase !== "player";
       doubleBtn.hidden = phase !== "player";
-      doubleBtn.disabled = player.length !== 2 || points < bet;
+      doubleBtn.disabled = !hand || hand.cards.length !== 2 || points < hand.bet;
+      splitBtn.hidden = !pairToSplit();
+      splitBtn.disabled = !hand || points < hand.bet;
       restartBtn.hidden = phase === "player";
       table.pot.textContent = phase === "bet"
         ? "Poin mainan, taruhan " + bet
-        : "Taruhan di meja: " + bet + " poin";
-      table.playerInfo.textContent = player.length
-        ? "Total " + blackjackTotalText(player)
-        : "-";
+        : "Taruhan di meja: " + totalBet() + " poin" + (hands.length > 1 ? " (2 tangan)" : "");
+      if (!hands.length || !hands[0].cards.length) {
+        table.playerInfo.textContent = "-";
+      } else if (hands.length > 1) {
+        table.playerInfo.textContent = phase === "player"
+          ? "Giliran Tangan " + (activeHand + 1)
+          : "T1 " + handTotal(hands[0]) +
+            " • T2 " + handTotal(hands[1]);
+      } else {
+        table.playerInfo.textContent = "Total " + blackjackTotalText(hands[0].cards);
+      }
       if (!bot.length) table.botInfo.textContent = "-";
       else if (!holeRevealed) {
         table.botInfo.textContent = "Terlihat " + blackjackTotalText([bot[0]]) + " + ?";
       } else {
         table.botInfo.textContent = "Total " + blackjackTotalText(bot);
       }
+      updateHandChrome();
     }
 
     function resetTable(message) {
       gen++;
+      resultPopup.hide();
       phase = "bet";
-      player = [];
       bot = [];
+      hands = [newHand([], bet, false)];
+      activeHand = 0;
+      splitDone = false;
       holeRevealed = false;
-      playerEls = [];
       botEls = [];
-      playerSlots = makeCardSlots(table.playerCards, 2);
       botSlots = makeCardSlots(table.botCards, 2);
+      renderHands(2);
       ui.status.textContent = message;
       table.setSpeech("Ayo, pasang taruhanmu. Aku yang bagi kartunya.");
       sync();
@@ -11455,19 +11837,107 @@ var APP_SVG_ICONS = {
       sync();
     }
 
-    function settle(kind, message, speech, mood) {
+    function settleHands(results, message, speech, mood, reason) {
       phase = "done";
       var credit = 0;
-      if (kind === "blackjack") credit = bet + Math.floor(bet * 1.5);
-      else if (kind === "win") credit = bet * 2;
-      else if (kind === "push") credit = bet;
+      var labels = { blackjack: "Blackjack", win: "Menang", lose: "Kalah", push: "Seri" };
+      results.forEach(function (result, index) {
+        credit += result.credit;
+        hands[index].result = labels[result.kind];
+        if (result.kind === "win" || result.kind === "blackjack") wins++;
+        hands[index].els.forEach(function (el) {
+          if (!el) return;
+          el.classList.toggle("is-win", result.kind === "win" || result.kind === "blackjack");
+          el.classList.toggle("is-lose", result.kind === "lose");
+        });
+      });
       points += credit;
-      if (kind === "win" || kind === "blackjack") wins++;
-      highlightCardRows(table, kind === "push" ? "push" : (credit > bet || kind === "blackjack" ? "player" : "bot"));
-      if (kind === "push") highlightCardRows(table, "push");
+      var anyWin = results.some(function (r) { return r.kind === "win" || r.kind === "blackjack"; });
+      var anyLose = results.some(function (r) { return r.kind === "lose"; });
+      botEls.forEach(function (el) {
+        if (!el) return;
+        el.classList.toggle("is-win", anyLose && !anyWin);
+        el.classList.toggle("is-lose", anyWin && !anyLose);
+      });
       ui.status.textContent = message;
       table.setSpeech(speech, mood);
       sync();
+      var net = credit - totalBet();
+      resultPopup.show(net > 0 ? "win" : net < 0 ? "lose" : "push", reason || message, net);
+    }
+
+    function settleSingle(kind, message, speech, mood, reason) {
+      var hand = hands[0];
+      var credit = 0;
+      if (kind === "blackjack") credit = hand.bet + Math.floor(hand.bet * 1.5);
+      else if (kind === "win") credit = hand.bet * 2;
+      else if (kind === "push") credit = hand.bet;
+      settleHands([{ kind: kind, credit: credit }], message, speech, mood, reason);
+    }
+
+    async function dealToHand(hand, myGen) {
+      var card = deck.pop();
+      hand.cards.push(card);
+      var slot = addCardSlot(hand.row);
+      hand.slots.push(slot);
+      var el = await dealCardInto(slot, card, true, table, delay, {});
+      if (myGen !== gen) return null;
+      hand.els.push(el);
+      sync();
+      return el;
+    }
+
+    async function finishPlayerHands(myGen) {
+      var anyLive = hands.some(function (hand) { return handTotal(hand) <= 21; });
+      if (anyLive) {
+        botTurn(myGen);
+        return;
+      }
+      /* Semua tangan kelewatan: bot cukup membuka kartu, tidak ambil lagi. */
+      phase = "bot";
+      sync();
+      await delay(450);
+      if (myGen !== gen) return;
+      await revealHole(myGen);
+      if (myGen !== gen) return;
+      if (hands.length === 1) {
+        settleSingle("lose",
+          "Kelewatan di " + handTotal(hands[0]) + ". Bot menang, taruhan " + hands[0].bet + " poin melayang.",
+          "Kelewatan di " + handTotal(hands[0]) + ". Hehe, aku menang!", "happy",
+          "Kamu bust " + handTotal(hands[0]) + ", bot " + blackjackValue(bot).total);
+      } else {
+        settleHands(
+          hands.map(function () { return { kind: "lose", credit: 0 }; }),
+          "Dua-duanya kelewatan, Tangan 1 di " + handTotal(hands[0]) +
+            " dan Tangan 2 di " + handTotal(hands[1]) +
+            ". Taruhan " + totalBet() + " poin melayang.",
+          "Dua tangan kelewatan semua. Aku menang besar!", "happy",
+          "Tangan 1 bust " + handTotal(hands[0]) + ", Tangan 2 bust " + handTotal(hands[1]));
+      }
+    }
+
+    /* Tangan aktif selesai (Stand, bust, 21, atau Double):
+       lanjut ke tangan berikutnya, atau ke giliran bot. */
+    async function advanceHand(myGen) {
+      hands[activeHand].done = true;
+      if (activeHand + 1 < hands.length) {
+        activeHand++;
+        var hand = hands[activeHand];
+        var total = handTotal(hand);
+        phase = "player";
+        ui.status.textContent = "Sekarang Tangan " + (activeHand + 1) +
+          ", total " + blackjackTotalText(hand.cards) + ". Hit atau Stand?";
+        table.setSpeech("Tangan " + (activeHand + 1) + " sekarang, totalmu " + total + ".");
+        sync();
+        if (total === 21) {
+          ui.status.textContent = "Tangan " + (activeHand + 1) + " langsung 21. Giliran bot.";
+          await delay(650);
+          if (myGen !== gen) return;
+          advanceHand(myGen);
+        }
+        return;
+      }
+      finishPlayerHands(myGen);
     }
 
     async function botTurn(myGen) {
@@ -11488,7 +11958,7 @@ var APP_SVG_ICONS = {
         bot.push(card);
         var slot = addCardSlot(table.botCards);
         botSlots.push(slot);
-        var el = await dealCardInto(slot, card, true, table, delay, { tilt: (bot.length % 3 - 1) * 3 });
+        var el = await dealCardInto(slot, card, true, table, delay, {});
         if (myGen !== gen) return;
         botEls.push(el);
         sync();
@@ -11497,24 +11967,63 @@ var APP_SVG_ICONS = {
       }
 
       var botTotal = blackjackValue(bot).total;
-      var playerTotal = blackjackValue(player).total;
-      if (botTotal > 21) {
-        settle("win",
-          "Bot kelewatan di " + botTotal + ". Kamu menang " + bet + " poin.",
-          "Kelewatan! Kartuku " + botTotal + ", kamu yang menang.", "sad");
-      } else if (playerTotal > botTotal) {
-        settle("win",
-          playerTotal + " lawan " + botTotal + ". Kamu menang " + bet + " poin.",
-          "Yah, " + playerTotal + " lawan " + botTotal + ". Kalah aku.", "sad");
-      } else if (playerTotal < botTotal) {
-        settle("lose",
-          playerTotal + " lawan " + botTotal + ". Bot menang, taruhan " + bet + " poin melayang.",
-          "Hehe, " + botTotal + " lawan " + playerTotal + ". Aku menang!", "happy");
-      } else {
-        settle("push",
-          "Sama-sama " + playerTotal + ". Seri, taruhan balik.",
-          "Seri. Sama kuat kita malam ini.");
+      var results = hands.map(function (hand) {
+        var playerTotal = handTotal(hand);
+        if (playerTotal > 21) return { kind: "lose", credit: 0 };
+        if (botTotal > 21 || playerTotal > botTotal) return { kind: "win", credit: hand.bet * 2 };
+        if (playerTotal < botTotal) return { kind: "lose", credit: 0 };
+        return { kind: "push", credit: hand.bet };
+      });
+
+      if (hands.length === 1) {
+        var playerTotal = handTotal(hands[0]);
+        var handBet = hands[0].bet;
+        if (botTotal > 21) {
+          settleSingle("win",
+            "Bot kelewatan di " + botTotal + ". Kamu menang " + handBet + " poin.",
+            "Kelewatan! Kartuku " + botTotal + ", kamu yang menang.", "sad",
+            "Bot bust " + botTotal + ", kamu " + playerTotal);
+        } else if (playerTotal > botTotal) {
+          settleSingle("win",
+            playerTotal + " lawan " + botTotal + ". Kamu menang " + handBet + " poin.",
+            "Yah, " + playerTotal + " lawan " + botTotal + ". Kalah aku.", "sad",
+            "Kamu " + playerTotal + ", bot " + botTotal);
+        } else if (playerTotal < botTotal) {
+          settleSingle("lose",
+            playerTotal + " lawan " + botTotal + ". Bot menang, taruhan " + handBet + " poin melayang.",
+            "Hehe, " + botTotal + " lawan " + playerTotal + ". Aku menang!", "happy",
+            "Kamu " + playerTotal + ", bot " + botTotal);
+        } else {
+          settleSingle("push",
+            "Sama-sama " + playerTotal + ". Seri, taruhan balik.",
+            "Seri. Sama kuat kita malam ini.", undefined,
+            "Kamu " + playerTotal + ", bot " + botTotal);
+        }
+        return;
       }
+
+      var words = { win: "menang", lose: "kalah", push: "seri" };
+      var parts = results.map(function (result, index) {
+        return handTotal(hands[index]) > 21
+          ? "Tangan " + (index + 1) + " bust " + handTotal(hands[index])
+          : "Tangan " + (index + 1) + " (" + handTotal(hands[index]) + ") " + words[result.kind];
+      });
+      var credit = results.reduce(function (sum, r) { return sum + r.credit; }, 0);
+      var net = credit - totalBet();
+      var tail = net > 0
+        ? "Kamu untung " + net + " poin."
+        : net < 0
+          ? "Kamu rugi " + Math.abs(net) + " poin."
+          : "Poin taruhan balik semua.";
+      settleHands(results,
+        "Bot " + botTotal + ". " + parts.join(", ") + ". " + tail,
+        net > 0
+          ? "Bot " + botTotal + ". Dua tanganmu lebih kuat, aku kalah."
+          : net < 0
+            ? "Bot " + botTotal + ". Hehe, mejanya punyaku malam ini."
+            : "Bot " + botTotal + ". Impas kita.",
+        net > 0 ? "sad" : net < 0 ? "happy" : undefined,
+        (botTotal > 21 ? "Bot bust " + botTotal : "Bot " + botTotal) + ". " + parts.join(", "));
     }
 
     async function deal() {
@@ -11525,43 +12034,45 @@ var APP_SVG_ICONS = {
       }
       if (bet > points) bet = points >= 20 ? 20 : 10;
       var myGen = ++gen;
+      resultPopup.hide();
       points -= bet;
       phase = "dealing";
       deck = shuffledDeck();
-      player = [];
       bot = [];
+      hands = [newHand([], bet, false)];
+      activeHand = 0;
+      splitDone = false;
       holeRevealed = false;
-      playerEls = [];
       botEls = [];
-      playerSlots = makeCardSlots(table.playerCards, 2);
       botSlots = makeCardSlots(table.botCards, 2);
+      renderHands(2);
       ui.status.textContent = "Bot lagi menebarkan kartu dari deck.";
       table.setSpeech("Kutebar kartunya satu-satu ya.");
       sync();
 
+      var hand = hands[0];
       var order = [
-        { hand: player, slots: playerSlots, index: 0, faceUp: true, tilt: -4 },
-        { hand: bot, slots: botSlots, index: 0, faceUp: true, tilt: -4 },
-        { hand: player, slots: playerSlots, index: 1, faceUp: true, tilt: 4 },
-        { hand: bot, slots: botSlots, index: 1, faceUp: false, tilt: 4 }
+        { toHand: true, index: 0, faceUp: true },
+        { toHand: false, index: 0, faceUp: true },
+        { toHand: true, index: 1, faceUp: true },
+        { toHand: false, index: 1, faceUp: false }
       ];
       for (var i = 0; i < order.length; i++) {
         var step = order[i];
         var card = deck.pop();
-        step.hand.push(card);
-        var el = await dealCardInto(step.slots[step.index], card, step.faceUp, table, delay, {
-          tilt: step.tilt,
-          flipWait: 220
-        });
+        if (step.toHand) hand.cards.push(card);
+        else bot.push(card);
+        var slot = step.toHand ? hand.slots[step.index] : botSlots[step.index];
+        var el = await dealCardInto(slot, card, step.faceUp, table, delay, { flipWait: 220 });
         if (myGen !== gen) return;
-        if (step.hand === player) playerEls[step.index] = el;
+        if (step.toHand) hand.els[step.index] = el;
         else botEls[step.index] = el;
         sync();
         await delay(140);
         if (myGen !== gen) return;
       }
 
-      var playerBj = blackjackValue(player).total === 21;
+      var playerBj = handTotal(hand) === 21;
       var botBj = blackjackValue(bot).total === 21;
       if (playerBj || botBj) {
         table.setSpeech(playerBj ? "Wah, 21 langsung?" : "Kartuku bagus nih, kubuka ya.");
@@ -11570,102 +12081,197 @@ var APP_SVG_ICONS = {
         await revealHole(myGen);
         if (myGen !== gen) return;
         if (playerBj && botBj) {
-          settle("push", "Sama-sama Blackjack. Seri, taruhan balik.",
-            "Dua-duanya Blackjack. Seri deh.");
+          settleSingle("push", "Sama-sama Blackjack. Seri, taruhan balik.",
+            "Dua-duanya Blackjack. Seri deh.", undefined,
+            "Sama-sama Blackjack");
         } else if (playerBj) {
-          settle("blackjack",
-            "Blackjack! Kamu dapat " + Math.floor(bet * 1.5) + " poin bonus.",
-            "Blackjack beneran. Aku kalah telak.", "sad");
+          settleSingle("blackjack",
+            "Blackjack! Kamu dapat " + Math.floor(hand.bet * 1.5) + " poin bonus.",
+            "Blackjack beneran. Aku kalah telak.", "sad",
+            "Blackjack! Kamu 21, bot " + blackjackValue(bot).total);
         } else {
-          settle("lose", "Bot Blackjack. Taruhan " + bet + " poin melayang.",
-            "Blackjack! Malam ini aku yang hoki.", "happy");
+          settleSingle("lose", "Bot Blackjack. Taruhan " + hand.bet + " poin melayang.",
+            "Blackjack! Malam ini aku yang hoki.", "happy",
+            "Bot Blackjack, kamu " + handTotal(hand));
         }
         return;
       }
 
       phase = "player";
-      ui.status.textContent = "Kartumu " + blackjackTotalText(player) + ". Hit atau Stand?";
-      table.setSpeech("Kartu terbukaku " + rankLabel(bot[0].rank) + ". Giliranmu, berani Hit?");
+      if (pairToSplit()) {
+        ui.status.textContent = "Kartu kembar, total " + blackjackTotalText(hand.cards) +
+          ". Bisa Split jadi dua tangan, atau Hit/Stand biasa.";
+        table.setSpeech("Kartumu kembar tuh. Mau Split jadi dua tangan?");
+      } else {
+        ui.status.textContent = "Kartumu " + blackjackTotalText(hand.cards) + ". Hit atau Stand?";
+        table.setSpeech("Kartu terbukaku " + rankLabel(bot[0].rank) + ". Giliranmu, berani Hit?");
+      }
+      sync();
+    }
+
+    async function split() {
+      if (!pairToSplit()) return;
+      var hand = hands[0];
+      if (points < hand.bet) return;
+      var myGen = gen;
+      var splitAces = hand.cards[0].rank === 1;
+      phase = "dealing";
+      splitDone = true;
+      points -= hand.bet;
+
+      var firstEl = hand.els[0];
+      var secondEl = hand.els[1];
+      var firstRect = firstEl ? firstEl.getBoundingClientRect() : null;
+      var secondRect = secondEl ? secondEl.getBoundingClientRect() : null;
+
+      var secondCard = hand.cards.pop();
+      hand.els.pop();
+      hand.fromSplit = true;
+      var hand2 = newHand([secondCard], hand.bet, true);
+      hand2.els = [secondEl];
+      hands.push(hand2);
+      activeHand = 0;
+      renderHands(0);
+
+      ui.status.textContent = "Split! Taruhan dobel jadi " + totalBet() +
+        " poin, kartu baru ditebar ke tiap tangan.";
+      table.setSpeech(splitAces
+        ? "Split As. Aturannya tiap tangan cuma dapat satu kartu."
+        : "Di-split jadi dua tangan. Taruhannya dobel ya.");
+      sync();
+
+      /* Kartu kembar meluncur ke kolom tangannya masing-masing. */
+      var moves = [];
+      [[firstEl, firstRect], [secondEl, secondRect]].forEach(function (pair) {
+        var el = pair[0];
+        var before = pair[1];
+        if (!el || !before || reducedMotion() || !el.animate) return;
+        var after = el.getBoundingClientRect();
+        var dx = before.left - after.left;
+        var dy = before.top - after.top;
+        if (!dx && !dy) return;
+        try {
+          moves.push(el.animate([
+            { transform: "translate(" + dx + "px," + dy + "px)" },
+            { transform: "translate(0,0)" }
+          ], { duration: 460, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }).finished);
+        } catch (err) {}
+      });
+      if (moves.length) {
+        try { await Promise.all(moves); } catch (err) {}
+        if (myGen !== gen) return;
+      } else {
+        await delay(300);
+        if (myGen !== gen) return;
+      }
+
+      if (!await dealToHand(hands[0], myGen)) return;
+      await delay(180);
+      if (myGen !== gen) return;
+      if (!await dealToHand(hands[1], myGen)) return;
+
+      if (splitAces) {
+        ui.status.textContent = "Split As selesai: Tangan 1 total " + handTotal(hands[0]) +
+          ", Tangan 2 total " + handTotal(hands[1]) + ". Giliran bot.";
+        table.setSpeech("Satu kartu tiap tangan, sesuai aturan. Giliranku.");
+        sync();
+        await delay(700);
+        if (myGen !== gen) return;
+        finishPlayerHands(myGen);
+        return;
+      }
+
+      phase = "player";
+      activeHand = 0;
+      if (handTotal(hands[0]) === 21) {
+        ui.status.textContent = "Tangan 1 langsung 21. Lanjut Tangan 2.";
+        table.setSpeech("Tangan pertamamu 21. Tangan kedua sekarang.");
+        sync();
+        await delay(700);
+        if (myGen !== gen) return;
+        advanceHand(myGen);
+        return;
+      }
+      ui.status.textContent = "Tangan 1 total " + blackjackTotalText(hands[0].cards) +
+        ". Hit atau Stand? Tangan 2 menunggu di " + blackjackTotalText(hands[1].cards) + ".";
+      table.setSpeech("Mainkan Tangan 1 dulu, baru Tangan 2.");
       sync();
     }
 
     async function hit() {
       if (phase !== "player") return;
       var myGen = gen;
+      var hand = hands[activeHand];
       phase = "dealing";
       sync();
-      table.setSpeech("Satu kartu buat kamu, meluncur.");
-      var card = deck.pop();
-      player.push(card);
-      var slot = addCardSlot(table.playerCards);
-      playerSlots.push(slot);
-      var el = await dealCardInto(slot, card, true, table, delay, { tilt: (player.length % 3 - 1) * 3 });
-      if (myGen !== gen) return;
-      playerEls.push(el);
-      var total = blackjackValue(player).total;
+      table.setSpeech(hands.length > 1
+        ? "Satu kartu buat Tangan " + (activeHand + 1) + ", meluncur."
+        : "Satu kartu buat kamu, meluncur.");
+      if (!await dealToHand(hand, myGen)) return;
+      var total = handTotal(hand);
       sync();
       if (total > 21) {
-        await revealHole(myGen);
-        if (myGen !== gen) return;
-        settle("lose",
-          "Kelewatan di " + total + ". Bot menang, taruhan " + bet + " poin melayang.",
-          "Kelewatan di " + total + ". Hehe, aku menang!", "happy");
-      } else if (total === 21) {
-        ui.status.textContent = "21 pas. Sekarang giliran bot.";
-        table.setSpeech("21 pas. Giliranku sekarang, tunggu ya.");
+        ui.status.textContent = hands.length > 1
+          ? "Tangan " + (activeHand + 1) + " kelewatan di " + total + "."
+          : "Kelewatan di " + total + ".";
+        table.setSpeech("Kelewatan di " + total + ".");
         await delay(600);
         if (myGen !== gen) return;
-        botTurn(myGen);
+        advanceHand(myGen);
+      } else if (total === 21) {
+        ui.status.textContent = hands.length > 1
+          ? "Tangan " + (activeHand + 1) + " pas 21."
+          : "21 pas. Sekarang giliran bot.";
+        table.setSpeech("21 pas.");
+        await delay(600);
+        if (myGen !== gen) return;
+        advanceHand(myGen);
       } else {
         phase = "player";
-        ui.status.textContent = "Total " + blackjackTotalText(player) + ". Hit lagi atau Stand?";
+        ui.status.textContent = hands.length > 1
+          ? "Tangan " + (activeHand + 1) + " total " + blackjackTotalText(hand.cards) + ". Hit lagi atau Stand?"
+          : "Total " + blackjackTotalText(hand.cards) + ". Hit lagi atau Stand?";
         table.setSpeech(total >= 17 ? "Sudah " + total + ", masih berani?" : "Baru " + total + ". Hit lagi?");
         sync();
       }
     }
 
     async function doubleDown() {
-      if (phase !== "player" || player.length !== 2 || points < bet) return;
+      var hand = hands[activeHand];
+      if (phase !== "player" || !hand || hand.cards.length !== 2 || points < hand.bet) return;
       var myGen = gen;
-      points -= bet;
-      bet = bet * 2;
+      points -= hand.bet;
+      hand.bet = hand.bet * 2;
       phase = "dealing";
-      ui.status.textContent = "Double! Taruhan jadi " + bet + " poin, satu kartu terakhir.";
+      ui.status.textContent = "Double! Taruhan " + (hands.length > 1 ? "Tangan " + (activeHand + 1) + " " : "") +
+        "jadi " + hand.bet + " poin, satu kartu terakhir.";
       table.setSpeech("Double? Berani juga kamu. Satu kartu saja ya.");
       sync();
       await delay(450);
       if (myGen !== gen) return;
-      var card = deck.pop();
-      player.push(card);
-      var slot = addCardSlot(table.playerCards);
-      playerSlots.push(slot);
-      var el = await dealCardInto(slot, card, true, table, delay, { tilt: 3 });
-      if (myGen !== gen) return;
-      playerEls.push(el);
+      if (!await dealToHand(hand, myGen)) return;
+      var total = handTotal(hand);
+      ui.status.textContent = hands.length > 1
+        ? "Tangan " + (activeHand + 1) + " berhenti di " + total + " sesudah Double."
+        : "Total " + total + ". Sekarang giliran bot.";
       sync();
-      var total = blackjackValue(player).total;
-      if (total > 21) {
-        await revealHole(myGen);
-        if (myGen !== gen) return;
-        settle("lose",
-          "Double-nya kelewatan di " + total + ". Taruhan " + bet + " poin melayang.",
-          "Double tapi kelewatan. Aku menang besar!", "happy");
-      } else {
-        ui.status.textContent = "Total " + total + ". Sekarang giliran bot.";
-        await delay(550);
-        if (myGen !== gen) return;
-        botTurn(myGen);
-      }
+      await delay(600);
+      if (myGen !== gen) return;
+      advanceHand(myGen);
     }
 
     dealBtn.addEventListener("click", deal);
     hitBtn.addEventListener("click", hit);
     standBtn.addEventListener("click", function () {
       if (phase !== "player") return;
-      ui.status.textContent = "Stand di " + blackjackTotalText(player) + ". Giliran bot.";
-      botTurn(gen);
+      var hand = hands[activeHand];
+      ui.status.textContent = hands.length > 1
+        ? "Tangan " + (activeHand + 1) + " Stand di " + blackjackTotalText(hand.cards) + "."
+        : "Stand di " + blackjackTotalText(hand.cards) + ". Giliran bot.";
+      advanceHand(gen);
     });
     doubleBtn.addEventListener("click", doubleDown);
+    splitBtn.addEventListener("click", split);
     restartBtn.addEventListener("click", function () {
       points = 100;
       bet = 10;
@@ -11676,6 +12282,8 @@ var APP_SVG_ICONS = {
       var key = e.key.toLowerCase();
       if (phase === "player" && key === "h") { e.preventDefault(); hit(); }
       else if (phase === "player" && key === "s") { e.preventDefault(); standBtn.click(); }
+      else if (phase === "player" && key === "d") { e.preventDefault(); doubleDown(); }
+      else if (phase === "player" && key === "p") { e.preventDefault(); split(); }
       else if ((phase === "bet" || phase === "done") && (key === " " || key === "enter")) {
         e.preventDefault();
         deal();
@@ -11683,7 +12291,6 @@ var APP_SVG_ICONS = {
     });
     resetTable("Lawan bot burung hantu. Pasang taruhan, lalu Bagi kartu.");
   }
-
   /* Nilai kombinasi poker 5 kartu, lengkap dengan penentu seri. */
   function evaluatePoker(hand) {
     var ranks = hand.map(function (card) { return card.rank === 1 ? 14 : card.rank; });
@@ -11810,6 +12417,7 @@ var APP_SVG_ICONS = {
       sync();
     });
 
+    ui.actions.classList.add("game-actions-3");
     var dealBtn = makeButton("game-action game-action-primary", "Bagi kartu");
     var drawBtn = makeButton("game-action game-action-primary", "Tukar kartu");
     var restartBtn = makeButton("game-action game-action-secondary", "Main lagi");
@@ -11817,6 +12425,7 @@ var APP_SVG_ICONS = {
     ui.actions.appendChild(drawBtn);
     ui.actions.appendChild(restartBtn);
     ui.hint.textContent = "Poin mainan, bukan uang asli. Ketuk kartu yang mau diganti, sisanya disimpan. Bot juga menukar kartunya, lalu kombinasi terbaik yang menang. Urutan kuat: Royal Flush, Straight Flush, Empat Sejenis, Full House, Flush, Straight, Tiga Sejenis, Dua Pasang, Sepasang.";
+    var resultPopup = makeResultPopup(table, function () { deal(); });
 
     function selectedCount() {
       return selected.filter(Boolean).length;
@@ -11856,6 +12465,7 @@ var APP_SVG_ICONS = {
 
     function resetTable(message) {
       gen++;
+      resultPopup.hide();
       phase = "bet";
       player = [];
       bot = [];
@@ -11886,6 +12496,7 @@ var APP_SVG_ICONS = {
       }
       if (bet > points) bet = points >= 20 ? 20 : 10;
       var myGen = ++gen;
+      resultPopup.hide();
       points -= bet;
       phase = "dealing";
       deck = shuffledDeck();
@@ -12016,6 +12627,12 @@ var APP_SVG_ICONS = {
       var botValue = evaluatePoker(bot);
       var result = comparePoker(playerValue, botValue);
       phase = "done";
+      var reason = playerValue.name === botValue.name
+        ? (result === 0
+          ? "Sama-sama " + playerValue.name
+          : playerValue.name + " lawan " + botValue.name +
+            ", kartu penentu " + (result > 0 ? "kamu" : "bot") + " lebih tinggi")
+        : playerValue.name + " lawan " + botValue.name;
       if (result > 0) {
         points += bet * 2;
         wins++;
@@ -12033,6 +12650,8 @@ var APP_SVG_ICONS = {
         table.setSpeech("Sama persis. Seri, pot dibagi.");
       }
       sync();
+      resultPopup.show(result > 0 ? "win" : result < 0 ? "lose" : "push",
+        reason, result > 0 ? bet : result < 0 ? -bet : 0);
     }
 
     dealBtn.addEventListener("click", deal);
