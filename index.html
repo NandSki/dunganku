@@ -5275,6 +5275,300 @@ body[data-page="home"] .drawer { display: none !important; }
   grid-template-columns: minmax(0, 1fr);
   max-width: min(220px, 64vw);
 }
+
+/* Dynamic Island: pil merek jadi kapsul hitam-ungu gelap di tengah atas.
+   Diam = merek (maskot + nama + tagline + titik kamera), musik main =
+   kapsul melebar ke samping (sampul kecil + judul/artis + eq bars),
+   jeda/berhenti = menyusut balik jadi merek. Lebar & tinggi ditransisi
+   pakai easing pegas (overshoot dikit lalu menetap) ala iPhone, isi
+   dua lapisnya crossfade bergeser — tidak ada lompatan tiba-tiba. */
+.dynamic-island {
+  position: relative;
+  z-index: 21;
+  flex: none;
+  width: 302px;
+  max-width: calc(100vw - 2rem);
+  height: 58px;
+  padding: 0;
+  border: 1px solid rgba(99, 242, 198, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #1e113d 0%, #0c0520 100%);
+  box-shadow: 0 10px 30px rgba(5, 2, 15, 0.55), inset 0 1px 0 rgba(230, 221, 255, 0.14);
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    width 680ms cubic-bezier(0.34, 1.38, 0.64, 1),
+    max-width 680ms cubic-bezier(0.34, 1.38, 0.64, 1),
+    height 680ms cubic-bezier(0.34, 1.38, 0.64, 1),
+    border-color 420ms ease,
+    box-shadow 520ms ease,
+    transform 160ms var(--md-sys-easing-emphasized);
+}
+.dynamic-island.is-playing {
+  width: 462px;
+  max-width: calc(100vw - 1.25rem);
+  height: 66px;
+  border-color: rgba(99, 242, 198, 0.38);
+  box-shadow: 0 14px 38px rgba(5, 2, 15, 0.6), 0 0 26px rgba(99, 242, 198, 0.18),
+    inset 0 1px 0 rgba(230, 221, 255, 0.18);
+}
+.dynamic-island:hover { border-color: rgba(99, 242, 198, 0.42); }
+.dynamic-island:active { transform: scale(0.97); }
+.dynamic-island:focus-visible {
+  outline: 3px solid var(--brand-mint);
+  outline-offset: 3px;
+}
+/* Kilau halus menyapu kapsul sesekali, tanda island-nya hidup */
+.dynamic-island::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(230, 221, 255, 0.09) 50%, transparent 58%);
+  transform: translateX(-120%);
+  animation: island-sheen 7s ease-in-out infinite;
+}
+@keyframes island-sheen {
+  0%, 72% { transform: translateX(-120%); }
+  88%, 100% { transform: translateX(120%); }
+}
+.island-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  transition:
+    opacity 300ms ease,
+    transform 520ms cubic-bezier(0.34, 1.3, 0.64, 1),
+    visibility 0s linear 0s;
+}
+/* Lapis merek: maskot + nama di tengah, titik kamera di kanan */
+.island-brand {
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0 2.1rem 0 0.7rem;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.dynamic-island .brand-owl {
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  animation: island-owl-bob 3.6s ease-in-out infinite;
+}
+@keyframes island-owl-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(-1.6deg); }
+}
+.dynamic-island .brand-name { font-size: 1.08rem; white-space: nowrap; }
+.dynamic-island .brand-tagline { font-size: 0.72rem; white-space: nowrap; }
+.island-camera {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 36% 34%, #4b3485 0 26%, #160b2e 58%, #050210 100%);
+  box-shadow: inset 0 0 0 1px rgba(230, 221, 255, 0.14);
+}
+/* Lapis musik: sampul kecil kiri, judul/artis tengah, eq bars kanan */
+.island-music {
+  gap: 0.7rem;
+  padding: 0 1.05rem 0 0.65rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.94);
+  transition:
+    opacity 260ms ease,
+    transform 520ms cubic-bezier(0.34, 1.3, 0.64, 1),
+    visibility 0s linear 300ms;
+}
+.dynamic-island.is-playing .island-brand {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px) scale(0.94);
+  transition:
+    opacity 220ms ease,
+    transform 460ms cubic-bezier(0.34, 1.3, 0.64, 1),
+    visibility 0s linear 260ms;
+}
+.dynamic-island.is-playing .island-music {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 320ms ease 130ms,
+    transform 560ms cubic-bezier(0.34, 1.3, 0.64, 1) 90ms,
+    visibility 0s linear 0s;
+}
+.island-cover {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(5, 2, 15, 0.5);
+}
+.island-cover svg { width: 100%; height: 100%; display: block; }
+.island-cover.is-swapping { animation: musik-cover-in 480ms var(--md-sys-easing-emphasized) both; }
+.island-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  text-align: left;
+}
+.island-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f7f3ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.island-artist {
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: rgba(230, 221, 255, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.island-eq {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+}
+.island-eq span {
+  width: 3.5px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--brand-mint);
+  transform: scaleY(0.35);
+}
+.dynamic-island.is-playing .island-eq span {
+  animation: island-eq-bounce 0.82s ease-in-out infinite;
+}
+.dynamic-island.is-playing .island-eq span:nth-child(1) { animation-duration: 0.74s; animation-delay: -0.12s; }
+.dynamic-island.is-playing .island-eq span:nth-child(2) { animation-duration: 0.58s; animation-delay: -0.34s; }
+.dynamic-island.is-playing .island-eq span:nth-child(3) { animation-duration: 0.9s; animation-delay: -0.05s; }
+.dynamic-island.is-playing .island-eq span:nth-child(4) { animation-duration: 0.66s; animation-delay: -0.48s; }
+.dynamic-island.is-playing .island-eq span:nth-child(5) { animation-duration: 0.8s; animation-delay: -0.24s; }
+@keyframes island-eq-bounce {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+/* Garis progress tipis di dasar kapsul pas lagu jalan */
+.island-progress {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 4px;
+  z-index: 2;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(230, 221, 255, 0.16);
+  opacity: 0;
+  transition: opacity 360ms ease;
+  overflow: hidden;
+}
+.island-progress::before {
+  content: "";
+  display: block;
+  height: 100%;
+  width: var(--island-progress, 0%);
+  border-radius: inherit;
+  background: var(--brand-mint);
+}
+.dynamic-island.is-playing .island-progress { opacity: 1; }
+/* Sorotan pas island diklik: player berdenyut ring mint */
+@keyframes island-highlight-pulse {
+  0% { box-shadow: 0 18px 44px rgba(5, 2, 15, 0.45), 0 0 0 0 rgba(99, 242, 198, 0.55); }
+  55% { box-shadow: 0 18px 44px rgba(5, 2, 15, 0.45), 0 0 0 12px rgba(99, 242, 198, 0); }
+  100% { box-shadow: 0 18px 44px rgba(5, 2, 15, 0.45), 0 0 0 0 rgba(99, 242, 198, 0); }
+}
+.musik-clock.is-island-highlight,
+.app-window[data-app-id="musik"].is-island-highlight {
+  animation: island-highlight-pulse 850ms var(--md-sys-easing-emphasized) 2;
+}
+@media (max-width: 767px) {
+  .dynamic-island { width: 282px; height: 56px; }
+  /* Lebar main pas selebar baris jam-musik, ditransisi dari 282px
+     biar melebar-menyusutnya tetap halus, tidak tertahan max-width */
+  .dynamic-island.is-playing { width: calc(100vw - 1.25rem); height: 64px; }
+  .dynamic-island .brand-owl { width: 43px; height: 43px; }
+  .dynamic-island .brand-name { font-size: 1rem; }
+  .island-cover { width: 42px; height: 42px; }
+  .island-title { font-size: 0.88rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dynamic-island,
+  .island-layer,
+  .dynamic-island.is-playing .island-brand,
+  .dynamic-island.is-playing .island-music,
+  .island-progress { transition: none; }
+  .dynamic-island::after,
+  .dynamic-island .brand-owl,
+  .dynamic-island.is-playing .island-eq span,
+  .island-cover.is-swapping,
+  .musik-clock.is-island-highlight,
+  .app-window[data-app-id="musik"].is-island-highlight { animation: none; }
+}
+
+/* Daftar lagu = popup melayang di atas layout, bukan memanjang ke bawah:
+   panel musik tetap kotak 1:1, daftarnya melayang di bawah panel
+   menimpa isi di belakangnya, muncul/menghilang dengan animasi pegas. */
+.clock-widget { position: relative; z-index: 3; }
+.musik-clock.is-list-open { aspect-ratio: 1 / 1; overflow: visible; }
+.musik-clock.is-list-open .musik-status { position: absolute; }
+.musik-clock-list {
+  position: absolute;
+  top: calc(100% + 0.65rem);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  margin-top: 0;
+  padding: 0.55rem;
+  max-height: min(21rem, 48dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 20px;
+  background: linear-gradient(165deg, rgba(66, 42, 125, 0.92), rgba(22, 11, 46, 0.96));
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(230, 221, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 24px 54px rgba(5, 2, 15, 0.62);
+  transform-origin: calc(100% - 2rem) -0.65rem;
+  animation: musik-list-pop-in 460ms cubic-bezier(0.34, 1.38, 0.64, 1) both;
+}
+.musik-clock-list.is-closing {
+  animation: musik-list-pop-out 200ms var(--md-sys-easing-emphasized) both;
+}
+@keyframes musik-list-pop-in {
+  from { opacity: 0; transform: translateY(-12px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes musik-list-pop-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-8px) scale(0.93); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .musik-clock-list,
+  .musik-clock-list.is-closing { animation: none; }
+}
   </style>
   <script>
   /* Anti bookmarklet console (Eruda/vConsole) + anti DevTools.
@@ -5808,13 +6102,26 @@ body[data-page="home"] .drawer { display: none !important; }
     <button type="button" class="tutorial-replay-btn" id="tutorial-replay-btn" aria-label="Putar ulang tutorial" title="Putar ulang tutorial">
       <span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true">help</span>
     </button>
-    <header class="brand-lockup">
-      <svg class="brand-owl" aria-hidden="true"><use href="#owl-mascot" /></svg>
-      <div class="brand-text">
-        <p class="brand-name">dunganku<span class="brand-tld">.my.id</span></p>
-        <p class="brand-tagline">Sarang karya NandSkie</p>
-      </div>
-    </header>
+    <button type="button" class="brand-lockup dynamic-island" id="dynamic-island"
+      aria-label="dunganku.my.id — Sarang karya NandSkie. Klik untuk menyorot pemutar musik">
+      <span class="island-layer island-brand" aria-hidden="true">
+        <svg class="brand-owl"><use href="#owl-mascot" /></svg>
+        <span class="brand-text">
+          <span class="brand-name">dunganku<span class="brand-tld">.my.id</span></span>
+          <span class="brand-tagline">Sarang karya NandSkie</span>
+        </span>
+        <span class="island-camera"></span>
+      </span>
+      <span class="island-layer island-music" aria-hidden="true">
+        <span class="island-cover" id="island-cover"></span>
+        <span class="island-meta">
+          <span class="island-title" id="island-title"></span>
+          <span class="island-artist" id="island-artist"></span>
+        </span>
+        <span class="island-eq"><span></span><span></span><span></span><span></span><span></span></span>
+      </span>
+      <span class="island-progress" aria-hidden="true"></span>
+    </button>
     <section class="clock-widget" id="clock-widget" aria-label="Jam Indonesia dan pemutar musik">
       <div class="clock-panel">
         <div class="clock-eyebrow">Waktu Indonesia sekarang</div>
@@ -8528,19 +8835,81 @@ var APP_SVG_ICONS = {
   }
 
   function musikSyncProgress() {
-    if (!musikUi || musikSeeking) return;
+    if (musikSeeking) return;
     var dur = musikDuration();
     var cur = musikStarted && musikAudio ? musikAudio.currentTime : 0;
+    var pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+    var island = document.getElementById("dynamic-island");
+    if (island) island.style.setProperty("--island-progress", pct + "%");
+    if (!musikUi) return;
     musikUi.timeCurrent.textContent = musikFormatTime(cur);
     musikUi.timeTotal.textContent = musikFormatTime(dur);
-    var pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
     musikUi.seek.value = String(Math.round(pct * 10));
     musikUi.seek.style.setProperty("--musik-progress", pct + "%");
   }
 
+  /* Dynamic Island di pil merek: musik main kapsulnya melebar ke samping
+     (sampul kecil + judul/artis + eq bars), jeda/berhenti menyusut balik
+     jadi merek. Transisi lebar/tinggi + crossfade isinya di CSS.
+     Klik island menyorot pemutar musik (jendela Musik kalau lagi kebuka,
+     kalau tidak panel musik di samping jam). */
+  var musikIslandCoverIndex = -1;
+
+  function musikIslandSync(playing) {
+    var island = document.getElementById("dynamic-island");
+    if (!island) return;
+    island.classList.toggle("is-playing", playing);
+    if (playing) {
+      var title = document.getElementById("island-title");
+      var artist = document.getElementById("island-artist");
+      var cover = document.getElementById("island-cover");
+      if (title) title.textContent = musikTrack().title;
+      if (artist) artist.textContent = musikTrack().artist;
+      if (cover && musikIslandCoverIndex !== musikIndex) {
+        musikIslandCoverIndex = musikIndex;
+        cover.innerHTML = musikCoverSvg(musikTrack().cover, "island");
+        cover.classList.remove("is-swapping");
+        void cover.offsetWidth;
+        cover.classList.add("is-swapping");
+      }
+      island.setAttribute("aria-label",
+        "Sedang memutar " + musikTrack().title + " oleh " + musikTrack().artist +
+        ". Klik untuk menyorot pemutar musik");
+    } else {
+      island.setAttribute("aria-label",
+        "dunganku.my.id — Sarang karya NandSkie. Klik untuk menyorot pemutar musik");
+    }
+  }
+
+  (function musikIslandInit() {
+    var island = document.getElementById("dynamic-island");
+    if (!island) return;
+    island.addEventListener("click", function () {
+      var target = document.querySelector('.app-window[data-app-id="musik"]') ||
+        document.querySelector("#clock-musik .musik-clock");
+      if (!target) return;
+      var reduced = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+      target.classList.remove("is-island-highlight");
+      void target.offsetWidth;
+      target.classList.add("is-island-highlight");
+      window.setTimeout(function () {
+        target.classList.remove("is-island-highlight");
+      }, 1800);
+      var playBtn = target.querySelector("[data-musik-play]");
+      if (playBtn) {
+        window.setTimeout(function () {
+          try { playBtn.focus({ preventScroll: true }); } catch (_) {}
+        }, reduced ? 0 : 380);
+      }
+    });
+  })();
+
   function musikSync() {
-    if (!musikUi) return;
     var playing = Boolean(musikStarted && musikAudio && !musikAudio.paused);
+    musikIslandSync(playing);
+    if (!musikUi) return;
     var icon = playing ? "pause" : "play_arrow";
     musikUi.playIcon.textContent = icon;
     if (musikUi.playAllIcon) musikUi.playAllIcon.textContent = icon;
@@ -8747,12 +9116,35 @@ var APP_SVG_ICONS = {
     var listToggle = rootEl.querySelector("[data-musik-list-toggle]");
     var listEl = rootEl.querySelector("[data-musik-list]");
     if (listToggle && listEl) {
-      listToggle.addEventListener("click", function () {
-        var open = listEl.hidden;
-        listEl.hidden = !open;
-        rootEl.classList.toggle("is-list-open", open);
+      /* Daftar lagu popup melayang di atas layout (panel tetap 1:1,
+         tidak mendorong isi di bawahnya). Tutup pakai animasi keluar
+         dulu baru disembunyikan; klik di luar / Escape ikut menutup. */
+      var listCloseTimer = 0;
+      var setListOpen = function (open) {
+        window.clearTimeout(listCloseTimer);
         listToggle.setAttribute("aria-expanded", String(open));
         listToggle.setAttribute("aria-label", open ? "Sembunyikan daftar lagu" : "Tampilkan daftar lagu");
+        if (open) {
+          listEl.classList.remove("is-closing");
+          listEl.hidden = false;
+          rootEl.classList.add("is-list-open");
+        } else if (!listEl.hidden) {
+          listEl.classList.add("is-closing");
+          listCloseTimer = window.setTimeout(function () {
+            listEl.hidden = true;
+            listEl.classList.remove("is-closing");
+            rootEl.classList.remove("is-list-open");
+          }, 190);
+        }
+      };
+      listToggle.addEventListener("click", function () {
+        setListOpen(listEl.hidden || listEl.classList.contains("is-closing"));
+      });
+      document.addEventListener("click", function (e) {
+        if (!listEl.hidden && !rootEl.contains(e.target)) setListOpen(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !listEl.hidden) setListOpen(false);
       });
     }
     rootEl.querySelector("[data-musik-prev]").addEventListener("click", musikPrev);
