@@ -1933,58 +1933,9 @@ body[data-page="home"] .doodle {
   overscroll-behavior: contain;
 }
 
-.projects-sections {
+.projects-grid {
   max-width: 880px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-}
-
-.project-category {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.project-category-head {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0 0.15rem;
-}
-
-.project-category-title {
-  font-family: "Syne", system-ui, sans-serif;
-  font-size: 0.98rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--md-sys-color-primary);
-  white-space: nowrap;
-}
-
-.project-category-count {
-  flex: none;
-  min-width: 1.35rem;
-  padding: 0.08rem 0.42rem;
-  border-radius: 999px;
-  background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
-  font-family: "Syne", system-ui, sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  line-height: 1.35;
-  text-align: center;
-}
-
-.project-category-line {
-  flex: 1;
-  height: 1px;
-  background: var(--md-sys-color-outline-variant);
-  opacity: 0.65;
-}
-
-.projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
@@ -2038,10 +1989,6 @@ body[data-page="home"] .doodle {
 @media (max-width: 639px) {
   .projects-body {
     padding: 0.25rem 0.75rem 1rem;
-  }
-
-  .projects-sections {
-    gap: 1rem;
   }
 
   .projects-grid {
@@ -5985,14 +5932,21 @@ var APP_SVG_ICONS = {
     }
   ];
 
-  /* Project dipisah per kategori biar rapi. Urutan kategori dan
-     urutan project di dalamnya mengikuti daftar ini. */
-  var PROJECT_CATEGORIES = [
-    { name: "Mobile Legends", titles: ["BGM EDITOR - MLBB"] },
-    { name: "Game Mod", titles: ["Bully Anniversary Bahasa Indonesia", "8 Ball Pool Solver"] },
-    { name: "Bot", titles: ["Skie Bot", "N-Botz", "Xeon", "SENKU"] },
-    { name: "Tools", titles: ["NandSkie Transcode", "Builder Ujian", "HWID CBT SMAN1P"] },
-    { name: "Konten", titles: ["YouTube @NandSkie", "Lirik Parano x Peligrosa"] }
+  /* Semua project tampil satu daftar rata, urutannya tetap
+     seperti tampilan sebelumnya. */
+  var PROJECT_ORDER = [
+    "BGM EDITOR - MLBB",
+    "Bully Anniversary Bahasa Indonesia",
+    "8 Ball Pool Solver",
+    "Skie Bot",
+    "N-Botz",
+    "Xeon",
+    "SENKU",
+    "NandSkie Transcode",
+    "Builder Ujian",
+    "HWID CBT SMAN1P",
+    "YouTube @NandSkie",
+    "Lirik Parano x Peligrosa"
   ];
 
   function buildProjectsHtml() {
@@ -6013,24 +5967,14 @@ var APP_SVG_ICONS = {
       return null;
     }
 
-    var sections = PROJECT_CATEGORIES.map(function (category) {
-      var items = [];
-      category.titles.forEach(function (title) {
-        var item = findItem(title);
-        if (item) items.push(item);
-      });
-      if (!items.length) return "";
-      return '<section class="project-category">' +
-        '<div class="project-category-head">' +
-          '<h3 class="project-category-title">' + category.name + '</h3>' +
-          '<span class="project-category-count">' + items.length + '</span>' +
-          '<span class="project-category-line" aria-hidden="true"></span>' +
-        '</div>' +
-        '<div class="projects-grid">' + items.map(card).join("") + '</div>' +
-      '</section>';
-    }).join("");
+    var items = [];
+    PROJECT_ORDER.forEach(function (title) {
+      var item = findItem(title);
+      if (item) items.push(item);
+    });
 
-    return '<div class="projects-body"><div class="projects-sections">' + sections + '</div></div>';
+    return '<div class="projects-body"><div class="projects-grid">' +
+      items.map(card).join("") + '</div></div>';
   }
 
   function createWindowElement(app) {
