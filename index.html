@@ -1013,9 +1013,9 @@ body[data-page="home"] .doodle {
 
 .desktop-shortcuts {
   width: 100%;
-  max-width: min(740px, 92vw);
+  max-width: min(400px, 92vw);
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   justify-items: center;
   gap: clamp(14px, 2.2dvh, 22px) clamp(14px, 2.2vw, 22px);
 }
@@ -1255,7 +1255,7 @@ body[data-page="home"] .doodle {
 
   .desktop-shortcuts {
     max-width: min(352px, 90vw);
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(10px, 1.6dvh, 16px) clamp(12px, 3vw, 18px);
   }
 
@@ -4686,6 +4686,297 @@ body[data-page="home"] .drawer { display: none !important; }
   .home-guide { display: none; }
   .brand-owl { width: 36px; height: 36px; }
 }
+
+/* Pemutar Musik: layout playlist ala Spotify, ungu gelap + mint burung hantu */
+.musik-body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2a1656 0%, #1e123d 48%);
+}
+.musik-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.15rem 1.15rem 0.7rem;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.musik-head { display: flex; align-items: flex-end; gap: 1rem; }
+.musik-cover {
+  flex: none;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.musik-cover svg { width: 100%; height: 100%; display: block; }
+.musik-head-meta { min-width: 0; padding-bottom: 0.15rem; }
+.musik-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--brand-mint);
+}
+.musik-title {
+  margin-top: 0.3rem;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-size: clamp(1.3rem, 5.5vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--md-sys-color-on-surface);
+}
+.musik-sub {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.musik-actions { display: flex; align-items: center; gap: 0.85rem; margin: 1.05rem 0 0.55rem; }
+.musik-play-all {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--brand-mint);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform 150ms var(--md-sys-easing-emphasized), background 150ms ease;
+}
+.musik-play-all:hover { transform: scale(1.06); background: var(--butter-200); }
+.musik-play-all:active { transform: scale(0.95); }
+.musik-play-all .material-symbols-rounded { font-size: 2rem; }
+.musik-actions-text { font-size: 0.85rem; font-weight: 700; color: var(--md-sys-color-on-surface); }
+.musik-actions-sub { font-size: 0.75rem; font-weight: 600; color: var(--md-sys-color-on-surface-variant); }
+
+.musik-list-head,
+.musik-row {
+  display: grid;
+  grid-template-columns: 1.7rem 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+}
+.musik-list-head {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.musik-list-head .musik-list-dur { justify-self: end; font-size: 1.05rem; }
+.musik-list { display: flex; flex-direction: column; padding-top: 0.35rem; }
+.musik-row {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+.musik-row:hover { background: rgba(99, 242, 198, 0.08); }
+.musik-row:active { background: rgba(99, 242, 198, 0.14); }
+.musik-row:focus-visible,
+.musik-play-all:focus-visible,
+.musik-ctl:focus-visible,
+.musik-seek:focus-visible {
+  outline: 3px solid var(--brand-mint);
+  outline-offset: 2px;
+}
+.musik-row.is-active { background: rgba(99, 242, 198, 0.12); }
+.musik-row-num {
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.musik-row.is-active .musik-row-num { color: var(--brand-mint); }
+.musik-eq { display: none; align-items: flex-end; gap: 2.5px; height: 14px; }
+.musik-eq span {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--brand-mint);
+  animation: musik-eq-bounce 0.9s ease-in-out infinite;
+}
+.musik-eq span:nth-child(1) { height: 60%; animation-delay: 0s; }
+.musik-eq span:nth-child(2) { height: 100%; animation-delay: 0.25s; }
+.musik-eq span:nth-child(3) { height: 45%; animation-delay: 0.5s; }
+.musik-row.is-playing .musik-eq { display: flex; }
+.musik-row.is-playing .musik-row-num-text { display: none; }
+@keyframes musik-eq-bounce {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+.musik-thumb {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.musik-thumb svg { width: 100%; height: 100%; display: block; }
+.musik-row-meta { min-width: 0; display: flex; flex-direction: column; gap: 0.14rem; }
+.musik-row-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.musik-row.is-active .musik-row-title { color: var(--brand-mint); }
+.musik-row-artist {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.musik-row-dur {
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Bar now playing di bawah jendela Musik */
+.musik-bar {
+  flex: none;
+  padding: 0.7rem 1rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
+  background: #160b2e;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+.musik-bar-main { display: flex; align-items: center; gap: 0.75rem; }
+.musik-bar-thumb {
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.musik-bar-thumb svg { width: 100%; height: 100%; display: block; }
+.musik-bar-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.12rem; }
+.musik-bar-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.musik-bar-artist {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.musik-controls { flex: none; display: flex; align-items: center; gap: 0.3rem; }
+.musik-ctl {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  transition: transform 140ms var(--md-sys-easing-emphasized), color 140ms ease, background 140ms ease;
+}
+.musik-ctl:hover { color: var(--md-sys-color-on-surface); transform: scale(1.08); }
+.musik-ctl:active { transform: scale(0.94); }
+.musik-ctl .material-symbols-rounded { font-size: 1.7rem; }
+.musik-ctl-play {
+  width: 3rem;
+  height: 3rem;
+  background: var(--brand-mint);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.musik-ctl-play:hover { background: var(--butter-200); color: var(--ink); }
+.musik-ctl-play .material-symbols-rounded { font-size: 1.9rem; }
+.musik-progress { display: flex; align-items: center; gap: 0.65rem; margin-top: 0.55rem; }
+.musik-time {
+  flex: none;
+  min-width: 2.1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.musik-time-total { text-align: right; }
+.musik-seek {
+  flex: 1;
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-mint) var(--musik-progress, 0%), #4b3485 var(--musik-progress, 0%));
+  cursor: pointer;
+}
+.musik-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #f3efff;
+  box-shadow: var(--shadow-sm);
+}
+.musik-seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #f3efff;
+  box-shadow: var(--shadow-sm);
+}
+.musik-seek::-moz-range-track { height: 5px; border-radius: 999px; background: #4b3485; }
+.musik-seek::-moz-range-progress { height: 5px; border-radius: 999px; background: var(--brand-mint); }
+.musik-status {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #ffb3c2;
+}
+.musik-status[hidden] { display: none; }
+
+@media (max-width: 480px) {
+  .musik-scroll { padding: 1rem 0.9rem 0.6rem; }
+  .musik-cover { width: 6rem; height: 6rem; }
+  .musik-bar { padding-inline: 0.8rem; }
+  .musik-bar-thumb { width: 2.85rem; height: 2.85rem; }
+  .musik-ctl { width: 2.35rem; height: 2.35rem; }
+  .musik-ctl-play { width: 2.75rem; height: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .musik-eq span { animation: none; }
+  .musik-play-all, .musik-ctl, .musik-row { transition: none; }
+}
   </style>
   <script>
   /* Anti bookmarklet console (Eruda/vConsole) + anti DevTools.
@@ -5357,6 +5648,8 @@ body[data-page="home"] .drawer { display: none !important; }
     "Kumpulan preset editing After Effects & Alight Motion": "After Effects & Alight Motion editing presets",
     "Kumpulan proyek & karya open source": "Projects & open source works",
     "Semua project NandSkie": "All of NandSkie's projects",
+    "Musik": "Music",
+    "Dengerin lagu pilihan NandSkie": "Listen to NandSkie's picks",
     "Bot otomasi pr.social + Instagram dari HP": "pr.social + Instagram automation bot from your phone",
     "Ganti musik lobby Mobile Legends": "Swap Mobile Legends lobby music",
     "Mod 6 bahasa tanpa OBB": "6-language mod, no OBB",
@@ -6261,6 +6554,7 @@ var APP_SVG_ICONS = {
   "interpolation.svg": "<svg class=\"app-icon\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"512\" height=\"512\" rx=\"125\" fill=\"var(--icon-bg, #241447)\" class=\"icon-bg\"/>\n<path d=\"M0 147H108C119.046 147 128 155.954 128 167V300C128 335.346 99.3462 364 64 364H0V147Z\" fill=\"var(--icon-fg, #63f2c6)\" class=\"icon-fg\"/>\n<path d=\"M384 211C384 175.654 412.654 147 448 147H512V364H404C392.954 364 384 355.046 384 344V211Z\" fill=\"var(--icon-fg, #63f2c6)\" class=\"icon-fg\"/>\n<rect x=\"166\" y=\"244\" width=\"179\" height=\"23\" rx=\"7\" fill=\"var(--icon-fg, #63f2c6)\" class=\"icon-fg\"/>\n<rect x=\"190\" y=\"200\" width=\"131\" height=\"23\" rx=\"7\" fill=\"var(--icon-fg, #63f2c6)\" class=\"icon-fg\"/>\n<rect x=\"190\" y=\"288\" width=\"131\" height=\"23\" rx=\"7\" fill=\"var(--icon-fg, #63f2c6)\" class=\"icon-fg\"/>\n</svg>",
   "preset.svg": "<svg class=\"app-icon preset-fan-icon\" width=\"128\" height=\"128\" viewBox=\"0 0 128 128\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"128\" height=\"128\" class=\"icon-bg\" fill=\"var(--icon-bg, #241447)\"/><g transform=\"rotate(-24 64 114)\"><g class=\"preset-card preset-card-1\"><rect class=\"preset-card-surface preset-tone-1\" fill=\"var(--icon-fg, #63f2c6)\" x=\"42\" y=\"26\" width=\"44\" height=\"66\" rx=\"9\" stroke=\"var(--icon-bg, #241447)\" stroke-width=\"3\"/><text class=\"icon-inner\" fill=\"var(--icon-inner, #241447)\" x=\"52.5\" y=\"42\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" font-weight=\"800\" letter-spacing=\"-0.5\">Ae</text></g></g><g transform=\"rotate(-8 64 114)\"><g class=\"preset-card preset-card-2\"><rect class=\"preset-card-surface preset-tone-2\" fill=\"var(--icon-fg, #63f2c6)\" x=\"42\" y=\"26\" width=\"44\" height=\"66\" rx=\"9\" stroke=\"var(--icon-bg, #241447)\" stroke-width=\"3\"/><text class=\"icon-inner\" fill=\"var(--icon-inner, #241447)\" x=\"52.5\" y=\"42\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" font-weight=\"800\" letter-spacing=\"-0.5\">Pr</text></g></g><g transform=\"rotate(8 64 114)\"><g class=\"preset-card preset-card-3\"><rect class=\"preset-card-surface preset-tone-3\" fill=\"var(--icon-fg, #63f2c6)\" x=\"42\" y=\"26\" width=\"44\" height=\"66\" rx=\"9\" stroke=\"var(--icon-bg, #241447)\" stroke-width=\"3\"/><text class=\"icon-inner\" fill=\"var(--icon-inner, #241447)\" x=\"52.5\" y=\"42\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10\" font-weight=\"900\" letter-spacing=\"-0.6\">AM</text></g></g><g transform=\"rotate(24 64 114)\"><g class=\"preset-card preset-card-4\"><rect class=\"preset-card-surface preset-tone-4\" fill=\"var(--icon-fg, #63f2c6)\" x=\"42\" y=\"26\" width=\"44\" height=\"66\" rx=\"9\" stroke=\"var(--icon-bg, #241447)\" stroke-width=\"3\"/><g transform=\"translate(40 37.8) scale(0.05)\"><path class=\"icon-inner\" fill=\"var(--icon-inner, #241447)\" opacity=\"0.42\" d=\"M812.916 383.667C812.888 378.176 811.504 372.778 808.887 367.952C806.27 363.125 802.502 359.02 797.916 356C773.681 341.008 745.747 333.066 717.25 333.066C688.752 333.066 660.818 341.008 636.583 356C625.835 362.383 615.78 369.867 606.583 378.333C547.047 329.709 473.088 302.164 396.25 300C246.25 300 167.25 424.667 146.25 490.333C144.583 496.67 144.583 503.33 146.25 509.667C167.25 575.333 246.25 700 396.25 700C473.167 697.647 547.135 669.865 606.583 621C615.858 629.47 625.901 637.059 636.583 643.667C660.844 658.586 688.768 666.484 717.25 666.484C745.731 666.484 773.655 658.586 797.916 643.667C802.502 640.647 806.27 636.542 808.887 631.715C811.504 626.888 812.888 621.49 812.916 616C811.45 572.932 794.667 531.799 765.583 500C794.74 468.115 811.529 426.851 812.916 383.667Z\"/><path class=\"icon-inner\" fill=\"var(--icon-inner, #241447)\" opacity=\"0.42\" d=\"M522 168V196C522 250.124 478.124 294 424 294H410V308H382V266C382 211.876 425.876 168 480 168H522Z\"/><path class=\"icon-inner\" fill=\"var(--icon-inner, #241447)\" d=\"M813.916 362.667C813.888 357.176 812.504 351.778 809.887 346.952C807.27 342.125 803.502 338.02 798.916 335C774.681 320.008 746.747 312.066 718.25 312.066C689.752 312.066 661.818 320.008 637.583 335C626.835 341.383 616.78 348.867 607.583 357.333C548.047 308.709 474.088 281.164 397.25 279C247.25 279 168.25 403.667 147.25 469.333C145.583 475.67 145.583 482.33 147.25 488.667C168.25 554.333 247.25 679 397.25 679C474.167 676.647 548.135 648.865 607.583 600C616.858 608.47 626.901 616.059 637.583 622.667C661.844 637.586 689.768 645.484 718.25 645.484C746.731 645.484 774.655 637.586 798.916 622.667C803.502 619.647 807.27 615.542 809.887 610.715C812.504 605.888 813.888 600.49 813.916 595C812.45 551.932 795.667 510.799 766.583 479C795.74 447.115 812.529 405.851 813.916 362.667Z\"/><path class=\"icon-inner\" fill=\"var(--icon-inner, #241447)\" d=\"M523 147V175C523 229.124 479.124 273 425 273H411V287H383V245C383 190.876 426.876 147 481 147H523Z\"/></g></g></g></svg>",
   "projects.svg": "<svg class=\"app-icon projects-stack-icon\" width=\"128\" height=\"128\" viewBox=\"0 0 128 128\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"128\" height=\"128\" class=\"icon-bg\" fill=\"var(--icon-bg, #241447)\"/><g class=\"projects-layer projects-layer-back\"><rect class=\"projects-tone-back\" x=\"28\" y=\"24\" width=\"72\" height=\"50\" rx=\"12\" fill=\"var(--icon-fg, #63f2c6)\" fill-opacity=\"0.58\" stroke=\"var(--icon-bg, #241447)\" stroke-width=\"3\"/></g><g class=\"projects-layer projects-layer-mid\"><rect class=\"projects-tone-mid\" x=\"22\" y=\"34\" width=\"84\" height=\"56\" rx=\"13\" fill=\"var(--icon-fg, #63f2c6)\" fill-opacity=\"0.78\" stroke=\"var(--icon-bg, #241447)\" stroke-width=\"3\"/></g><g class=\"projects-layer projects-layer-front\"><rect class=\"projects-tone-front\" x=\"18\" y=\"46\" width=\"92\" height=\"60\" rx=\"14\" fill=\"var(--icon-fg, #63f2c6)\" stroke=\"var(--icon-bg, #241447)\" stroke-width=\"3\"/><circle class=\"icon-inner\" cx=\"31\" cy=\"58\" r=\"3.2\" fill=\"var(--icon-inner, #241447)\"/><circle class=\"icon-inner\" cx=\"41\" cy=\"58\" r=\"3.2\" fill=\"var(--icon-inner, #241447)\" opacity=\"0.65\"/><circle class=\"icon-inner\" cx=\"51\" cy=\"58\" r=\"3.2\" fill=\"var(--icon-inner, #241447)\" opacity=\"0.4\"/><path class=\"icon-inner-stroke\" d=\"M51 74L41 83L51 92\" stroke=\"var(--icon-inner, #241447)\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"icon-inner-stroke\" d=\"M77 74L87 83L77 92\" stroke=\"var(--icon-inner, #241447)\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"icon-inner-stroke\" d=\"M68 71L60 95\" stroke=\"var(--icon-inner, #241447)\" stroke-width=\"5.5\" stroke-linecap=\"round\"/></g></svg>",
+  "musik.svg": "<svg class=\"app-icon musik-icon\" width=\"128\" height=\"128\" viewBox=\"0 0 128 128\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"128\" height=\"128\" class=\"icon-bg\" fill=\"var(--icon-bg, #241447)\"/><path d=\"M30 78V62a34 34 0 0 1 68 0v16\" fill=\"none\" stroke=\"var(--icon-fg, #63f2c6)\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M64 40c20 0 32 14 32 34 0 22-13 38-32 38S32 96 32 74c0-20 12-34 32-34Z\" fill=\"#422a7d\"/><circle cx=\"50\" cy=\"70\" r=\"13\" fill=\"#e6ddff\"/><circle cx=\"78\" cy=\"70\" r=\"13\" fill=\"#e6ddff\"/><circle cx=\"50\" cy=\"70\" r=\"6.5\" fill=\"#160b2e\"/><circle cx=\"78\" cy=\"70\" r=\"6.5\" fill=\"#160b2e\"/><circle cx=\"50\" cy=\"70\" r=\"3\" fill=\"var(--icon-fg, #63f2c6)\"/><circle cx=\"78\" cy=\"70\" r=\"3\" fill=\"var(--icon-fg, #63f2c6)\"/><path d=\"M64 80l-7 7q7 7 14 0Z\" fill=\"var(--icon-fg, #63f2c6)\"/><rect x=\"16\" y=\"66\" width=\"17\" height=\"32\" rx=\"8.5\" fill=\"var(--icon-fg, #63f2c6)\"/><rect x=\"95\" y=\"66\" width=\"17\" height=\"32\" rx=\"8.5\" fill=\"var(--icon-fg, #63f2c6)\"/><path d=\"M104 98q0 12-16 13\" fill=\"none\" stroke=\"var(--icon-fg, #63f2c6)\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"84\" cy=\"111\" r=\"5\" fill=\"var(--icon-fg, #63f2c6)\"/></svg>",
   "slowtime.svg": "<svg class=\"app-icon\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"512\" height=\"512\" rx=\"125\" class=\"icon-bg\" fill=\"var(--icon-bg, #241447)\"/><path d=\"M256 102A154 154 0 0 1 410 256V368A42 42 0 0 1 368 410H256A154 154 0 0 1 102 256A154 154 0 0 1 256 102Z\" class=\"icon-fg\" fill=\"var(--icon-fg, #63f2c6)\"/><circle cx=\"256\" cy=\"256\" r=\"88\" class=\"icon-inner\" fill=\"var(--icon-inner, #241447)\"/><path d=\"M234 210L308 256L234 302V210Z\" class=\"icon-fg\" fill=\"var(--icon-fg, #63f2c6)\" stroke=\"var(--icon-fg, #63f2c6)\" stroke-width=\"20\" stroke-linejoin=\"round\"/></svg>"
 };
 
@@ -6279,6 +6573,7 @@ var APP_SVG_ICONS = {
   var APPS = [
     { id: "preset", title: "Preset", icon: "preset.svg", entry: "apps/preset/index.html", description: "Kumpulan preset editing After Effects & Alight Motion" },
     { id: "projects", title: "Projects", icon: "projects.svg", entry: null, description: "Semua project NandSkie" },
+    { id: "musik", title: "Musik", icon: "musik.svg", entry: null, description: "Dengerin lagu pilihan NandSkie", defaultSize: { width: 460, height: 720 } },
     { id: "video-compressor", title: "Video Compressor", icon: "video-compressor.svg", entry: "apps/video-compressor/index.html", description: "Untuk mengkompres ukuran video", defaultSize: { width: 420, height: 360 } },
     { id: "video-upscaler", title: "Media Upscaler", icon: "video-upscaler.svg", entry: "apps/video-upscaler/index.html", description: "Untuk memperjelas & upscale gambar dan video AI", defaultSize: { width: 420, height: 360 } },
     { id: "tiktok-downloader", title: "TikTok Downloader", icon: "tiktok-downloader.svg", entry: "apps/tiktok-downloader/index.html", description: "Untuk mengunduh video & audio TikTok", defaultSize: { width: 420, height: 420 } },
@@ -7753,6 +8048,349 @@ var APP_SVG_ICONS = {
       '<div class="projects-grid">' + items.map(card).join("") + '</div></div>';
   }
 
+  /* Pemutar Musik ala Spotify: daftar lagu bisa di-play dan gonta-ganti,
+     bar now playing di bawah dengan prev/play-pause/next + progress geser.
+     Audio-nya satu untuk seluruh halaman, jadi lagu tetap jalan walau
+     jendela Musik ditutup; buka lagi ikon Musik buat ngontrol. */
+  var MUSIK_TRACKS = [
+    { title: "2:23 AM", artist: "Sharou", src: "/musik/sharou-223am.m4a", duration: 196, cover: "moon" },
+    { title: "Tek It", artist: "Cafuné", src: "/musik/tek-it.mp3", duration: 176, cover: "bolt" },
+    { title: "Roi (Instrumental)", artist: "Videoclub", src: "/musik/roi-instrumental.m4a", duration: 238, cover: "crown" },
+    { title: "rose water", artist: "massobeats", src: "/musik/rose-water.m4a", duration: 139, cover: "flower" },
+    { title: "Call of Silence (Clear Sky Remix)", artist: "Clear Sky", src: "/musik/call-of-silence.mp3", duration: 185, cover: "sky" }
+  ];
+
+  function musikCoverSvg(kind, uid) {
+    var gradId = "musik-grad-" + kind + "-" + uid;
+    var tones = {
+      moon: ["#2a1656", "#160b2e"],
+      bolt: ["#55309c", "#2a1656"],
+      crown: ["#422a7d", "#1a0f35"],
+      flower: ["#1d4d43", "#160b2e"],
+      sky: ["#352166", "#160b2e"]
+    };
+    var tone = tones[kind] || tones.moon;
+    var art = "";
+    if (kind === "moon") {
+      art = '<circle cx="52" cy="34" r="3" fill="#63f2c6" opacity="0.8"/>' +
+        '<circle cx="92" cy="26" r="2.4" fill="#63f2c6" opacity="0.6"/>' +
+        '<circle cx="104" cy="52" r="2" fill="#e6ddff" opacity="0.7"/>' +
+        '<path d="M86 30a36 36 0 1 0 12 58A42 42 0 0 1 86 30Z" fill="#63f2c6"/>' +
+        '<path d="M34 96h60" stroke="#63f2c6" stroke-width="5" stroke-linecap="round" opacity="0.55"/>';
+    } else if (kind === "bolt") {
+      art = '<path d="M72 14 38 70h24l-8 44 38-58H67Z" fill="#63f2c6"/>';
+    } else if (kind === "crown") {
+      art = '<path d="M24 88 18 44l28 20L64 32l18 32 28-20-6 44Z" fill="#cdbcf7"/>' +
+        '<rect x="24" y="90" width="80" height="10" rx="5" fill="#63f2c6"/>' +
+        '<circle cx="64" cy="70" r="6" fill="#2a1656"/>';
+    } else if (kind === "flower") {
+      art = '<g fill="#a7f3d0">' +
+        '<ellipse cx="64" cy="38" rx="13" ry="20"/>' +
+        '<ellipse cx="64" cy="38" rx="13" ry="20" transform="rotate(72 64 64)"/>' +
+        '<ellipse cx="64" cy="38" rx="13" ry="20" transform="rotate(144 64 64)"/>' +
+        '<ellipse cx="64" cy="38" rx="13" ry="20" transform="rotate(216 64 64)"/>' +
+        '<ellipse cx="64" cy="38" rx="13" ry="20" transform="rotate(288 64 64)"/></g>' +
+        '<circle cx="64" cy="64" r="11" fill="#63f2c6"/>' +
+        '<path d="M28 108q36-12 72 0" fill="none" stroke="#63f2c6" stroke-width="5" stroke-linecap="round" opacity="0.6"/>';
+    } else {
+      art = '<circle cx="38" cy="36" r="3" fill="#63f2c6" opacity="0.8"/>' +
+        '<circle cx="96" cy="30" r="2.4" fill="#e6ddff" opacity="0.7"/>' +
+        '<path d="M20 84a24 24 0 0 1 6-47 30 30 0 0 1 56-8 22 22 0 0 1 26 22 20 20 0 0 1-8 33Z" fill="#e6ddff"/>' +
+        '<path d="M30 104h68" stroke="#63f2c6" stroke-width="5" stroke-linecap="round" opacity="0.7"/>';
+    }
+    return '<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<defs><linearGradient id="' + gradId + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="' + tone[0] + '"/><stop offset="1" stop-color="' + tone[1] + '"/>' +
+      '</linearGradient></defs>' +
+      '<rect width="128" height="128" fill="url(#' + gradId + ')"/>' + art + '</svg>';
+  }
+
+  function musikPlaylistCoverSvg() {
+    return '<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<defs><linearGradient id="musik-playlist-grad" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#422a7d"/><stop offset="1" stop-color="#160b2e"/>' +
+      '</linearGradient></defs>' +
+      '<rect width="240" height="240" fill="url(#musik-playlist-grad)"/>' +
+      '<circle cx="42" cy="40" r="4" fill="#63f2c6" opacity="0.8"/>' +
+      '<circle cx="198" cy="34" r="3" fill="#e6ddff" opacity="0.7"/>' +
+      '<circle cx="212" cy="78" r="2.6" fill="#63f2c6" opacity="0.6"/>' +
+      '<use href="#owl-mascot" x="30" y="26" width="180" height="180"/>' +
+      '<circle cx="192" cy="192" r="34" fill="#63f2c6"/>' +
+      '<path d="M188 208V176l24-6v30h-7v-21l-10 2.6V208Z" fill="#160b2e"/>' +
+      '<ellipse cx="180" cy="210" rx="9" ry="7" fill="#160b2e"/>' +
+      '<ellipse cx="204" cy="202" rx="9" ry="7" fill="#160b2e"/>' +
+      '</svg>';
+  }
+
+  function musikFormatTime(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  var musikAudio = null;
+  var musikIndex = 0;
+  var musikStarted = false;
+  var musikSeeking = false;
+  var musikUi = null;
+
+  function musikTrack() {
+    return MUSIK_TRACKS[musikIndex];
+  }
+
+  function musikEnsureAudio() {
+    if (musikAudio) return musikAudio;
+    musikAudio = new Audio();
+    musikAudio.preload = "metadata";
+    musikAudio.addEventListener("timeupdate", musikSyncProgress);
+    musikAudio.addEventListener("loadedmetadata", musikSync);
+    musikAudio.addEventListener("play", musikSync);
+    musikAudio.addEventListener("pause", musikSync);
+    musikAudio.addEventListener("ended", function () {
+      musikPlayIndex((musikIndex + 1) % MUSIK_TRACKS.length);
+    });
+    musikAudio.addEventListener("error", function () {
+      if (musikStarted) musikShowStatus("Lagu gagal dimuat. Coba lagu lain atau putar lagi ya.");
+      musikAudio.pause();
+      musikSync();
+    });
+    if ("mediaSession" in navigator) {
+      try {
+        navigator.mediaSession.setActionHandler("play", function () { musikToggle(); });
+        navigator.mediaSession.setActionHandler("pause", function () { musikToggle(); });
+        navigator.mediaSession.setActionHandler("previoustrack", function () { musikPrev(); });
+        navigator.mediaSession.setActionHandler("nexttrack", function () { musikNext(); });
+      } catch (_) {}
+    }
+    return musikAudio;
+  }
+
+  function musikShowStatus(text) {
+    if (!musikUi) return;
+    musikUi.status.textContent = text || "";
+    musikUi.status.hidden = !text;
+  }
+
+  function musikPlayIndex(i) {
+    var audio = musikEnsureAudio();
+    musikIndex = i;
+    musikStarted = true;
+    musikShowStatus("");
+    if (audio.getAttribute("src") !== musikTrack().src) {
+      audio.src = musikTrack().src;
+    }
+    var p = audio.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(function () {
+        musikShowStatus("Lagu gagal dimuat. Coba lagu lain atau putar lagi ya.");
+        musikSync();
+      });
+    }
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: musikTrack().title,
+          artist: musikTrack().artist,
+          album: "Musik NandSkie"
+        });
+      } catch (_) {}
+    }
+    musikSync();
+  }
+
+  function musikToggle() {
+    var audio = musikEnsureAudio();
+    if (!musikStarted) {
+      musikPlayIndex(musikIndex);
+      return;
+    }
+    if (audio.paused) {
+      musikShowStatus("");
+      var p = audio.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(function () {
+          musikShowStatus("Lagu gagal dimuat. Coba lagu lain atau putar lagi ya.");
+          musikSync();
+        });
+      }
+    } else {
+      audio.pause();
+    }
+    musikSync();
+  }
+
+  function musikNext() {
+    musikPlayIndex((musikIndex + 1) % MUSIK_TRACKS.length);
+  }
+
+  function musikPrev() {
+    var audio = musikEnsureAudio();
+    if (musikStarted && audio.currentTime > 3) {
+      audio.currentTime = 0;
+      musikSyncProgress();
+      return;
+    }
+    musikPlayIndex((musikIndex - 1 + MUSIK_TRACKS.length) % MUSIK_TRACKS.length);
+  }
+
+  function musikDuration() {
+    if (musikAudio && isFinite(musikAudio.duration) && musikAudio.duration > 0) {
+      return musikAudio.duration;
+    }
+    return musikTrack().duration;
+  }
+
+  function musikSyncProgress() {
+    if (!musikUi || musikSeeking) return;
+    var dur = musikDuration();
+    var cur = musikStarted && musikAudio ? musikAudio.currentTime : 0;
+    musikUi.timeCurrent.textContent = musikFormatTime(cur);
+    musikUi.timeTotal.textContent = musikFormatTime(dur);
+    var pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+    musikUi.seek.value = String(Math.round(pct * 10));
+    musikUi.seek.style.setProperty("--musik-progress", pct + "%");
+  }
+
+  function musikSync() {
+    if (!musikUi) return;
+    var playing = Boolean(musikStarted && musikAudio && !musikAudio.paused);
+    var icon = playing ? "pause" : "play_arrow";
+    musikUi.playIcon.textContent = icon;
+    musikUi.playAllIcon.textContent = icon;
+    musikUi.playBtn.setAttribute("aria-label", playing ? "Jeda" : "Putar");
+    musikUi.playAllBtn.setAttribute("aria-label", playing ? "Jeda" : "Putar semua lagu");
+    musikUi.barTitle.textContent = musikTrack().title;
+    musikUi.barArtist.textContent = musikTrack().artist;
+    musikUi.barThumb.innerHTML = musikCoverSvg(musikTrack().cover, "bar");
+    musikUi.rows.forEach(function (row, i) {
+      var active = musikStarted && i === musikIndex;
+      row.classList.toggle("is-active", active);
+      row.classList.toggle("is-playing", active && playing);
+      if (active) row.setAttribute("aria-current", "true");
+      else row.removeAttribute("aria-current");
+      row.setAttribute("aria-label",
+        (active && playing ? "Jeda " : "Putar ") + MUSIK_TRACKS[i].title + " — " + MUSIK_TRACKS[i].artist);
+    });
+    musikSyncProgress();
+  }
+
+  function buildMusikHtml() {
+    var totalSec = MUSIK_TRACKS.reduce(function (sum, t) { return sum + t.duration; }, 0);
+    var rows = MUSIK_TRACKS.map(function (track, i) {
+      return '<button type="button" class="musik-row" data-musik-row="' + i + '">' +
+        '<span class="musik-row-num"><span class="musik-row-num-text">' + (i + 1) + '</span>' +
+        '<span class="musik-eq" aria-hidden="true"><span></span><span></span><span></span></span></span>' +
+        '<span class="musik-thumb">' + musikCoverSvg(track.cover, "row" + i) + '</span>' +
+        '<span class="musik-row-meta">' +
+          '<span class="musik-row-title">' + track.title + '</span>' +
+          '<span class="musik-row-artist">' + track.artist + '</span>' +
+        '</span>' +
+        '<span class="musik-row-dur">' + musikFormatTime(track.duration) + '</span>' +
+      '</button>';
+    }).join("");
+
+    return '<div class="musik-body">' +
+      '<div class="musik-scroll">' +
+        '<div class="musik-head">' +
+          '<div class="musik-cover">' + musikPlaylistCoverSvg() + '</div>' +
+          '<div class="musik-head-meta">' +
+            '<p class="musik-kicker">Playlist</p>' +
+            '<h2 class="musik-title">Musik NandSkie</h2>' +
+            '<p class="musik-sub">Lagu pilihan buat nemenin malam bareng burung hantu.</p>' +
+            '<p class="musik-sub">' + MUSIK_TRACKS.length + ' lagu • ' + musikFormatTime(totalSec) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="musik-actions">' +
+          '<button type="button" class="musik-play-all" data-musik-play-all aria-label="Putar semua lagu">' +
+            '<span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true" data-musik-play-all-icon>play_arrow</span>' +
+          '</button>' +
+          '<div><p class="musik-actions-text">Putar playlist</p>' +
+          '<p class="musik-actions-sub">Klik lagu buat langsung dengerin</p></div>' +
+        '</div>' +
+        '<div class="musik-list-head" aria-hidden="true"><span>#</span><span></span><span>Judul</span>' +
+          '<span class="material-symbols-rounded notranslate musik-list-dur" translate="no">schedule</span></div>' +
+        '<div class="musik-list">' + rows + '</div>' +
+      '</div>' +
+      '<div class="musik-bar">' +
+        '<div class="musik-bar-main">' +
+          '<div class="musik-bar-thumb" data-musik-bar-thumb></div>' +
+          '<div class="musik-bar-meta">' +
+            '<span class="musik-bar-title" data-musik-bar-title></span>' +
+            '<span class="musik-bar-artist" data-musik-bar-artist></span>' +
+          '</div>' +
+          '<div class="musik-controls">' +
+            '<button type="button" class="musik-ctl" data-musik-prev aria-label="Lagu sebelumnya">' +
+              '<span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true">skip_previous</span></button>' +
+            '<button type="button" class="musik-ctl musik-ctl-play" data-musik-play aria-label="Putar">' +
+              '<span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true" data-musik-play-icon>play_arrow</span></button>' +
+            '<button type="button" class="musik-ctl" data-musik-next aria-label="Lagu berikutnya">' +
+              '<span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true">skip_next</span></button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="musik-progress">' +
+          '<span class="musik-time" data-musik-time-current>0:00</span>' +
+          '<input type="range" class="musik-seek" data-musik-seek min="0" max="1000" step="1" value="0" aria-label="Geser posisi lagu">' +
+          '<span class="musik-time musik-time-total" data-musik-time-total>0:00</span>' +
+        '</div>' +
+        '<p class="musik-status" data-musik-status role="status" aria-live="polite" hidden></p>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function mountMusik(rootEl) {
+    if (!rootEl) return null;
+    musikUi = {
+      rows: Array.prototype.slice.call(rootEl.querySelectorAll("[data-musik-row]")),
+      playAllBtn: rootEl.querySelector("[data-musik-play-all]"),
+      playAllIcon: rootEl.querySelector("[data-musik-play-all-icon]"),
+      playBtn: rootEl.querySelector("[data-musik-play]"),
+      playIcon: rootEl.querySelector("[data-musik-play-icon]"),
+      barThumb: rootEl.querySelector("[data-musik-bar-thumb]"),
+      barTitle: rootEl.querySelector("[data-musik-bar-title]"),
+      barArtist: rootEl.querySelector("[data-musik-bar-artist]"),
+      seek: rootEl.querySelector("[data-musik-seek]"),
+      timeCurrent: rootEl.querySelector("[data-musik-time-current]"),
+      timeTotal: rootEl.querySelector("[data-musik-time-total]"),
+      status: rootEl.querySelector("[data-musik-status]")
+    };
+
+    musikUi.rows.forEach(function (row, i) {
+      row.addEventListener("click", function () {
+        if (musikStarted && i === musikIndex) musikToggle();
+        else musikPlayIndex(i);
+      });
+    });
+    musikUi.playAllBtn.addEventListener("click", musikToggle);
+    musikUi.playBtn.addEventListener("click", musikToggle);
+    rootEl.querySelector("[data-musik-prev]").addEventListener("click", musikPrev);
+    rootEl.querySelector("[data-musik-next]").addEventListener("click", musikNext);
+
+    musikUi.seek.addEventListener("input", function () {
+      musikSeeking = true;
+      var pct = Number(musikUi.seek.value) / 10;
+      musikUi.seek.style.setProperty("--musik-progress", pct + "%");
+      musikUi.timeCurrent.textContent = musikFormatTime((pct / 100) * musikDuration());
+    });
+    musikUi.seek.addEventListener("change", function () {
+      var audio = musikEnsureAudio();
+      var target = (Number(musikUi.seek.value) / 1000) * musikDuration();
+      if (musikStarted) {
+        try { audio.currentTime = target; } catch (_) {}
+      }
+      musikSeeking = false;
+      musikSyncProgress();
+    });
+
+    musikSync();
+
+    /* Jendela ditutup: UI dilepas, lagu tetap jalan di latar. */
+    return function unmountMusik() {
+      musikSeeking = false;
+      musikUi = null;
+    };
+  }
+
   function createWindowElement(app) {
     var el = document.createElement("div");
     el.className = "app-window";
@@ -7771,7 +8409,9 @@ var APP_SVG_ICONS = {
 
     var bodyHtml = (app.id === "projects")
       ? buildProjectsHtml()
-      : (app.game ? '<div class="game-body" data-game="' + app.game + '"></div>' : splashHtml);
+      : (app.id === "musik")
+        ? buildMusikHtml()
+        : (app.game ? '<div class="game-body" data-game="' + app.game + '"></div>' : splashHtml);
 
     // Create window with splash first; append iframe with src already set after launch frames stabilize
     el.innerHTML =
@@ -7806,6 +8446,9 @@ var APP_SVG_ICONS = {
     var splashEl = el.querySelector(".window-splash");
     if (app.game && bodyEl && window.Minigame && typeof window.Minigame.mount === "function") {
       el._gameDestroy = window.Minigame.mount(bodyEl.querySelector(".game-body"), app.game);
+    }
+    if (app.id === "musik" && bodyEl) {
+      el._musikUnmount = mountMusik(bodyEl.querySelector(".musik-body"));
     }
     if (app.entry && bodyEl) {
       var revealed = false;
@@ -7954,6 +8597,10 @@ var APP_SVG_ICONS = {
     if (typeof winItem.el._gameDestroy === "function") {
       winItem.el._gameDestroy();
       winItem.el._gameDestroy = null;
+    }
+    if (typeof winItem.el._musikUnmount === "function") {
+      winItem.el._musikUnmount();
+      winItem.el._musikUnmount = null;
     }
 
     var idx = openWindows.indexOf(winItem);
@@ -9568,6 +10215,14 @@ var APP_SVG_ICONS = {
       entry: null
     };
     renderBigAppTile(projectsApp);
+
+    var musikApp = byId["musik"] || {
+      id: "musik",
+      title: "Musik",
+      icon: "musik.svg",
+      entry: null
+    };
+    renderBigAppTile(musikApp);
 
     playDesktopUnlockEntrance();
   }
