@@ -4687,107 +4687,275 @@ body[data-page="home"] .drawer { display: none !important; }
   .brand-owl { width: 36px; height: 36px; }
 }
 
-/* Pemutar Musik: layout playlist ala Spotify, ungu gelap + mint burung hantu */
+/* Pemutar Musik kaca (glassmorphism): panel frosted glass tembus pandang,
+   warna ungu-mint melayang di belakang panel, eq bars hidup, sampul besar
+   berganti tiap lagu. Tetap ikon Musik di home, bukan folder/kategori. */
 .musik-body {
+  position: relative;
   height: 100%;
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
-  background: linear-gradient(180deg, #2a1656 0%, #1e123d 48%);
+  background: linear-gradient(180deg, #241447 0%, #160b2e 100%);
+  isolation: isolate;
+}
+/* Warna ungu-mint melayang/bergeser di belakang kaca */
+.musik-aurora { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.musik-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(46px);
+  will-change: transform;
+}
+.musik-blob-1 {
+  width: 17rem; height: 17rem; left: -5rem; top: -4rem;
+  background: #6d45bd; opacity: 0.85;
+  animation: musik-drift-1 16s ease-in-out infinite alternate;
+}
+.musik-blob-2 {
+  width: 15rem; height: 15rem; right: -5.5rem; top: 26%;
+  background: #2dd4a8; opacity: 0.55;
+  animation: musik-drift-2 20s ease-in-out infinite alternate;
+}
+.musik-blob-3 {
+  width: 14rem; height: 14rem; left: 12%; bottom: -6rem;
+  background: #8a67d6; opacity: 0.7;
+  animation: musik-drift-3 18s ease-in-out infinite alternate;
+}
+/* Tint belakang ikut sampul lagu yang sedang dipilih */
+.musik-body[data-cover="bolt"] .musik-blob-1 { background: #55309c; }
+.musik-body[data-cover="bolt"] .musik-blob-2 { background: #63f2c6; }
+.musik-body[data-cover="crown"] .musik-blob-1 { background: #7b5cc9; }
+.musik-body[data-cover="crown"] .musik-blob-3 { background: #a98fe8; }
+.musik-body[data-cover="flower"] .musik-blob-1 { background: #1d7a63; }
+.musik-body[data-cover="flower"] .musik-blob-2 { background: #63f2c6; opacity: 0.7; }
+.musik-body[data-cover="flower"] .musik-blob-3 { background: #2dd4a8; }
+.musik-body[data-cover="sky"] .musik-blob-1 { background: #4f3391; }
+.musik-body[data-cover="sky"] .musik-blob-2 { background: #a7f3d0; }
+@keyframes musik-drift-1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(6.5rem, 4.5rem) scale(1.18); }
+}
+@keyframes musik-drift-2 {
+  from { transform: translate(0, 0) scale(1.1); }
+  to { transform: translate(-6rem, 5.5rem) scale(0.92); }
+}
+@keyframes musik-drift-3 {
+  from { transform: translate(0, 0) scale(0.95); }
+  to { transform: translate(5rem, -5rem) scale(1.2); }
 }
 .musik-scroll {
-  flex: 1;
-  min-height: 0;
+  position: relative;
+  z-index: 1;
+  height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 1.15rem 1.15rem 0.7rem;
+  padding: 1.1rem 1rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
 }
-.musik-head { display: flex; align-items: flex-end; gap: 1rem; }
+/* Panel kaca utama */
+.musik-glass {
+  width: min(24rem, 100%);
+  padding: 1.35rem 1.35rem 1.2rem;
+  border-radius: 30px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 55%, rgba(99, 242, 198, 0.08));
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(230, 221, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 24px 60px rgba(5, 2, 15, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
 .musik-cover {
-  flex: none;
-  width: 8rem;
-  height: 8rem;
-  border-radius: 14px;
+  width: min(15rem, 100%);
+  aspect-ratio: 1;
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 18px 44px rgba(5, 2, 15, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 .musik-cover svg { width: 100%; height: 100%; display: block; }
-.musik-head-meta { min-width: 0; padding-bottom: 0.15rem; }
-.musik-kicker {
+.musik-cover.is-swapping { animation: musik-cover-in 480ms var(--md-sys-easing-emphasized) both; }
+@keyframes musik-cover-in {
+  from { opacity: 0.25; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.musik-now-title {
+  margin-top: 1.05rem;
+  max-width: 100%;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-size: clamp(1.05rem, 5vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #f7f3ff;
+  overflow-wrap: anywhere;
+}
+.musik-now-artist {
+  margin-top: 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(230, 221, 255, 0.82);
+}
+/* Eq bars hidup mengikuti lagu (digerakkan JS dari posisi putar) */
+.musik-eq-live {
+  margin-top: 1rem;
+  width: 100%;
+  height: 2.1rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+}
+.musik-eq-live span {
+  flex: 1 1 0;
+  max-width: 7px;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #a7f3d0, #63f2c6 55%, #2dd4a8);
+  transform: scaleY(0.12);
+  transform-origin: bottom;
+  opacity: 0.92;
+}
+.musik-progress { width: 100%; display: flex; align-items: center; gap: 0.65rem; margin-top: 0.9rem; }
+.musik-time {
+  flex: none;
+  min-width: 2.1rem;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--brand-mint);
+  font-variant-numeric: tabular-nums;
+  color: rgba(230, 221, 255, 0.85);
 }
-.musik-title {
-  margin-top: 0.3rem;
-  font-family: "Unbounded", system-ui, sans-serif;
-  font-size: clamp(1.3rem, 5.5vw, 1.75rem);
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--md-sys-color-on-surface);
+.musik-time-total { text-align: right; }
+.musik-seek {
+  flex: 1;
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-mint) var(--musik-progress, 0%), rgba(230, 221, 255, 0.28) var(--musik-progress, 0%));
+  cursor: pointer;
+  touch-action: pan-y;
 }
-.musik-sub {
-  margin-top: 0.4rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--md-sys-color-on-surface-variant);
+.musik-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: rgba(247, 243, 255, 0.92);
+  box-shadow: 0 3px 10px rgba(5, 2, 15, 0.45);
 }
-.musik-actions { display: flex; align-items: center; gap: 0.85rem; margin: 1.05rem 0 0.55rem; }
-.musik-play-all {
-  flex: none;
-  width: 3.5rem;
-  height: 3.5rem;
-  border: 0;
+.musik-seek::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: rgba(247, 243, 255, 0.92);
+  box-shadow: 0 3px 10px rgba(5, 2, 15, 0.45);
+}
+.musik-seek::-moz-range-track { height: 6px; border-radius: 999px; background: rgba(230, 221, 255, 0.28); }
+.musik-seek::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--brand-mint); }
+.musik-controls { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin-top: 1rem; }
+.musik-ctl {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgba(230, 221, 255, 0.22);
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--brand-mint);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #f3efff;
   cursor: pointer;
-  box-shadow: var(--shadow-md);
-  transition: transform 150ms var(--md-sys-easing-emphasized), background 150ms ease;
+  transition: transform 140ms var(--md-sys-easing-emphasized), background 140ms ease;
 }
-.musik-play-all:hover { transform: scale(1.06); background: var(--butter-200); }
-.musik-play-all:active { transform: scale(0.95); }
-.musik-play-all .material-symbols-rounded { font-size: 2rem; }
-.musik-actions-text { font-size: 0.85rem; font-weight: 700; color: var(--md-sys-color-on-surface); }
-.musik-actions-sub { font-size: 0.75rem; font-weight: 600; color: var(--md-sys-color-on-surface-variant); }
+.musik-ctl:hover { background: rgba(255, 255, 255, 0.18); transform: scale(1.07); }
+.musik-ctl:active { transform: scale(0.94); }
+.musik-ctl .material-symbols-rounded { font-size: 1.75rem; }
+.musik-ctl-play {
+  width: 4rem;
+  height: 4rem;
+  border-color: rgba(255, 255, 255, 0.4);
+  background: linear-gradient(160deg, rgba(167, 243, 208, 0.95), rgba(99, 242, 198, 0.85));
+  color: var(--ink);
+  box-shadow: 0 12px 30px rgba(45, 212, 168, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.musik-ctl-play:hover { background: linear-gradient(160deg, #d1fae5, #a7f3d0); }
+.musik-ctl-play .material-symbols-rounded { font-size: 2.2rem; }
+.musik-status {
+  margin-top: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #ffb3c2;
+}
+.musik-status[hidden] { display: none; }
 
-.musik-list-head,
-.musik-row {
-  display: grid;
-  grid-template-columns: 1.7rem 3rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.8rem;
+/* Daftar lagu: panel kaca kedua, baris tembus pandang */
+.musik-list-wrap {
+  width: min(24rem, 100%);
+  padding: 0.9rem 0.75rem 0.75rem;
+  border-radius: 26px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(230, 221, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 18px 44px rgba(5, 2, 15, 0.42);
 }
 .musik-list-head {
-  padding: 0.45rem 0.6rem;
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--md-sys-color-on-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.1rem 0.45rem 0.65rem;
 }
-.musik-list-head .musik-list-dur { justify-self: end; font-size: 1.05rem; }
-.musik-list { display: flex; flex-direction: column; padding-top: 0.35rem; }
+.musik-list-title { font-size: 0.9rem; font-weight: 700; color: #f7f3ff; }
+.musik-list-count { font-size: 0.74rem; font-weight: 600; color: rgba(230, 221, 255, 0.75); }
+.musik-play-all {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.42rem 0.85rem 0.42rem 0.6rem;
+  border: 1px solid rgba(99, 242, 198, 0.45);
+  border-radius: 999px;
+  background: rgba(99, 242, 198, 0.16);
+  color: var(--brand-mint);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms var(--md-sys-easing-emphasized), background 140ms ease;
+}
+.musik-play-all:hover { background: rgba(99, 242, 198, 0.26); transform: scale(1.04); }
+.musik-play-all:active { transform: scale(0.96); }
+.musik-play-all .material-symbols-rounded { font-size: 1.25rem; }
+.musik-list { display: flex; flex-direction: column; gap: 0.35rem; }
 .musik-row {
   width: 100%;
-  padding: 0.5rem 0.6rem;
-  border: 0;
-  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 1.7rem 2.85rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 16px;
   background: transparent;
   color: inherit;
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background 140ms ease;
+  transition: background 140ms ease, border-color 140ms ease;
 }
-.musik-row:hover { background: rgba(99, 242, 198, 0.08); }
-.musik-row:active { background: rgba(99, 242, 198, 0.14); }
+.musik-row:hover { background: rgba(255, 255, 255, 0.09); }
+.musik-row:active { background: rgba(99, 242, 198, 0.16); }
 .musik-row:focus-visible,
 .musik-play-all:focus-visible,
 .musik-ctl:focus-visible,
@@ -4795,14 +4963,17 @@ body[data-page="home"] .drawer { display: none !important; }
   outline: 3px solid var(--brand-mint);
   outline-offset: 2px;
 }
-.musik-row.is-active { background: rgba(99, 242, 198, 0.12); }
+.musik-row.is-active {
+  background: rgba(99, 242, 198, 0.14);
+  border-color: rgba(99, 242, 198, 0.35);
+}
 .musik-row-num {
   display: grid;
   place-items: center;
   font-size: 0.9rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--md-sys-color-on-surface-variant);
+  color: rgba(230, 221, 255, 0.75);
 }
 .musik-row.is-active .musik-row-num { color: var(--brand-mint); }
 .musik-eq { display: none; align-items: flex-end; gap: 2.5px; height: 14px; }
@@ -4822,159 +4993,48 @@ body[data-page="home"] .drawer { display: none !important; }
   50% { transform: scaleY(1); }
 }
 .musik-thumb {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 8px;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 6px 16px rgba(5, 2, 15, 0.4);
 }
 .musik-thumb svg { width: 100%; height: 100%; display: block; }
 .musik-row-meta { min-width: 0; display: flex; flex-direction: column; gap: 0.14rem; }
 .musik-row-title {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 700;
   line-height: 1.25;
-  color: var(--md-sys-color-on-surface);
+  color: #f7f3ff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .musik-row.is-active .musik-row-title { color: var(--brand-mint); }
 .musik-row-artist {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--md-sys-color-on-surface-variant);
+  color: rgba(230, 221, 255, 0.75);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .musik-row-dur {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--md-sys-color-on-surface-variant);
+  color: rgba(230, 221, 255, 0.75);
 }
-
-/* Bar now playing di bawah jendela Musik */
-.musik-bar {
-  flex: none;
-  padding: 0.7rem 1rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
-  background: #160b2e;
-  border-top: 1px solid var(--md-sys-color-outline-variant);
-}
-.musik-bar-main { display: flex; align-items: center; gap: 0.75rem; }
-.musik-bar-thumb {
-  flex: none;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 9px;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-.musik-bar-thumb svg { width: 100%; height: 100%; display: block; }
-.musik-bar-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.12rem; }
-.musik-bar-title {
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--md-sys-color-on-surface);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.musik-bar-artist {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--md-sys-color-on-surface-variant);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.musik-controls { flex: none; display: flex; align-items: center; gap: 0.3rem; }
-.musik-ctl {
-  width: 2.6rem;
-  height: 2.6rem;
-  border: 0;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: transparent;
-  color: var(--md-sys-color-on-surface-variant);
-  cursor: pointer;
-  transition: transform 140ms var(--md-sys-easing-emphasized), color 140ms ease, background 140ms ease;
-}
-.musik-ctl:hover { color: var(--md-sys-color-on-surface); transform: scale(1.08); }
-.musik-ctl:active { transform: scale(0.94); }
-.musik-ctl .material-symbols-rounded { font-size: 1.7rem; }
-.musik-ctl-play {
-  width: 3rem;
-  height: 3rem;
-  background: var(--brand-mint);
-  color: var(--ink);
-  box-shadow: var(--shadow-sm);
-}
-.musik-ctl-play:hover { background: var(--butter-200); color: var(--ink); }
-.musik-ctl-play .material-symbols-rounded { font-size: 1.9rem; }
-.musik-progress { display: flex; align-items: center; gap: 0.65rem; margin-top: 0.55rem; }
-.musik-time {
-  flex: none;
-  min-width: 2.1rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--md-sys-color-on-surface-variant);
-}
-.musik-time-total { text-align: right; }
-.musik-seek {
-  flex: 1;
-  min-width: 0;
-  -webkit-appearance: none;
-  appearance: none;
-  height: 5px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--brand-mint) var(--musik-progress, 0%), #4b3485 var(--musik-progress, 0%));
-  cursor: pointer;
-}
-.musik-seek::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  border: 0;
-  border-radius: 50%;
-  background: #f3efff;
-  box-shadow: var(--shadow-sm);
-}
-.musik-seek::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border: 0;
-  border-radius: 50%;
-  background: #f3efff;
-  box-shadow: var(--shadow-sm);
-}
-.musik-seek::-moz-range-track { height: 5px; border-radius: 999px; background: #4b3485; }
-.musik-seek::-moz-range-progress { height: 5px; border-radius: 999px; background: var(--brand-mint); }
-.musik-status {
-  margin-top: 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: #ffb3c2;
-}
-.musik-status[hidden] { display: none; }
 
 @media (max-width: 480px) {
-  .musik-scroll { padding: 1rem 0.9rem 0.6rem; }
-  .musik-cover { width: 6rem; height: 6rem; }
-  .musik-bar { padding-inline: 0.8rem; }
-  .musik-bar-thumb { width: 2.85rem; height: 2.85rem; }
-  .musik-ctl { width: 2.35rem; height: 2.35rem; }
-  .musik-ctl-play { width: 2.75rem; height: 2.75rem; }
+  .musik-scroll { padding: 0.9rem 0.8rem calc(1rem + env(safe-area-inset-bottom, 0px)); }
+  .musik-glass { padding: 1.1rem 1.05rem 1.05rem; border-radius: 26px; }
+  .musik-cover { width: min(13rem, 100%); }
+  .musik-controls { gap: 0.9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .musik-eq span { animation: none; }
+  .musik-blob, .musik-eq span, .musik-cover.is-swapping { animation: none; }
   .musik-play-all, .musik-ctl, .musik-row { transition: none; }
 }
   </style>
@@ -8048,8 +8108,10 @@ var APP_SVG_ICONS = {
       '<div class="projects-grid">' + items.map(card).join("") + '</div></div>';
   }
 
-  /* Pemutar Musik ala Spotify: daftar lagu bisa di-play dan gonta-ganti,
-     bar now playing di bawah dengan prev/play-pause/next + progress geser.
+  /* Pemutar Musik kaca: panel frosted glass, warna ungu-mint melayang di
+     belakang, eq bars hidup, sampul besar berganti tiap lagu, progress bisa
+     digeser (scrubbing), prev/play-pause/next + daftar 5 lagu di bawahnya.
+     Bukan folder/kategori: tetap ikon Musik di home.
      Audio-nya satu untuk seluruh halaman, jadi lagu tetap jalan walau
      jendela Musik ditutup; buka lagi ikon Musik buat ngontrol. */
   var MUSIK_TRACKS = [
@@ -8103,23 +8165,6 @@ var APP_SVG_ICONS = {
       '<stop offset="0" stop-color="' + tone[0] + '"/><stop offset="1" stop-color="' + tone[1] + '"/>' +
       '</linearGradient></defs>' +
       '<rect width="128" height="128" fill="url(#' + gradId + ')"/>' + art + '</svg>';
-  }
-
-  function musikPlaylistCoverSvg() {
-    return '<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      '<defs><linearGradient id="musik-playlist-grad" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="#422a7d"/><stop offset="1" stop-color="#160b2e"/>' +
-      '</linearGradient></defs>' +
-      '<rect width="240" height="240" fill="url(#musik-playlist-grad)"/>' +
-      '<circle cx="42" cy="40" r="4" fill="#63f2c6" opacity="0.8"/>' +
-      '<circle cx="198" cy="34" r="3" fill="#e6ddff" opacity="0.7"/>' +
-      '<circle cx="212" cy="78" r="2.6" fill="#63f2c6" opacity="0.6"/>' +
-      '<use href="#owl-mascot" x="30" y="26" width="180" height="180"/>' +
-      '<circle cx="192" cy="192" r="34" fill="#63f2c6"/>' +
-      '<path d="M188 208V176l24-6v30h-7v-21l-10 2.6V208Z" fill="#160b2e"/>' +
-      '<ellipse cx="180" cy="210" rx="9" ry="7" fill="#160b2e"/>' +
-      '<ellipse cx="204" cy="202" rx="9" ry="7" fill="#160b2e"/>' +
-      '</svg>';
   }
 
   function musikFormatTime(sec) {
@@ -8260,9 +8305,17 @@ var APP_SVG_ICONS = {
     musikUi.playAllIcon.textContent = icon;
     musikUi.playBtn.setAttribute("aria-label", playing ? "Jeda" : "Putar");
     musikUi.playAllBtn.setAttribute("aria-label", playing ? "Jeda" : "Putar semua lagu");
-    musikUi.barTitle.textContent = musikTrack().title;
-    musikUi.barArtist.textContent = musikTrack().artist;
-    musikUi.barThumb.innerHTML = musikCoverSvg(musikTrack().cover, "bar");
+    musikUi.nowTitle.textContent = musikTrack().title;
+    musikUi.nowArtist.textContent = musikTrack().artist;
+    /* Sampul besar + tint warna belakang ikut berganti tiap lagu */
+    if (musikUi.coverIndex !== musikIndex) {
+      musikUi.coverIndex = musikIndex;
+      musikUi.cover.innerHTML = musikCoverSvg(musikTrack().cover, "now");
+      musikUi.root.setAttribute("data-cover", musikTrack().cover);
+      musikUi.cover.classList.remove("is-swapping");
+      void musikUi.cover.offsetWidth;
+      musikUi.cover.classList.add("is-swapping");
+    }
     musikUi.rows.forEach(function (row, i) {
       var active = musikStarted && i === musikIndex;
       row.classList.toggle("is-active", active);
@@ -8275,8 +8328,57 @@ var APP_SVG_ICONS = {
     musikSyncProgress();
   }
 
+  /* Eq bars hidup: tinggi bar mengikuti posisi putar lagu (dan benih tiap
+     lagu), jadi geraknya nyambung sama lagu, berhenti melandai saat jeda,
+     dan ikut berubah saat progress digeser. */
+  var musikEqRaf = 0;
+  var musikEqLevels = [];
+
+  function musikEqFrame() {
+    musikEqRaf = 0;
+    if (!musikUi || !musikUi.eqBars.length) return;
+    var playing = Boolean(musikStarted && musikAudio && !musikAudio.paused);
+    var t = musikStarted && musikAudio ? musikAudio.currentTime : 0;
+    var seed = musikIndex * 1.7;
+    var n = musikUi.eqBars.length;
+    for (var i = 0; i < n; i++) {
+      var target;
+      if (playing) {
+        var x = n > 1 ? i / (n - 1) : 0;
+        var envelope = 0.35 + 0.65 * Math.sin(Math.PI * x);
+        var wave = Math.abs(
+          Math.sin(t * 2.3 + i * 0.55 + seed) * 0.62 +
+          Math.sin(t * 3.9 - i * 0.34 + seed * 2.1) * 0.38
+        );
+        target = 0.1 + 0.9 * envelope * wave;
+      } else {
+        target = 0.1 + 0.05 * Math.abs(Math.sin(i * 0.8 + seed));
+      }
+      var prev = musikEqLevels[i] || 0.12;
+      var level = prev + (target - prev) * (playing ? 0.45 : 0.12);
+      musikEqLevels[i] = level;
+      musikUi.eqBars[i].style.transform = "scaleY(" + level.toFixed(3) + ")";
+    }
+    if (playing && !musikSeeking) musikSyncProgress();
+    musikEqRaf = window.requestAnimationFrame(musikEqFrame);
+  }
+
+  function musikEqStart() {
+    if (musikEqRaf) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    musikEqRaf = window.requestAnimationFrame(musikEqFrame);
+  }
+
+  function musikEqStop() {
+    if (musikEqRaf) window.cancelAnimationFrame(musikEqRaf);
+    musikEqRaf = 0;
+    musikEqLevels = [];
+  }
+
   function buildMusikHtml() {
     var totalSec = MUSIK_TRACKS.reduce(function (sum, t) { return sum + t.duration; }, 0);
+    var eqBars = "";
+    for (var b = 0; b < 28; b++) eqBars += "<span></span>";
     var rows = MUSIK_TRACKS.map(function (track, i) {
       return '<button type="button" class="musik-row" data-musik-row="' + i + '">' +
         '<span class="musik-row-num"><span class="musik-row-num-text">' + (i + 1) + '</span>' +
@@ -8290,34 +8392,22 @@ var APP_SVG_ICONS = {
       '</button>';
     }).join("");
 
-    return '<div class="musik-body">' +
-      '<div class="musik-scroll">' +
-        '<div class="musik-head">' +
-          '<div class="musik-cover">' + musikPlaylistCoverSvg() + '</div>' +
-          '<div class="musik-head-meta">' +
-            '<p class="musik-kicker">Playlist</p>' +
-            '<h2 class="musik-title">Musik NandSkie</h2>' +
-            '<p class="musik-sub">Lagu pilihan buat nemenin malam bareng burung hantu.</p>' +
-            '<p class="musik-sub">' + MUSIK_TRACKS.length + ' lagu • ' + musikFormatTime(totalSec) + '</p>' +
-          '</div>' +
-        '</div>' +
-        '<div class="musik-actions">' +
-          '<button type="button" class="musik-play-all" data-musik-play-all aria-label="Putar semua lagu">' +
-            '<span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true" data-musik-play-all-icon>play_arrow</span>' +
-          '</button>' +
-          '<div><p class="musik-actions-text">Putar playlist</p>' +
-          '<p class="musik-actions-sub">Klik lagu buat langsung dengerin</p></div>' +
-        '</div>' +
-        '<div class="musik-list-head" aria-hidden="true"><span>#</span><span></span><span>Judul</span>' +
-          '<span class="material-symbols-rounded notranslate musik-list-dur" translate="no">schedule</span></div>' +
-        '<div class="musik-list">' + rows + '</div>' +
+    return '<div class="musik-body" data-musik-root data-cover="' + musikTrack().cover + '">' +
+      '<div class="musik-aurora" aria-hidden="true">' +
+        '<span class="musik-blob musik-blob-1"></span>' +
+        '<span class="musik-blob musik-blob-2"></span>' +
+        '<span class="musik-blob musik-blob-3"></span>' +
       '</div>' +
-      '<div class="musik-bar">' +
-        '<div class="musik-bar-main">' +
-          '<div class="musik-bar-thumb" data-musik-bar-thumb></div>' +
-          '<div class="musik-bar-meta">' +
-            '<span class="musik-bar-title" data-musik-bar-title></span>' +
-            '<span class="musik-bar-artist" data-musik-bar-artist></span>' +
+      '<div class="musik-scroll">' +
+        '<section class="musik-glass" aria-label="Pemutar musik">' +
+          '<div class="musik-cover" data-musik-cover></div>' +
+          '<h2 class="musik-now-title" data-musik-now-title></h2>' +
+          '<p class="musik-now-artist" data-musik-now-artist></p>' +
+          '<div class="musik-eq-live" data-musik-eq aria-hidden="true">' + eqBars + '</div>' +
+          '<div class="musik-progress">' +
+            '<span class="musik-time" data-musik-time-current>0:00</span>' +
+            '<input type="range" class="musik-seek" data-musik-seek min="0" max="1000" step="1" value="0" aria-label="Geser posisi lagu">' +
+            '<span class="musik-time musik-time-total" data-musik-time-total>0:00</span>' +
           '</div>' +
           '<div class="musik-controls">' +
             '<button type="button" class="musik-ctl" data-musik-prev aria-label="Lagu sebelumnya">' +
@@ -8327,13 +8417,18 @@ var APP_SVG_ICONS = {
             '<button type="button" class="musik-ctl" data-musik-next aria-label="Lagu berikutnya">' +
               '<span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true">skip_next</span></button>' +
           '</div>' +
-        '</div>' +
-        '<div class="musik-progress">' +
-          '<span class="musik-time" data-musik-time-current>0:00</span>' +
-          '<input type="range" class="musik-seek" data-musik-seek min="0" max="1000" step="1" value="0" aria-label="Geser posisi lagu">' +
-          '<span class="musik-time musik-time-total" data-musik-time-total>0:00</span>' +
-        '</div>' +
-        '<p class="musik-status" data-musik-status role="status" aria-live="polite" hidden></p>' +
+          '<p class="musik-status" data-musik-status role="status" aria-live="polite" hidden></p>' +
+        '</section>' +
+        '<section class="musik-list-wrap" aria-label="Daftar lagu">' +
+          '<div class="musik-list-head">' +
+            '<div><p class="musik-list-title">Playlist NandSkie</p>' +
+            '<p class="musik-list-count">' + MUSIK_TRACKS.length + ' lagu • ' + musikFormatTime(totalSec) + '</p></div>' +
+            '<button type="button" class="musik-play-all" data-musik-play-all aria-label="Putar semua lagu">' +
+              '<span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true" data-musik-play-all-icon>play_arrow</span>' +
+              'Putar semua</button>' +
+          '</div>' +
+          '<div class="musik-list">' + rows + '</div>' +
+        '</section>' +
       '</div>' +
     '</div>';
   }
@@ -8341,14 +8436,17 @@ var APP_SVG_ICONS = {
   function mountMusik(rootEl) {
     if (!rootEl) return null;
     musikUi = {
+      root: rootEl,
+      cover: rootEl.querySelector("[data-musik-cover]"),
+      coverIndex: -1,
+      nowTitle: rootEl.querySelector("[data-musik-now-title]"),
+      nowArtist: rootEl.querySelector("[data-musik-now-artist]"),
+      eqBars: Array.prototype.slice.call(rootEl.querySelectorAll("[data-musik-eq] span")),
       rows: Array.prototype.slice.call(rootEl.querySelectorAll("[data-musik-row]")),
       playAllBtn: rootEl.querySelector("[data-musik-play-all]"),
       playAllIcon: rootEl.querySelector("[data-musik-play-all-icon]"),
       playBtn: rootEl.querySelector("[data-musik-play]"),
       playIcon: rootEl.querySelector("[data-musik-play-icon]"),
-      barThumb: rootEl.querySelector("[data-musik-bar-thumb]"),
-      barTitle: rootEl.querySelector("[data-musik-bar-title]"),
-      barArtist: rootEl.querySelector("[data-musik-bar-artist]"),
       seek: rootEl.querySelector("[data-musik-seek]"),
       timeCurrent: rootEl.querySelector("[data-musik-time-current]"),
       timeTotal: rootEl.querySelector("[data-musik-time-total]"),
@@ -8383,10 +8481,12 @@ var APP_SVG_ICONS = {
     });
 
     musikSync();
+    musikEqStart();
 
     /* Jendela ditutup: UI dilepas, lagu tetap jalan di latar. */
     return function unmountMusik() {
       musikSeeking = false;
+      musikEqStop();
       musikUi = null;
     };
   }
