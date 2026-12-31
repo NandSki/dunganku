@@ -7271,7 +7271,7 @@ var APP_SVG_ICONS = {
     /* Dock bawah empat folder: Social Media, Minigame, Donation, Bantuan / Report.
        Semua bentuknya folder, diklik membuka pop up isi ikon di dalamnya.
        Isi folder pajangan saja, tanpa route ke mana-mana,
-       kecuali Saweria yang membuka link donasi user. */
+       kecuali link sosial user dan Saweria yang membuka link asli di tab baru. */
     function dockIconSvg(inner) {
       return '<svg class="app-icon" width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
         '<rect width="128" height="128" class="icon-bg" fill="var(--icon-bg, #241447)"/>' +
@@ -7283,7 +7283,8 @@ var APP_SVG_ICONS = {
       {
         id: "social-instagram",
         title: "Instagram",
-        inert: true,
+        description: "@nandz.404",
+        url: "https://instagram.com/nandz.404",
         svgHtml: dockIconSvg(
           '<rect class="icon-fg-stroke" x="30" y="30" width="68" height="68" rx="20" stroke="var(--icon-fg, #63f2c6)" stroke-width="9"/>' +
           '<circle class="icon-fg-stroke" cx="64" cy="64" r="16" stroke="var(--icon-fg, #63f2c6)" stroke-width="9"/>' +
@@ -7291,33 +7292,37 @@ var APP_SVG_ICONS = {
         )
       },
       {
-        id: "social-tiktok",
-        title: "TikTok",
-        inert: true,
-        svgHtml: dockIconSvg(
-          '<path class="icon-fg" fill="var(--icon-fg, #63f2c6)" d="M72 26h12v58a26 26 0 1 1-12-22.4V26Z"/>' +
-          '<path class="icon-fg" fill="var(--icon-fg, #63f2c6)" d="M84 26c3 13 12 21 24 23v14c-9 0-17-3-24-9V26Z"/>' +
-          '<circle class="icon-inner" fill="var(--icon-inner, #241447)" cx="58" cy="88" r="7"/>'
-        )
-      },
-      {
         id: "social-youtube",
         title: "YouTube",
-        inert: true,
+        description: "@NandSkie",
+        url: "https://www.youtube.com/@NandSkie",
         svgHtml: dockIconSvg(
           '<rect class="icon-fg" fill="var(--icon-fg, #63f2c6)" x="20" y="36" width="88" height="56" rx="17"/>' +
           '<path class="icon-inner" fill="var(--icon-inner, #241447)" d="M55 51l30 13-30 13V51Z"/>'
         )
       },
       {
-        id: "social-discord",
-        title: "Discord",
-        inert: true,
+        id: "social-whatsapp-1",
+        title: "WA Channel 1",
+        description: "Saluran WhatsApp 1",
+        url: "https://whatsapp.com/channel/0029VayiXSpBKfi2d9flAT0N",
         svgHtml: dockIconSvg(
-          '<path class="icon-fg" fill="var(--icon-fg, #63f2c6)" d="M38 28h52a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H58l-20 16v-16a12 12 0 0 1-12-12V40a12 12 0 0 1 12-12Z"/>' +
-          '<circle class="icon-inner" fill="var(--icon-inner, #241447)" cx="49" cy="57" r="7"/>' +
-          '<circle class="icon-inner" fill="var(--icon-inner, #241447)" cx="79" cy="57" r="7"/>' +
-          '<path class="icon-inner-stroke" stroke="var(--icon-inner, #241447)" stroke-width="6" stroke-linecap="round" d="M49 72q15 9 30 0"/>'
+          '<path class="icon-fg" fill="var(--icon-fg, #63f2c6)" d="M37 89 26 106 55 99A38 38 0 1 0 37 89Z"/>' +
+          '<g transform="translate(41 39) scale(1.92)"><path class="icon-inner" fill="var(--icon-inner, #241447)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g>' +
+          '<circle class="icon-inner" fill="var(--icon-inner, #241447)" stroke="var(--icon-fg, #63f2c6)" stroke-width="5" cx="97" cy="97" r="16"/>' +
+          '<text x="97" y="105" text-anchor="middle" font-family="Syne, sans-serif" font-size="21" font-weight="800" fill="var(--icon-fg, #63f2c6)">1</text>'
+        )
+      },
+      {
+        id: "social-whatsapp-2",
+        title: "WA Channel 2",
+        description: "Saluran WhatsApp 2",
+        url: "https://whatsapp.com/channel/0029VbAWEdXFXUuSMvSqdl1F",
+        svgHtml: dockIconSvg(
+          '<path class="icon-fg" fill="var(--icon-fg, #63f2c6)" d="M37 89 26 106 55 99A38 38 0 1 0 37 89Z"/>' +
+          '<g transform="translate(41 39) scale(1.92)"><path class="icon-inner" fill="var(--icon-inner, #241447)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g>' +
+          '<circle class="icon-inner" fill="var(--icon-inner, #241447)" stroke="var(--icon-fg, #63f2c6)" stroke-width="5" cx="97" cy="97" r="16"/>' +
+          '<text x="97" y="105" text-anchor="middle" font-family="Syne, sans-serif" font-size="21" font-weight="800" fill="var(--icon-fg, #63f2c6)">2</text>'
         )
       }
     ];
