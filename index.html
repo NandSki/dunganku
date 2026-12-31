@@ -3418,6 +3418,386 @@ body[data-page="home"] .doodle {
   .qris-download { transition: none; }
 }
 
+/* Minigame di jendela aplikasi: ungu gelap + mint, burung hantu malam */
+.game-body {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(circle, rgba(99, 242, 198, 0.5) 1px, transparent 1.6px) 12px 18px / 74px 74px,
+    radial-gradient(circle, rgba(205, 188, 247, 0.42) 1px, transparent 1.5px) 44px 52px / 96px 96px,
+    linear-gradient(180deg, #241447, #160b2e);
+}
+
+.game-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.8rem 0.9rem 1rem;
+  color: var(--md-sys-color-on-surface);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-head {
+  width: min(100%, 24rem);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.game-owl {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+}
+
+.game-head-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.game-status {
+  min-height: 1.35em;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--md-sys-color-on-surface);
+}
+
+.game-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.game-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(53, 33, 102, 0.88);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.game-stat strong {
+  color: var(--md-sys-color-primary);
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-stage {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.7rem;
+  width: 100%;
+}
+
+.game-canvas {
+  display: block;
+  border: 2px solid rgba(99, 242, 198, 0.38);
+  border-radius: 18px;
+  background: #160b2e;
+  box-shadow: var(--shadow-md);
+  touch-action: none;
+}
+
+.game-canvas-snake {
+  width: min(20rem, 82vw, 43dvh);
+  aspect-ratio: 1;
+}
+
+.game-canvas-blok {
+  width: min(12.5rem, 52vw, 40dvh);
+  aspect-ratio: 1 / 2;
+}
+
+.game-side {
+  flex: none;
+  width: 5.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+  padding-top: 0.15rem;
+}
+
+.game-next-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--md-sys-color-on-surface-variant);
+  text-transform: uppercase;
+}
+
+.game-next-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid rgba(99, 242, 198, 0.28);
+  border-radius: 16px;
+  background: #160b2e;
+}
+
+.game-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.game-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 3.35rem);
+  grid-template-rows: repeat(3, 3.35rem);
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.game-dpad .game-btn[data-dir="up"] { grid-column: 2; grid-row: 1; }
+.game-dpad .game-btn[data-dir="left"] { grid-column: 1; grid-row: 2; }
+.game-dpad .game-btn[data-dir="right"] { grid-column: 3; grid-row: 2; }
+.game-dpad .game-btn[data-dir="down"] { grid-column: 2; grid-row: 3; }
+
+.game-btn,
+.game-action {
+  border: 0;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 130ms var(--md-sys-easing-emphasized), background 150ms ease, color 150ms ease;
+}
+
+.game-btn {
+  display: grid;
+  place-items: center;
+  min-width: 3.35rem;
+  height: 3.35rem;
+  padding: 0 0.55rem;
+  border-radius: 17px;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.game-btn svg {
+  width: 1.65rem;
+  height: 1.65rem;
+  pointer-events: none;
+}
+
+.game-btn:hover,
+.game-action-secondary:hover {
+  background: var(--tonal-hover);
+}
+
+.game-btn:active,
+.game-action:active {
+  transform: scale(0.94);
+}
+
+.game-btn:focus-visible,
+.game-action:focus-visible,
+.game-tile:focus-visible,
+.game-dice-face:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  width: min(100%, 24rem);
+}
+
+.game-action {
+  flex: 1 1 8.5rem;
+  min-height: 2.9rem;
+  padding: 0.72rem 1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+.game-action-primary {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.game-action-secondary {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-primary);
+}
+
+.game-hint {
+  max-width: 23rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.game-puzzle-board {
+  width: min(20.5rem, 86vw, 49dvh);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.65rem;
+  border: 2px solid rgba(99, 242, 198, 0.38);
+  border-radius: 22px;
+  background: rgba(22, 11, 46, 0.92);
+  box-shadow: var(--shadow-md);
+}
+
+.game-tile {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 16px;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-size: clamp(1.45rem, 8vw, 2.15rem);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 130ms var(--md-sys-easing-emphasized), background 150ms ease;
+}
+
+.game-tile.is-alt {
+  background: #a98fe8;
+  color: #160b2e;
+}
+
+.game-tile:hover { transform: translateY(-2px); }
+.game-tile:active { transform: scale(0.95); }
+
+.game-tile.is-blank {
+  background: rgba(75, 52, 133, 0.42);
+  box-shadow: inset 0 0 0 2px rgba(205, 188, 247, 0.18);
+  cursor: default;
+}
+
+.game-tile.is-blank:hover,
+.game-tile.is-blank:active { transform: none; }
+
+.game-puzzle-board.is-solved .game-tile:not(.is-blank) {
+  background: #a7f3d0;
+}
+
+.game-dice-stage {
+  width: min(100%, 24rem);
+  min-height: 13.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 6vw, 2rem);
+  padding: 1.4rem 1rem;
+  border: 2px solid rgba(99, 242, 198, 0.3);
+  border-radius: 24px;
+  background: rgba(22, 11, 46, 0.72);
+  box-shadow: var(--shadow-md);
+}
+
+.game-dice-face {
+  position: relative;
+  flex: none;
+  width: clamp(6.4rem, 30vw, 8.2rem);
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 24%;
+  background: var(--md-sys-color-primary);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.game-dice-face.is-alt {
+  background: #cdbcf7;
+}
+
+.game-dice-face.is-rolling {
+  animation: game-dice-roll 520ms var(--md-sys-easing-emphasized);
+}
+
+@keyframes game-dice-roll {
+  0% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-18px) rotate(-13deg); }
+  62% { transform: translateY(4px) rotate(10deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+.game-pip {
+  position: absolute;
+  width: 17%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #160b2e;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (max-width: 420px) {
+  .game-shell {
+    gap: 0.55rem;
+    padding: 0.7rem 0.65rem 0.85rem;
+  }
+
+  .game-owl {
+    width: 2.55rem;
+    height: 2.55rem;
+  }
+
+  .game-dpad {
+    grid-template-columns: repeat(3, 3.1rem);
+    grid-template-rows: repeat(3, 3.1rem);
+  }
+
+  .game-btn {
+    min-width: 3.1rem;
+    height: 3.1rem;
+    border-radius: 15px;
+  }
+
+  .game-controls-blok {
+    gap: 0.38rem;
+  }
+
+  .game-controls-blok .game-btn {
+    min-width: 0;
+    flex: 1 1 0;
+    max-width: 3.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-btn,
+  .game-action,
+  .game-tile { transition: none; }
+  .game-dice-face.is-rolling { animation: none; }
+}
+
 /* single-file view toggle */
 body:not([data-page="home"]) .doodle,
 body:not([data-page="home"]) #desktop-home,
@@ -6475,8 +6855,8 @@ var APP_SVG_ICONS = {
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-label", app.title);
 
-    var iconHtml = (window.AppRegistry && typeof window.AppRegistry.getIconHtml === "function")
-      ? window.AppRegistry.getIconHtml(app.icon)
+    var iconHtml = (window.AppRegistry && typeof window.AppRegistry.getItemIconHtml === "function")
+      ? window.AppRegistry.getItemIconHtml(app)
       : "";
 
     var splashHtml =
@@ -6484,7 +6864,9 @@ var APP_SVG_ICONS = {
         '<div class="window-splash-icon">' + iconHtml + '</div>' +
       '</div>';
 
-    var bodyHtml = (app.id === "projects") ? buildProjectsHtml() : splashHtml;
+    var bodyHtml = (app.id === "projects")
+      ? buildProjectsHtml()
+      : (app.game ? '<div class="game-body" data-game="' + app.game + '"></div>' : splashHtml);
 
     // Create window with splash first; append iframe with src already set after launch frames stabilize
     el.innerHTML =
@@ -6516,6 +6898,9 @@ var APP_SVG_ICONS = {
 
     var bodyEl = el.querySelector(".app-window-body");
     var splashEl = el.querySelector(".window-splash");
+    if (app.game && bodyEl && window.Minigame && typeof window.Minigame.mount === "function") {
+      el._gameDestroy = window.Minigame.mount(bodyEl.querySelector(".game-body"), app.game);
+    }
     if (app.entry && bodyEl) {
       var revealed = false;
       var openedAt = performance.now();
@@ -6660,6 +7045,10 @@ var APP_SVG_ICONS = {
   function closeWindow(winItem) {
     if (!winItem || !winItem.el || winItem.isClosing) return;
     winItem.isClosing = true;
+    if (typeof winItem.el._gameDestroy === "function") {
+      winItem.el._gameDestroy();
+      winItem.el._gameDestroy = null;
+    }
 
     var idx = openWindows.indexOf(winItem);
     if (idx !== -1) {
@@ -7766,10 +8155,10 @@ var APP_SVG_ICONS = {
 
     /* Dock bawah empat folder: Social Media, Minigame, Donation, Bantuan / Report.
        Semua bentuknya folder, diklik membuka pop up isi ikon di dalamnya.
-       Isi folder pajangan saja, tanpa route ke mana-mana,
-       kecuali link sosial user dan Saweria yang membuka link asli di tab baru,
-       QRIS yang membuka modal gambar QRIS asli (window.QrisModal),
-       dan Bantuan / Report yang membuka form bantuan (window.BantuanForm). */
+       Link sosial user dan Saweria membuka link asli di tab baru,
+       QRIS membuka modal gambar QRIS asli (window.QrisModal),
+       Minigame membuka game yang bisa dimainkan di jendela aplikasi,
+       dan Bantuan / Report membuka form bantuan (window.BantuanForm). */
     function dockIconSvg(inner) {
       return '<svg class="app-icon" width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
         '<rect width="128" height="128" class="icon-bg" fill="var(--icon-bg, #241447)"/>' +
@@ -7829,7 +8218,9 @@ var APP_SVG_ICONS = {
       {
         id: "minigame-snake",
         title: "Snake",
-        inert: true,
+        description: "Makan bintang, jangan nabrak",
+        game: "snake",
+        defaultSize: { width: 460, height: 745 },
         svgHtml: dockIconSvg(
           '<path class="icon-fg-stroke" fill="none" stroke="var(--icon-fg, #63f2c6)" stroke-width="13" stroke-linecap="round" d="M28 92h42a14 14 0 0 0 0-28H48a14 14 0 0 1 0-28h30"/>' +
           '<circle class="icon-fg" fill="var(--icon-fg, #63f2c6)" cx="88" cy="36" r="12"/>' +
@@ -7840,7 +8231,9 @@ var APP_SVG_ICONS = {
       {
         id: "minigame-blok",
         title: "Blok Jatuh",
-        inert: true,
+        description: "Susun blok, hapus baris",
+        game: "blok",
+        defaultSize: { width: 460, height: 745 },
         svgHtml: dockIconSvg(
           '<rect class="icon-fg" fill="var(--icon-fg, #63f2c6)" x="26" y="36" width="24" height="24" rx="6"/>' +
           '<rect class="icon-fg" fill="var(--icon-fg, #63f2c6)" x="52" y="36" width="24" height="24" rx="6"/>' +
@@ -7852,7 +8245,9 @@ var APP_SVG_ICONS = {
       {
         id: "minigame-puzzle",
         title: "Puzzle",
-        inert: true,
+        description: "Geser angka 1 sampai 8",
+        game: "puzzle",
+        defaultSize: { width: 460, height: 640 },
         svgHtml: dockIconSvg(
           '<rect class="icon-fg" fill="var(--icon-fg, #63f2c6)" x="30" y="30" width="68" height="68" rx="14"/>' +
           '<path class="icon-inner-stroke" fill="none" stroke="var(--icon-inner, #241447)" stroke-width="7" d="M64 30v68M30 64h68"/>' +
@@ -7863,7 +8258,9 @@ var APP_SVG_ICONS = {
       {
         id: "minigame-dadu",
         title: "Dadu",
-        inert: true,
+        description: "Lempar dua dadu, kumpulkan skor",
+        game: "dadu",
+        defaultSize: { width: 460, height: 560 },
         svgHtml: dockIconSvg(
           '<rect class="icon-fg" fill="var(--icon-fg, #63f2c6)" x="28" y="28" width="72" height="72" rx="18"/>' +
           '<circle class="icon-inner" fill="var(--icon-inner, #241447)" cx="48" cy="48" r="7"/>' +
@@ -8935,6 +9332,1108 @@ var APP_SVG_ICONS = {
   });
 
   window.QrisModal = { open: openQris, close: closeQris };
+})();
+  </script>
+  <script>
+/* Minigame dunganku: Snake, Blok Jatuh, Puzzle, dan Dadu.
+   Semua dimainkan langsung di jendela aplikasi, tanpa route keluar. */
+(function () {
+  "use strict";
+
+  var best = { snake: 0, blok: 0 };
+
+  function makeEl(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function makeIcon(name) {
+    var paths = {
+      keyboard_arrow_up: '<path d="M6 15l6-6 6 6"/>',
+      keyboard_arrow_down: '<path d="M6 9l6 6 6-6"/>',
+      keyboard_arrow_left: '<path d="M15 6l-6 6 6 6"/>',
+      keyboard_arrow_right: '<path d="M9 6l6 6-6 6"/>',
+      rotate_right: '<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v5h-5"/>',
+      vertical_align_bottom: '<path d="M12 4v11"/><path d="M6 10l6 6 6-6"/><path d="M5 21h14"/>'
+    };
+    var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("fill", "none");
+    icon.setAttribute("stroke", "currentColor");
+    icon.setAttribute("stroke-width", "2.6");
+    icon.setAttribute("stroke-linecap", "round");
+    icon.setAttribute("stroke-linejoin", "round");
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = paths[name] || paths.keyboard_arrow_right;
+    return icon;
+  }
+
+  function makeShell(root, stats) {
+    root.innerHTML = "";
+    var shell = makeEl("div", "game-shell");
+    var head = makeEl("div", "game-head");
+    var owl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    owl.setAttribute("class", "game-owl");
+    owl.setAttribute("aria-hidden", "true");
+    var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", "#owl-mascot");
+    owl.appendChild(use);
+    head.appendChild(owl);
+
+    var headText = makeEl("div", "game-head-text");
+    var status = makeEl("p", "game-status");
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    headText.appendChild(status);
+
+    var statsRow = makeEl("div", "game-stats");
+    var statEls = {};
+    stats.forEach(function (stat) {
+      var chip = makeEl("span", "game-stat");
+      chip.appendChild(document.createTextNode(stat[1] + " "));
+      var value = makeEl("strong", "", String(stat[2]));
+      chip.appendChild(value);
+      statsRow.appendChild(chip);
+      statEls[stat[0]] = value;
+    });
+    headText.appendChild(statsRow);
+    head.appendChild(headText);
+    shell.appendChild(head);
+
+    var stage = makeEl("div", "game-stage");
+    var controls = makeEl("div", "game-controls");
+    var actions = makeEl("div", "game-actions");
+    var hint = makeEl("p", "game-hint");
+    shell.appendChild(stage);
+    shell.appendChild(controls);
+    shell.appendChild(actions);
+    shell.appendChild(hint);
+    root.appendChild(shell);
+
+    return {
+      shell: shell,
+      status: status,
+      statEls: statEls,
+      stage: stage,
+      controls: controls,
+      actions: actions,
+      hint: hint
+    };
+  }
+
+  function makeButton(className, label, iconName) {
+    var btn = makeEl("button", className);
+    btn.type = "button";
+    if (iconName) btn.appendChild(makeIcon(iconName));
+    if (label) btn.appendChild(document.createTextNode(label));
+    return btn;
+  }
+
+  function isActive(root) {
+    if (!root || !document.body.contains(root) || document.hidden) return false;
+    if (document.querySelector(".folder-modal:not([hidden]), .bantuan-modal:not([hidden]), .qris-modal:not([hidden])")) {
+      return false;
+    }
+    var win = root.closest ? root.closest(".app-window") : null;
+    if (!win) return true;
+    var top = null;
+    var topZ = -Infinity;
+    document.querySelectorAll(".app-window").forEach(function (item) {
+      var z = parseInt(item.style.zIndex || "0", 10) || 0;
+      if (z >= topZ) {
+        topZ = z;
+        top = item;
+      }
+    });
+    return win === top;
+  }
+
+  function onKey(root, cleanup, handler) {
+    function listener(e) {
+      if (e.metaKey || e.ctrlKey || e.altKey || !isActive(root)) return;
+      var target = e.target;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName || ""))) return;
+      handler(e);
+    }
+    document.addEventListener("keydown", listener);
+    cleanup.push(function () { document.removeEventListener("keydown", listener); });
+  }
+
+  function bindPress(btn, cleanup, fn, repeat) {
+    var lastPointerAt = 0;
+    var delayTimer = null;
+    var repeatTimer = null;
+
+    function stopRepeat() {
+      if (delayTimer) window.clearTimeout(delayTimer);
+      if (repeatTimer) window.clearInterval(repeatTimer);
+      delayTimer = null;
+      repeatTimer = null;
+    }
+
+    btn.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      e.preventDefault();
+      lastPointerAt = Date.now();
+      fn();
+      if (repeat) {
+        stopRepeat();
+        delayTimer = window.setTimeout(function () {
+          repeatTimer = window.setInterval(fn, 70);
+        }, 320);
+      }
+    });
+    btn.addEventListener("pointerup", stopRepeat);
+    btn.addEventListener("pointerleave", stopRepeat);
+    btn.addEventListener("pointercancel", stopRepeat);
+    btn.addEventListener("click", function () {
+      if (Date.now() - lastPointerAt < 500) return;
+      fn();
+    });
+    cleanup.push(stopRepeat);
+  }
+
+  function bindSwipe(target, cleanup, fn) {
+    var startX = null;
+    var startY = null;
+
+    function reset() {
+      startX = null;
+      startY = null;
+    }
+
+    target.addEventListener("pointerdown", function (e) {
+      startX = e.clientX;
+      startY = e.clientY;
+      try { target.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    target.addEventListener("pointermove", function (e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 28) return;
+      e.preventDefault();
+      if (Math.abs(dx) > Math.abs(dy)) fn(dx > 0 ? "right" : "left");
+      else fn(dy > 0 ? "down" : "up");
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+    target.addEventListener("pointerup", reset);
+    target.addEventListener("pointercancel", reset);
+    cleanup.push(reset);
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    var radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+
+  function mountSnake(root, cleanup) {
+    var ui = makeShell(root, [
+      ["score", "Skor", 0],
+      ["length", "Panjang", 3],
+      ["best", "Terbaik", best.snake]
+    ]);
+    var canvas = makeEl("canvas", "game-canvas game-canvas-snake");
+    canvas.width = 720;
+    canvas.height = 720;
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", "Papan Snake. Geser untuk mengubah arah ular.");
+    ui.stage.appendChild(canvas);
+    var ctx = canvas.getContext("2d");
+    ctx.scale(2, 2);
+
+    var dpad = makeEl("div", "game-dpad");
+    var dirButtons = [
+      ["up", "keyboard_arrow_up", "Ke atas"],
+      ["left", "keyboard_arrow_left", "Ke kiri"],
+      ["right", "keyboard_arrow_right", "Ke kanan"],
+      ["down", "keyboard_arrow_down", "Ke bawah"]
+    ];
+    dirButtons.forEach(function (item) {
+      var btn = makeButton("game-btn", "", item[1]);
+      btn.dataset.dir = item[0];
+      btn.setAttribute("aria-label", item[2]);
+      bindPress(btn, cleanup, function () { setDirection(item[0]); });
+      dpad.appendChild(btn);
+    });
+    ui.controls.appendChild(dpad);
+
+    var startBtn = makeButton("game-action game-action-primary", "Mulai");
+    var restartBtn = makeButton("game-action game-action-secondary", "Main lagi");
+    ui.actions.appendChild(startBtn);
+    ui.actions.appendChild(restartBtn);
+    ui.hint.textContent = "Geser di papan atau pakai tombol arah. Di keyboard: panah atau WASD, spasi untuk jeda.";
+
+    var GRID = 18;
+    var CELL = 20;
+    var DIRS = {
+      up: { x: 0, y: -1 },
+      down: { x: 0, y: 1 },
+      left: { x: -1, y: 0 },
+      right: { x: 1, y: 0 }
+    };
+    var snake = [];
+    var direction = DIRS.right;
+    var queued = [];
+    var food = { x: 13, y: 9 };
+    var score = 0;
+    var running = false;
+    var over = false;
+    var hasStarted = false;
+    var timer = null;
+    var speed = 145;
+
+    function syncStats() {
+      ui.statEls.score.textContent = String(score);
+      ui.statEls.length.textContent = String(snake.length);
+      ui.statEls.best.textContent = String(best.snake);
+    }
+
+    function placeFood() {
+      var empty = [];
+      for (var y = 0; y < GRID; y++) {
+        for (var x = 0; x < GRID; x++) {
+          if (!snake.some(function (part) { return part.x === x && part.y === y; })) {
+            empty.push({ x: x, y: y });
+          }
+        }
+      }
+      if (empty.length) food = empty[Math.floor(Math.random() * empty.length)];
+    }
+
+    function drawStar(cx, cy) {
+      ctx.beginPath();
+      for (var i = 0; i < 10; i++) {
+        var radius = i % 2 === 0 ? 8.5 : 3.8;
+        var angle = -Math.PI / 2 + i * Math.PI / 5;
+        var x = cx + Math.cos(angle) * radius;
+        var y = cy + Math.sin(angle) * radius;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = "#f3efff";
+      ctx.fill();
+      ctx.strokeStyle = "#63f2c6";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    function draw() {
+      ctx.fillStyle = "#160b2e";
+      ctx.fillRect(0, 0, 360, 360);
+      for (var y = 0; y < GRID; y++) {
+        for (var x = 0; x < GRID; x++) {
+          if ((x + y) % 2 === 0) {
+            ctx.fillStyle = "rgba(66, 42, 125, 0.34)";
+            ctx.fillRect(x * CELL, y * CELL, CELL, CELL);
+          }
+        }
+      }
+      drawStar(food.x * CELL + CELL / 2, food.y * CELL + CELL / 2);
+
+      if (snake.length > 1) {
+        ctx.beginPath();
+        snake.forEach(function (part, index) {
+          var px = part.x * CELL + CELL / 2;
+          var py = part.y * CELL + CELL / 2;
+          if (index === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.strokeStyle = "#2dd4a8";
+        ctx.lineWidth = 13;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.stroke();
+      }
+
+      snake.slice().reverse().forEach(function (part, reverseIndex) {
+        var index = snake.length - 1 - reverseIndex;
+        var inset = index === 0 ? 1.5 : 2.5;
+        ctx.fillStyle = index === 0 ? "#63f2c6" : (index % 2 ? "#2dd4a8" : "#4fe3b8");
+        roundRect(ctx, part.x * CELL + inset, part.y * CELL + inset, CELL - inset * 2, CELL - inset * 2, 6);
+        ctx.fill();
+      });
+
+      if (snake.length) {
+        var head = snake[0];
+        var cx = head.x * CELL + CELL / 2;
+        var cy = head.y * CELL + CELL / 2;
+        var sideX = direction.y !== 0 ? 4.5 : 0;
+        var sideY = direction.x !== 0 ? 4.5 : 0;
+        ctx.fillStyle = "#160b2e";
+        [[-sideX, -sideY], [sideX, sideY]].forEach(function (offset) {
+          ctx.beginPath();
+          ctx.arc(cx + direction.x * 3.5 + offset[0], cy + direction.y * 3.5 + offset[1], 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    }
+
+    function stopTimer() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    }
+
+    function startTimer() {
+      stopTimer();
+      timer = window.setInterval(tick, speed);
+    }
+
+    function setRunning(next) {
+      running = next;
+      if (running) hasStarted = true;
+      startBtn.textContent = running ? "Jeda" : (hasStarted && !over ? "Lanjut" : "Mulai");
+      if (running) startTimer();
+      else stopTimer();
+    }
+
+    function reset(start) {
+      snake = [{ x: 8, y: 9 }, { x: 7, y: 9 }, { x: 6, y: 9 }];
+      direction = DIRS.right;
+      queued = [];
+      score = 0;
+      speed = 145;
+      over = false;
+      hasStarted = false;
+      placeFood();
+      syncStats();
+      draw();
+      ui.status.textContent = start ? "Makan bintangnya, jangan nabrak ya." : "Bantu ular makan bintang.";
+      setRunning(Boolean(start));
+      if (!start) startBtn.textContent = "Mulai";
+    }
+
+    function gameOver(message) {
+      over = true;
+      setRunning(false);
+      startBtn.textContent = "Mulai";
+      ui.status.textContent = message + " Skor kamu " + score + ".";
+      draw();
+    }
+
+    function tick() {
+      if (!running || over || !isActive(root)) return;
+      if (queued.length) direction = queued.shift();
+      var head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
+      var eating = head.x === food.x && head.y === food.y;
+      var bodyToCheck = eating ? snake : snake.slice(0, -1);
+      if (head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID) {
+        gameOver("Nabrak dinding.");
+        return;
+      }
+      if (bodyToCheck.some(function (part) { return part.x === head.x && part.y === head.y; })) {
+        gameOver("Ularnya nabrak badannya sendiri.");
+        return;
+      }
+      snake.unshift(head);
+      if (eating) {
+        score += 10;
+        if (score > best.snake) best.snake = score;
+        placeFood();
+        var nextSpeed = Math.max(78, 145 - Math.floor(score / 50) * 8);
+        if (nextSpeed !== speed) {
+          speed = nextSpeed;
+          startTimer();
+        }
+        ui.status.textContent = score % 50 === 0 ? "Mantap, ularnya makin cepat." : "Bintang dimakan, lanjut.";
+      } else {
+        snake.pop();
+      }
+      syncStats();
+      draw();
+    }
+
+    function setDirection(name) {
+      if (over) return;
+      var next = DIRS[name];
+      var last = queued.length ? queued[queued.length - 1] : direction;
+      if (next.x === -last.x && next.y === -last.y) return;
+      if (next.x !== last.x || next.y !== last.y) {
+        if (queued.length < 2) queued.push(next);
+      }
+      if (!running) {
+        ui.status.textContent = "Makan bintangnya, jangan nabrak ya.";
+        setRunning(true);
+      }
+    }
+
+    startBtn.addEventListener("click", function () {
+      if (over) reset(true);
+      else {
+        setRunning(!running);
+        ui.status.textContent = running ? "Makan bintangnya, jangan nabrak ya." : "Jeda dulu, burung hantunya menunggu.";
+      }
+    });
+    restartBtn.addEventListener("click", function () { reset(true); });
+    bindSwipe(canvas, cleanup, setDirection);
+    onKey(root, cleanup, function (e) {
+      var key = e.key.toLowerCase();
+      var map = {
+        arrowup: "up", w: "up",
+        arrowdown: "down", s: "down",
+        arrowleft: "left", a: "left",
+        arrowright: "right", d: "right"
+      };
+      if (map[key]) {
+        e.preventDefault();
+        setDirection(map[key]);
+      } else if (key === " ") {
+        e.preventDefault();
+        startBtn.click();
+      }
+    });
+    cleanup.push(stopTimer);
+    reset(false);
+  }
+
+  function mountBlok(root, cleanup) {
+    var ui = makeShell(root, [
+      ["score", "Skor", 0],
+      ["lines", "Baris", 0],
+      ["level", "Level", 1]
+    ]);
+    var canvas = makeEl("canvas", "game-canvas game-canvas-blok");
+    canvas.width = 480;
+    canvas.height = 960;
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", "Papan Blok Jatuh. Geser untuk memindah blok, ketuk untuk memutar.");
+    ui.stage.appendChild(canvas);
+    var ctx = canvas.getContext("2d");
+    ctx.scale(2, 2);
+
+    var side = makeEl("div", "game-side");
+    side.appendChild(makeEl("span", "game-next-label", "Berikutnya"));
+    var nextCanvas = makeEl("canvas", "game-next-canvas");
+    nextCanvas.width = 240;
+    nextCanvas.height = 240;
+    nextCanvas.setAttribute("aria-hidden", "true");
+    side.appendChild(nextCanvas);
+    ui.stage.appendChild(side);
+    var nextCtx = nextCanvas.getContext("2d");
+    nextCtx.scale(2, 2);
+
+    ui.controls.classList.add("game-controls-blok");
+    var controlDefs = [
+      ["left", "keyboard_arrow_left", "Geser kiri", function () { move(-1); }, true],
+      ["rotate", "rotate_right", "Putar blok", rotate, false],
+      ["right", "keyboard_arrow_right", "Geser kanan", function () { move(1); }, true],
+      ["down", "keyboard_arrow_down", "Turunkan", function () { softDrop(); }, true],
+      ["drop", "vertical_align_bottom", "Jatuhkan langsung", hardDrop, false]
+    ];
+    controlDefs.forEach(function (item) {
+      var btn = makeButton("game-btn", "", item[1]);
+      btn.dataset.action = item[0];
+      btn.setAttribute("aria-label", item[2]);
+      bindPress(btn, cleanup, item[3], item[4]);
+      ui.controls.appendChild(btn);
+    });
+
+    var startBtn = makeButton("game-action game-action-primary", "Mulai");
+    var restartBtn = makeButton("game-action game-action-secondary", "Main lagi");
+    ui.actions.appendChild(startBtn);
+    ui.actions.appendChild(restartBtn);
+    ui.hint.textContent = "Tombol sentuh di bawah papan. Di keyboard: panah untuk gerak, atas untuk putar, spasi untuk jatuhkan.";
+
+    var COLS = 10;
+    var ROWS = 20;
+    var CELL = 24;
+    var SHAPES = {
+      I: { color: "#63f2c6", matrix: [[1, 1, 1, 1]] },
+      O: { color: "#a7f3d0", matrix: [[1, 1], [1, 1]] },
+      T: { color: "#a98fe8", matrix: [[0, 1, 0], [1, 1, 1]] },
+      S: { color: "#2dd4a8", matrix: [[0, 1, 1], [1, 1, 0]] },
+      Z: { color: "#cdbcf7", matrix: [[1, 1, 0], [0, 1, 1]] },
+      J: { color: "#8a67d6", matrix: [[1, 0, 0], [1, 1, 1]] },
+      L: { color: "#6ee7b7", matrix: [[0, 0, 1], [1, 1, 1]] }
+    };
+    var board = [];
+    var bag = [];
+    var current = null;
+    var nextType = null;
+    var score = 0;
+    var lines = 0;
+    var level = 1;
+    var running = false;
+    var over = false;
+    var hasStarted = false;
+    var timer = null;
+
+    function cloneMatrix(matrix) {
+      return matrix.map(function (row) { return row.slice(); });
+    }
+
+    function drawFromBag() {
+      if (!bag.length) {
+        bag = Object.keys(SHAPES);
+        for (var i = bag.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = bag[i];
+          bag[i] = bag[j];
+          bag[j] = tmp;
+        }
+      }
+      return bag.pop();
+    }
+
+    function syncStats() {
+      ui.statEls.score.textContent = String(score);
+      ui.statEls.lines.textContent = String(lines);
+      ui.statEls.level.textContent = String(level);
+    }
+
+    function collides(matrix, px, py) {
+      for (var y = 0; y < matrix.length; y++) {
+        for (var x = 0; x < matrix[y].length; x++) {
+          if (!matrix[y][x]) continue;
+          var bx = px + x;
+          var by = py + y;
+          if (bx < 0 || bx >= COLS || by >= ROWS) return true;
+          if (by >= 0 && board[by][bx]) return true;
+        }
+      }
+      return false;
+    }
+
+    function spawn() {
+      var type = nextType || drawFromBag();
+      nextType = drawFromBag();
+      var matrix = cloneMatrix(SHAPES[type].matrix);
+      current = {
+        type: type,
+        matrix: matrix,
+        x: Math.floor((COLS - matrix[0].length) / 2),
+        y: 0
+      };
+      if (collides(current.matrix, current.x, current.y)) {
+        over = true;
+        setRunning(false);
+        startBtn.textContent = "Mulai";
+        ui.status.textContent = "Papan penuh. Skor kamu " + score + ".";
+      }
+      draw();
+    }
+
+    function drawCell(targetCtx, x, y, size, color, ghost) {
+      targetCtx.fillStyle = color;
+      targetCtx.globalAlpha = ghost ? 0.22 : 1;
+      roundRect(targetCtx, x * size + 1.5, y * size + 1.5, size - 3, size - 3, 5);
+      targetCtx.fill();
+      targetCtx.globalAlpha = 1;
+      if (!ghost) {
+        targetCtx.fillStyle = "rgba(243, 239, 255, 0.22)";
+        roundRect(targetCtx, x * size + 5, y * size + 4.5, size - 10, 5, 2.5);
+        targetCtx.fill();
+      }
+    }
+
+    function draw() {
+      ctx.fillStyle = "#160b2e";
+      ctx.fillRect(0, 0, COLS * CELL, ROWS * CELL);
+      ctx.strokeStyle = "rgba(169, 143, 232, 0.16)";
+      ctx.lineWidth = 1;
+      for (var x = 1; x < COLS; x++) {
+        ctx.beginPath();
+        ctx.moveTo(x * CELL, 0);
+        ctx.lineTo(x * CELL, ROWS * CELL);
+        ctx.stroke();
+      }
+      for (var y = 1; y < ROWS; y++) {
+        ctx.beginPath();
+        ctx.moveTo(0, y * CELL);
+        ctx.lineTo(COLS * CELL, y * CELL);
+        ctx.stroke();
+      }
+      board.forEach(function (row, by) {
+        row.forEach(function (cell, bx) {
+          if (cell) drawCell(ctx, bx, by, CELL, cell, false);
+        });
+      });
+      if (current && !over) {
+        var ghostY = current.y;
+        while (!collides(current.matrix, current.x, ghostY + 1)) ghostY++;
+        if (ghostY !== current.y) {
+          current.matrix.forEach(function (row, my) {
+            row.forEach(function (cell, mx) {
+              if (cell) drawCell(ctx, current.x + mx, ghostY + my, CELL, SHAPES[current.type].color, true);
+            });
+          });
+        }
+        current.matrix.forEach(function (row, my) {
+          row.forEach(function (cell, mx) {
+            if (cell && current.y + my >= 0) {
+              drawCell(ctx, current.x + mx, current.y + my, CELL, SHAPES[current.type].color, false);
+            }
+          });
+        });
+      }
+
+      nextCtx.fillStyle = "#160b2e";
+      nextCtx.fillRect(0, 0, 120, 120);
+      if (nextType) {
+        var matrix = SHAPES[nextType].matrix;
+        var size = 22;
+        var offsetX = (120 - matrix[0].length * size) / 2 / size;
+        var offsetY = (120 - matrix.length * size) / 2 / size;
+        matrix.forEach(function (row, my) {
+          row.forEach(function (cell, mx) {
+            if (cell) drawCell(nextCtx, offsetX + mx, offsetY + my, size, SHAPES[nextType].color, false);
+          });
+        });
+      }
+    }
+
+    function stopTimer() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    }
+
+    function speed() {
+      return Math.max(95, 650 - (level - 1) * 55);
+    }
+
+    function startTimer() {
+      stopTimer();
+      timer = window.setInterval(function () {
+        if (running && !over && isActive(root)) stepDown(false);
+      }, speed());
+    }
+
+    function setRunning(next) {
+      running = next;
+      if (running) hasStarted = true;
+      startBtn.textContent = running ? "Jeda" : (hasStarted && !over ? "Lanjut" : "Mulai");
+      if (running) startTimer();
+      else stopTimer();
+    }
+
+    function ensureStarted() {
+      if (over) return false;
+      if (!running) {
+        ui.status.textContent = "Susun bloknya sampai barisnya penuh.";
+        setRunning(true);
+      }
+      return true;
+    }
+
+    function lockPiece() {
+      current.matrix.forEach(function (row, my) {
+        row.forEach(function (cell, mx) {
+          if (!cell) return;
+          var by = current.y + my;
+          var bx = current.x + mx;
+          if (by >= 0 && by < ROWS && bx >= 0 && bx < COLS) {
+            board[by][bx] = SHAPES[current.type].color;
+          }
+        });
+      });
+      var cleared = 0;
+      board = board.filter(function (row) {
+        if (row.every(function (cell) { return cell; })) {
+          cleared++;
+          return false;
+        }
+        return true;
+      });
+      while (board.length < ROWS) board.unshift(new Array(COLS).fill(null));
+      if (cleared) {
+        lines += cleared;
+        score += [0, 100, 300, 500, 800][cleared] * level;
+        var nextLevel = Math.floor(lines / 10) + 1;
+        ui.status.textContent = cleared === 4 ? "Empat baris sekaligus, mantap." : cleared + " baris hilang.";
+        if (nextLevel !== level) {
+          level = nextLevel;
+          if (running) startTimer();
+        }
+      }
+      if (score > best.blok) best.blok = score;
+      syncStats();
+      spawn();
+    }
+
+    function stepDown(manual) {
+      if (!current || over) return;
+      if (!collides(current.matrix, current.x, current.y + 1)) {
+        current.y++;
+        if (manual) score += 1;
+      } else {
+        lockPiece();
+        return;
+      }
+      syncStats();
+      draw();
+    }
+
+    function move(dx) {
+      if (!ensureStarted() || !current) return;
+      if (!collides(current.matrix, current.x + dx, current.y)) current.x += dx;
+      draw();
+    }
+
+    function rotate() {
+      if (!ensureStarted() || !current) return;
+      var matrix = current.matrix;
+      var rotated = matrix[0].map(function (_, x) {
+        return matrix.map(function (row) { return row[x]; }).reverse();
+      });
+      var kicks = [0, -1, 1, -2, 2];
+      for (var i = 0; i < kicks.length; i++) {
+        if (!collides(rotated, current.x + kicks[i], current.y)) {
+          current.matrix = rotated;
+          current.x += kicks[i];
+          break;
+        }
+      }
+      draw();
+    }
+
+    function softDrop() {
+      if (!ensureStarted()) return;
+      stepDown(true);
+    }
+
+    function hardDrop() {
+      if (!ensureStarted() || !current) return;
+      var distance = 0;
+      while (!collides(current.matrix, current.x, current.y + 1)) {
+        current.y++;
+        distance++;
+      }
+      score += distance * 2;
+      syncStats();
+      lockPiece();
+    }
+
+    function reset(start) {
+      board = Array.from({ length: ROWS }, function () { return new Array(COLS).fill(null); });
+      bag = [];
+      nextType = null;
+      score = 0;
+      lines = 0;
+      level = 1;
+      over = false;
+      hasStarted = false;
+      syncStats();
+      spawn();
+      ui.status.textContent = start ? "Susun bloknya sampai barisnya penuh." : "Blok pertama sudah siap, tekan Mulai.";
+      setRunning(Boolean(start));
+      if (!start) startBtn.textContent = "Mulai";
+      draw();
+    }
+
+    startBtn.addEventListener("click", function () {
+      if (over) reset(true);
+      else {
+        setRunning(!running);
+        ui.status.textContent = running ? "Susun bloknya sampai barisnya penuh." : "Jeda dulu, bloknya berhenti jatuh.";
+      }
+    });
+    restartBtn.addEventListener("click", function () { reset(true); });
+    bindSwipe(canvas, cleanup, function (dir) {
+      if (dir === "left") move(-1);
+      else if (dir === "right") move(1);
+      else if (dir === "down") softDrop();
+      else if (dir === "up") rotate();
+    });
+    canvas.addEventListener("click", rotate);
+    onKey(root, cleanup, function (e) {
+      var key = e.key.toLowerCase();
+      if (key === "arrowleft" || key === "a") { e.preventDefault(); move(-1); }
+      else if (key === "arrowright" || key === "d") { e.preventDefault(); move(1); }
+      else if (key === "arrowdown" || key === "s") { e.preventDefault(); softDrop(); }
+      else if (key === "arrowup" || key === "w") { e.preventDefault(); rotate(); }
+      else if (key === " ") { e.preventDefault(); hardDrop(); }
+    });
+    cleanup.push(stopTimer);
+    reset(false);
+  }
+
+  function mountPuzzle(root, cleanup) {
+    var ui = makeShell(root, [
+      ["score", "Skor", 1000],
+      ["moves", "Langkah", 0],
+      ["time", "Waktu", "0:00"]
+    ]);
+    ui.controls.remove();
+    var boardEl = makeEl("div", "game-puzzle-board");
+    boardEl.setAttribute("aria-label", "Puzzle geser angka 3 kali 3");
+    ui.stage.appendChild(boardEl);
+    var restartBtn = makeButton("game-action game-action-primary", "Main lagi");
+    ui.actions.appendChild(restartBtn);
+    ui.hint.textContent = "Ketuk angka di samping kotak kosong untuk menggesernya. Urutkan 1 sampai 8.";
+
+    var tiles = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+    var tileEls = {};
+    var moves = 0;
+    var elapsedMs = 0;
+    var started = false;
+    var solved = false;
+    var lastTick = Date.now();
+
+    for (var value = 0; value <= 8; value++) {
+      (function (tileValue) {
+        var tile = makeButton("game-tile" + (tileValue % 2 === 0 && tileValue !== 0 ? " is-alt" : ""), tileValue ? String(tileValue) : "");
+        tile.dataset.value = String(tileValue);
+        tile.addEventListener("click", function () {
+          moveTile(tiles.indexOf(tileValue));
+        });
+        tileEls[tileValue] = tile;
+      })(value);
+    }
+
+    function formatTime() {
+      var seconds = Math.floor(elapsedMs / 1000);
+      return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+    }
+
+    function currentScore() {
+      var seconds = Math.floor(elapsedMs / 1000);
+      return Math.max(solved ? 100 : 0, 1000 - moves * 8 - seconds * 2);
+    }
+
+    function sync() {
+      ui.statEls.score.textContent = String(currentScore());
+      ui.statEls.moves.textContent = String(moves);
+      ui.statEls.time.textContent = formatTime();
+      boardEl.classList.toggle("is-solved", solved);
+      tiles.forEach(function (tileValue, index) {
+        var tile = tileEls[tileValue];
+        tile.classList.toggle("is-blank", tileValue === 0);
+        tile.setAttribute("aria-label", tileValue ? "Angka " + tileValue + ", posisi " + (index + 1) : "Kotak kosong");
+        tile.disabled = tileValue === 0;
+        boardEl.appendChild(tile);
+      });
+    }
+
+    function neighbors(index) {
+      var x = index % 3;
+      var y = Math.floor(index / 3);
+      var result = [];
+      if (x > 0) result.push(index - 1);
+      if (x < 2) result.push(index + 1);
+      if (y > 0) result.push(index - 3);
+      if (y < 2) result.push(index + 3);
+      return result;
+    }
+
+    function isSolved() {
+      return tiles.every(function (tileValue, index) {
+        return tileValue === (index + 1) % 9;
+      });
+    }
+
+    function shuffle() {
+      tiles = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+      var previousBlank = -1;
+      for (var i = 0; i < 90; i++) {
+        var blank = tiles.indexOf(0);
+        var options = neighbors(blank).filter(function (index) { return index !== previousBlank; });
+        var pick = options[Math.floor(Math.random() * options.length)];
+        previousBlank = blank;
+        tiles[blank] = tiles[pick];
+        tiles[pick] = 0;
+      }
+      if (isSolved()) {
+        tiles[7] = 0;
+        tiles[8] = 8;
+      }
+      moves = 0;
+      elapsedMs = 0;
+      started = false;
+      solved = false;
+      lastTick = Date.now();
+      ui.status.textContent = "Angkanya sudah diacak. Geser sampai urut ya.";
+      sync();
+    }
+
+    function moveTile(index) {
+      if (solved || index < 0) return;
+      var blank = tiles.indexOf(0);
+      if (neighbors(blank).indexOf(index) === -1) return;
+      tiles[blank] = tiles[index];
+      tiles[index] = 0;
+      moves++;
+      started = true;
+      lastTick = Date.now();
+      solved = isSolved();
+      ui.status.textContent = solved
+        ? "Rapi. Selesai dalam " + moves + " langkah, skor " + currentScore() + "."
+        : "Lanjut, cari angka berikutnya.";
+      sync();
+    }
+
+    var timer = window.setInterval(function () {
+      var now = Date.now();
+      if (started && !solved && isActive(root)) {
+        elapsedMs += now - lastTick;
+        sync();
+      }
+      lastTick = now;
+    }, 250);
+    cleanup.push(function () { window.clearInterval(timer); });
+
+    restartBtn.addEventListener("click", shuffle);
+    onKey(root, cleanup, function (e) {
+      var blank = tiles.indexOf(0);
+      var target = null;
+      if (e.key === "ArrowUp") target = blank + 3;
+      else if (e.key === "ArrowDown") target = blank - 3;
+      else if (e.key === "ArrowLeft") target = blank + 1;
+      else if (e.key === "ArrowRight") target = blank - 1;
+      if (target !== null && target >= 0 && target < 9 && neighbors(blank).indexOf(target) !== -1) {
+        e.preventDefault();
+        moveTile(target);
+      }
+    });
+    shuffle();
+  }
+
+  function mountDadu(root, cleanup) {
+    var ui = makeShell(root, [
+      ["score", "Skor", 0],
+      ["rolls", "Lemparan", 0],
+      ["last", "Terakhir", "-"]
+    ]);
+    ui.controls.remove();
+    var stage = makeEl("div", "game-dice-stage");
+    ui.stage.appendChild(stage);
+    var rollBtn = makeButton("game-action game-action-primary", "Lempar dadu");
+    var restartBtn = makeButton("game-action game-action-secondary", "Main lagi");
+    ui.actions.appendChild(rollBtn);
+    ui.actions.appendChild(restartBtn);
+    ui.hint.textContent = "Ketuk dadunya atau tombol Lempar dadu. Dapat angka kembar, bonus 10 poin.";
+
+    var PIPS = {
+      1: [[50, 50]],
+      2: [[28, 28], [72, 72]],
+      3: [[26, 26], [50, 50], [74, 74]],
+      4: [[28, 28], [72, 28], [28, 72], [72, 72]],
+      5: [[26, 26], [74, 26], [50, 50], [26, 74], [74, 74]],
+      6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]]
+    };
+    var values = [1, 6];
+    var score = 0;
+    var rolls = 0;
+    var rolling = false;
+    var rollTimer = null;
+    var rollTimeout = null;
+    var faces = values.map(function (_, index) {
+      var face = makeButton("game-dice-face" + (index ? " is-alt" : ""), "");
+      face.addEventListener("click", roll);
+      stage.appendChild(face);
+      return face;
+    });
+
+    function render() {
+      faces.forEach(function (face, index) {
+        face.innerHTML = "";
+        face.setAttribute("aria-label", "Dadu " + (index + 1) + " menunjukkan " + values[index] + ". Ketuk untuk melempar.");
+        PIPS[values[index]].forEach(function (pos) {
+          var pip = makeEl("span", "game-pip");
+          pip.style.left = pos[0] + "%";
+          pip.style.top = pos[1] + "%";
+          face.appendChild(pip);
+        });
+      });
+      ui.statEls.score.textContent = String(score);
+      ui.statEls.rolls.textContent = String(rolls);
+      ui.statEls.last.textContent = rolls ? String(values[0] + values[1]) : "-";
+    }
+
+    function finishRoll() {
+      values = [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)];
+      var total = values[0] + values[1];
+      var bonus = values[0] === values[1] ? 10 : 0;
+      score += total + bonus;
+      rolls++;
+      rolling = false;
+      rollBtn.disabled = false;
+      ui.status.textContent = bonus
+        ? "Kembar " + values[0] + ". Total " + total + " plus bonus 10."
+        : "Dapat " + values[0] + " dan " + values[1] + ", total " + total + ".";
+      render();
+    }
+
+    function roll() {
+      if (rolling) return;
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        finishRoll();
+        return;
+      }
+      rolling = true;
+      rollBtn.disabled = true;
+      ui.status.textContent = "Dadunya lagi meluncur.";
+      faces.forEach(function (face) {
+        face.classList.remove("is-rolling");
+        void face.offsetWidth;
+        face.classList.add("is-rolling");
+      });
+      rollTimer = window.setInterval(function () {
+        values = [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)];
+        render();
+      }, 75);
+      rollTimeout = window.setTimeout(function () {
+        window.clearInterval(rollTimer);
+        rollTimer = null;
+        faces.forEach(function (face) { face.classList.remove("is-rolling"); });
+        finishRoll();
+      }, 540);
+    }
+
+    function reset() {
+      if (rollTimer) window.clearInterval(rollTimer);
+      if (rollTimeout) window.clearTimeout(rollTimeout);
+      rollTimer = null;
+      rollTimeout = null;
+      rolling = false;
+      rollBtn.disabled = false;
+      values = [1, 6];
+      score = 0;
+      rolls = 0;
+      faces.forEach(function (face) { face.classList.remove("is-rolling"); });
+      ui.status.textContent = "Skor diulang dari nol. Lempar dadunya.";
+      render();
+    }
+
+    rollBtn.addEventListener("click", roll);
+    restartBtn.addEventListener("click", reset);
+    cleanup.push(function () {
+      if (rollTimer) window.clearInterval(rollTimer);
+      if (rollTimeout) window.clearTimeout(rollTimeout);
+    });
+    ui.status.textContent = "Lempar dua dadu dan kumpulkan skornya.";
+    render();
+  }
+
+  window.Minigame = {
+    mount: function (root, game) {
+      if (!root) return function () {};
+      var cleanup = [];
+      var destroyed = false;
+      if (game === "snake") mountSnake(root, cleanup);
+      else if (game === "blok") mountBlok(root, cleanup);
+      else if (game === "puzzle") mountPuzzle(root, cleanup);
+      else if (game === "dadu") mountDadu(root, cleanup);
+      else root.innerHTML = "";
+      return function () {
+        if (destroyed) return;
+        destroyed = true;
+        cleanup.forEach(function (fn) {
+          try { fn(); } catch (err) {}
+        });
+      };
+    }
+  };
 })();
   </script>
   <script>
