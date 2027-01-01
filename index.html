@@ -4330,10 +4330,13 @@ body[data-page="home"] .drawer { display: none !important; }
 }
 .folder-modal-subtitle[hidden] { display: none; }
 
-/* SCRIPT MLBB di home, menggantikan Projects: ikon MLBB putih
+/* SCRIPT MLBB di home, menggantikan Projects: ikon tiga kartu
+   bertumpuk kayak Projects dulu. Kartu depan ikon MLBB putih
    (/mlbb-icon-putih.png: perisai putih, M ungu gelap, latar ungu)
-   dikombo badge kode </> mint. Warna solid flat,
-   tanpa gradient. */
+   kelihatan penuh, dua kartu di belakangnya kelihatan tepinya:
+   kartu tengah mint bersimbol kode </>, kartu belakang putih
+   jendela editor code (tiga titik di tepi atas). Warna solid
+   flat ungu-putih-mint, tanpa gradient. */
 /* Aturan layout home: 1 blok = memanjang full selebar baris jam|musik,
    2 blok berdampingan = masing-masing 1:1 (jam + musik sudah begitu).
    SCRIPT MLBB blok tunggal, jadi full width, bukan ikon kecil di tengah. */
@@ -4381,17 +4384,85 @@ body[data-page="home"] .drawer { display: none !important; }
   outline: 3px solid var(--brand-mint);
   outline-offset: 3px;
 }
+/* Panggung tumpukan kartu: kartu depan 73% di kiri-bawah kelihatan
+   penuh, kartu tengah dan belakang bergeser 12,5% tiap lapis ke
+   kanan-atas jadi tepinya kelihatan. Ukuran detail pakai cqw supaya
+   ikut skala ikon (home, kepala jendela, splash). */
 .script-mlbb-icon {
   position: relative;
   flex: none;
-  width: clamp(64px, 18vw, 76px);
+  width: clamp(76px, 21vw, 88px);
   aspect-ratio: 1;
-  border-radius: 22.5%;
-  background: #3d1a78;
-  box-shadow: var(--shadow-md);
+  container-type: inline-size;
 }
-.script-mlbb-icon.is-small { width: 52px; }
-.script-mlbb-icon.is-splash { width: 100%; height: 100%; box-shadow: none; }
+.script-mlbb-icon.is-small { width: 60px; }
+.script-mlbb-icon.is-splash { width: 100%; height: 100%; }
+.script-mlbb-card {
+  position: absolute;
+  width: 73%;
+  aspect-ratio: 1;
+  border: 2px solid #160b2e;
+  border-width: max(2px, 2.4cqw);
+  border-radius: 20%;
+  box-shadow: 0 8px 18px rgba(5, 2, 15, 0.38);
+  transition: transform 240ms var(--md-sys-easing-emphasized);
+}
+/* Kartu belakang: jendela editor code putih, titik-titiknya
+   kelihatan di tepi atas yang nongol. */
+.script-mlbb-card.is-back {
+  left: 25%;
+  bottom: 25%;
+  background: #ffffff;
+  transform: rotate(3deg);
+}
+.script-mlbb-dots {
+  position: absolute;
+  top: 3px;
+  top: 3.5cqw;
+  left: 5px;
+  left: 6cqw;
+  display: flex;
+  gap: 3px;
+  gap: 3cqw;
+}
+.script-mlbb-dots i {
+  width: 5px;
+  width: 5cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #3d1a78;
+}
+.script-mlbb-dots i:nth-child(2) { background: #63f2c6; }
+/* Kartu tengah: mint solid, simbol kode </> di pojok kanan-atas
+   yang nongol dari balik kartu depan. */
+.script-mlbb-card.is-mid {
+  left: 12.5%;
+  bottom: 12.5%;
+  background: #63f2c6;
+  transform: rotate(1.5deg);
+}
+.script-mlbb-code {
+  position: absolute;
+  top: 0;
+  top: 0.5cqw;
+  right: 3px;
+  right: 3cqw;
+  color: #160b2e;
+  font-family: "Syne", system-ui, sans-serif;
+  font-size: 12px;
+  font-size: 13cqw;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+}
+/* Kartu depan: ikon MLBB putih kelihatan penuh. */
+.script-mlbb-card.is-front {
+  left: 0;
+  bottom: 0;
+  overflow: hidden;
+  background: #3d1a78;
+  box-shadow: 0 10px 22px rgba(5, 2, 15, 0.45);
+}
 .script-mlbb-img {
   position: absolute;
   inset: 0;
@@ -4399,33 +4470,19 @@ body[data-page="home"] .drawer { display: none !important; }
   height: 100%;
   display: block;
   object-fit: cover;
-  border-radius: 22.5%;
 }
-.script-mlbb-badge {
-  position: absolute;
-  right: -9px;
-  bottom: -9px;
-  padding: 0.22rem 0.46rem;
-  border: 3px solid #160b2e;
-  border-radius: 999px;
-  background: #63f2c6;
-  color: #160b2e;
-  font-family: "Syne", system-ui, sans-serif;
-  font-size: 0.82rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.01em;
+/* Hover/fokus: tumpukan kartu sedikit membuka kayak kipas. */
+.script-mlbb-btn:hover .script-mlbb-card.is-back,
+.script-mlbb-btn:focus-visible .script-mlbb-card.is-back {
+  transform: translate(5%, -5%) rotate(6deg);
 }
-.script-mlbb-icon.is-small .script-mlbb-badge {
-  right: -7px;
-  bottom: -7px;
-  border-width: 2px;
-  font-size: 0.68rem;
+.script-mlbb-btn:hover .script-mlbb-card.is-mid,
+.script-mlbb-btn:focus-visible .script-mlbb-card.is-mid {
+  transform: translate(3%, -3%) rotate(3.5deg);
 }
-.script-mlbb-icon.is-splash .script-mlbb-badge {
-  right: 5px;
-  bottom: 5px;
-  border-width: 2px;
+.script-mlbb-btn:hover .script-mlbb-card.is-front,
+.script-mlbb-btn:focus-visible .script-mlbb-card.is-front {
+  transform: translate(-1.5%, 1.5%);
 }
 .script-mlbb-label {
   font-family: "Syne", system-ui, sans-serif;
@@ -4512,9 +4569,16 @@ body[data-page="home"] .drawer { display: none !important; }
   text-wrap: balance;
 }
 @media (prefers-reduced-motion: reduce) {
-  .script-mlbb-btn { transition: none; }
+  .script-mlbb-btn,
+  .script-mlbb-card { transition: none; }
   .script-mlbb-btn:hover,
   .script-mlbb-btn:active { transform: none; }
+  .script-mlbb-btn:hover .script-mlbb-card.is-back,
+  .script-mlbb-btn:focus-visible .script-mlbb-card.is-back { transform: rotate(3deg); }
+  .script-mlbb-btn:hover .script-mlbb-card.is-mid,
+  .script-mlbb-btn:focus-visible .script-mlbb-card.is-mid { transform: rotate(1.5deg); }
+  .script-mlbb-btn:hover .script-mlbb-card.is-front,
+  .script-mlbb-btn:focus-visible .script-mlbb-card.is-front { transform: none; }
 }
 
 /* Pil judul jendela: maskot kecil sebagai tanda merek */
@@ -6012,8 +6076,9 @@ body[data-page="home"] .drawer { display: none !important; }
     <button type="button" class="script-mlbb-btn" id="script-mlbb-btn"
       aria-label="Buka SCRIPT MLBB">
       <span class="script-mlbb-icon" aria-hidden="true">
-        <img class="script-mlbb-img" src="/mlbb-icon-putih.png" alt="" width="256" height="256">
-        <span class="script-mlbb-badge">&lt;/&gt;</span>
+        <span class="script-mlbb-card is-back"><span class="script-mlbb-dots"><i></i><i></i><i></i></span></span>
+        <span class="script-mlbb-card is-mid"><span class="script-mlbb-code">&lt;/&gt;</span></span>
+        <span class="script-mlbb-card is-front"><img class="script-mlbb-img" src="/mlbb-icon-putih.png" alt="" width="256" height="256"></span>
       </span>
       <span class="script-mlbb-meta">
         <span class="script-mlbb-label">SCRIPT MLBB</span>
@@ -8870,13 +8935,15 @@ var APP_SVG_ICONS = {
   }
 
   /* Jendela SCRIPT MLBB: daftar script masih kosong, placeholder dulu.
-     Ikonnya kombo ikon MLBB putih (/mlbb-icon-putih.png) + badge kode </> mint. */
+     Ikonnya tiga kartu bertumpuk: depan MLBB putih, tengah mint </>,
+     belakang jendela editor code putih. */
   function buildScriptMlbbHtml() {
     return '<div class="script-mlbb-body">' +
       '<div class="script-mlbb-head">' +
         '<span class="script-mlbb-icon is-small" aria-hidden="true">' +
-          '<img class="script-mlbb-img" src="/mlbb-icon-putih.png" alt="" width="256" height="256">' +
-          '<span class="script-mlbb-badge">&lt;/&gt;</span>' +
+          '<span class="script-mlbb-card is-back"><span class="script-mlbb-dots"><i></i><i></i><i></i></span></span>' +
+          '<span class="script-mlbb-card is-mid"><span class="script-mlbb-code">&lt;/&gt;</span></span>' +
+          '<span class="script-mlbb-card is-front"><img class="script-mlbb-img" src="/mlbb-icon-putih.png" alt="" width="256" height="256"></span>' +
         '</span>' +
         '<span class="script-mlbb-head-meta">' +
           '<span class="script-mlbb-title">SCRIPT MLBB</span>' +
@@ -10307,9 +10374,10 @@ var APP_SVG_ICONS = {
     hasDeepLink: hasDeepLink
   };
 
-  /* SCRIPT MLBB di home menggantikan Projects: ikon MLBB putih dari
-     /mlbb-icon-putih.png dikombo badge kode </> mint, klik membuka jendela
-     daftar script MLBB (masih kosong/placeholder dulu). */
+  /* SCRIPT MLBB di home menggantikan Projects: ikon tiga kartu
+     bertumpuk (depan MLBB putih /mlbb-icon-putih.png, tengah mint
+     </>, belakang editor code putih), klik membuka jendela daftar
+     script MLBB (masih kosong/placeholder dulu). */
   function initScriptMlbb() {
     var btn = document.getElementById("script-mlbb-btn");
     if (!btn) return;
@@ -10344,8 +10412,9 @@ var APP_SVG_ICONS = {
         description: "Daftar script Mobile Legends dari NandSkie",
         defaultSize: { width: 460, height: 640 },
         svgHtml: '<span class="script-mlbb-icon is-splash" aria-hidden="true">' +
-          '<img class="script-mlbb-img" src="/mlbb-icon-putih.png" alt="">' +
-          '<span class="script-mlbb-badge">&lt;/&gt;</span></span>'
+          '<span class="script-mlbb-card is-back"><span class="script-mlbb-dots"><i></i><i></i><i></i></span></span>' +
+          '<span class="script-mlbb-card is-mid"><span class="script-mlbb-code">&lt;/&gt;</span></span>' +
+          '<span class="script-mlbb-card is-front"><img class="script-mlbb-img" src="/mlbb-icon-putih.png" alt=""></span></span>'
       }, btn);
     });
   }
