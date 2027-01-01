@@ -5321,10 +5321,11 @@ body[data-page="home"] .drawer { display: none !important; }
   outline: 3px solid var(--brand-mint);
   outline-offset: 3px;
 }
-/* Tombol tanda tanya nempel di ujung kanan kapsul island, bukan melayang
-   sendiri di pojok: lingkaran segaya kapsulnya, menimpa ujung kanan dan
-   menjorok keluar dikit. Karena posisinya relatif ke pembungkus island,
-   dia ikut bergeser halus mengikuti kapsul pas memanjang/menyusut. */
+/* Tombol tanda tanya di dalam ujung kanan kapsul island, bukan melayang
+   sendiri di pojok: lingkaran segaya kapsulnya, tepi kanannya rata persis
+   dengan tepi kanan kapsul (right: 0) jadi tidak menjorok keluar sama
+   sekali. Karena posisinya relatif ke pembungkus island, dia ikut
+   bergeser halus mengikuti kapsul pas memanjang/menyusut. */
 .island-wrap {
   position: relative;
   z-index: 21;
@@ -5335,7 +5336,7 @@ body[data-page="home"] .drawer { display: none !important; }
 .island-wrap .tutorial-replay-btn {
   position: absolute;
   top: 50%;
-  right: -14px;
+  right: 0;
   z-index: 3;
   width: 40px;
   height: 40px;
@@ -5348,7 +5349,8 @@ body[data-page="home"] .drawer { display: none !important; }
 .island-wrap .tutorial-replay-btn:hover {
   background: linear-gradient(160deg, #352166 0%, #1a0f35 100%);
   color: var(--brand-mint);
-  transform: translateY(-50%) scale(1.07);
+  /* tanpa scale membesar, biar tepinya tetap rata kapsul pas di-hover */
+  transform: translateY(-50%);
 }
 .island-wrap .tutorial-replay-btn:active {
   transform: translateY(-50%) scale(0.94);
@@ -5405,7 +5407,8 @@ body[data-page="home"] .drawer { display: none !important; }
    sebelum tombol tanda tanya di ujung kapsul */
 .island-music {
   gap: 0.7rem;
-  padding: 0 2.7rem 0 0.65rem;
+  /* ruang kanan selebar tombol tanda tanya (40px rata tepi kapsul) + celah */
+  padding: 0 3.3rem 0 0.65rem;
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px) scale(0.94);
@@ -5529,12 +5532,12 @@ body[data-page="home"] .drawer { display: none !important; }
 }
 @media (max-width: 767px) {
   .dynamic-island { width: 282px; height: 56px; }
-  /* Lebar main hampir selebar baris jam-musik, menyisakan ruang buat
-     tombol tanda tanya yang menjorok keluar ujung kanan kapsul;
-     ditransisi dari 282px biar melebar-menyusutnya tetap halus */
+  /* Lebar main hampir selebar baris jam-musik; tombol tanda tanya kini
+     di dalam kapsul rata tepi kanan, jadi tidak perlu ruang menjorok.
+     Ditransisi dari 282px biar melebar-menyusutnya tetap halus */
   .dynamic-island.is-playing { width: calc(100vw - 2.75rem); height: 64px; }
   .island-brand { padding-right: 2.7rem; }
-  .island-music { padding-right: 2.55rem; }
+  .island-music { padding-right: 3.15rem; }
   .dynamic-island .brand-owl { width: 43px; height: 43px; }
   .dynamic-island .brand-name { font-size: 1rem; }
   .island-cover { width: 42px; height: 42px; }
