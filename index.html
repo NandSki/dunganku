@@ -4299,6 +4299,25 @@ body[data-page="home"] .drawer { display: none !important; }
   .dock-tooltip { display: none; }
 }
 
+/* Folder dock kayak ikon Projects tadi: latar ungu, ikon putih,
+   border mint tipis segaya tema biar tepinya jelas */
+.dock-folder-box {
+  background: var(--pastel-600);
+  --icon-bg: var(--pastel-600);
+  --icon-fg: #ffffff;
+  --icon-inner: var(--pastel-600);
+  border: 1.5px solid color-mix(in srgb, var(--brand-mint) 65%, transparent);
+  box-sizing: border-box;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.dock-folder:hover .dock-folder-box,
+.dock-folder:focus-visible .dock-folder-box {
+  background: var(--pastel-500);
+  --icon-bg: var(--pastel-500);
+  --icon-inner: var(--pastel-500);
+  border-color: var(--brand-mint);
+}
+
 /* Folder modal: judul + subjudul penjelas isi */
 .folder-modal-heading { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding-inline: 2.5rem; }
 .folder-modal-subtitle {
@@ -4314,20 +4333,46 @@ body[data-page="home"] .drawer { display: none !important; }
 /* SCRIPT MLBB di home, menggantikan Projects: ikon MLBB asli
    (/mlbb-icon.png) dikombo badge kode </> mint. Warna solid flat,
    tanpa gradient. */
+/* Aturan layout home: 1 blok = memanjang full selebar baris jam|musik,
+   2 blok berdampingan = masing-masing 1:1 (jam + musik sudah begitu).
+   SCRIPT MLBB blok tunggal, jadi full width, bukan ikon kecil di tengah. */
 .script-mlbb-btn {
+  width: min(520px, calc(100vw - 1.25rem));
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 0.7rem 0.3rem;
-  border: 0;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(230, 221, 255, 0.28);
   border-radius: 22px;
-  background: transparent;
+  background: linear-gradient(160deg, rgba(85, 48, 156, 0.55), rgba(22, 11, 46, 0.78));
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 18px 44px rgba(5, 2, 15, 0.45);
   color: var(--md-sys-color-on-surface);
   font-family: inherit;
+  text-align: left;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: transform 180ms var(--md-sys-easing-emphasized);
+}
+.script-mlbb-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+.script-mlbb-btn .script-mlbb-sub {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.script-mlbb-arrow {
+  flex: none;
+  font-size: 1.6rem;
+  color: var(--brand-mint);
 }
 .script-mlbb-btn:hover { transform: translateY(-2px); }
 .script-mlbb-btn:active { transform: scale(0.96); }
@@ -4383,7 +4428,7 @@ body[data-page="home"] .drawer { display: none !important; }
 }
 .script-mlbb-label {
   font-family: "Syne", system-ui, sans-serif;
-  font-size: 0.8rem;
+  font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: 0.04em;
@@ -5969,7 +6014,11 @@ body[data-page="home"] .drawer { display: none !important; }
         <img class="script-mlbb-img" src="/mlbb-icon.png" alt="" width="256" height="256">
         <span class="script-mlbb-badge">&lt;/&gt;</span>
       </span>
-      <span class="script-mlbb-label">SCRIPT MLBB</span>
+      <span class="script-mlbb-meta">
+        <span class="script-mlbb-label">SCRIPT MLBB</span>
+        <span class="script-mlbb-sub">Daftar script Mobile Legends dari NandSkie</span>
+      </span>
+      <span class="material-symbols-rounded notranslate script-mlbb-arrow" translate="no" aria-hidden="true">chevron_right</span>
     </button>
   </main>
 
